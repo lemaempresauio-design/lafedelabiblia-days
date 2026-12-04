@@ -390,6 +390,7 @@ body.enf .pnav .pb{min-height:50px;font-size:16px;font-weight:600;border-radius:
 .hrow .hx{flex:none;width:34px;height:46px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}.bvadd{display:block;border:0;background:none;color:var(--blue);font:600 15px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;padding:4px 2px 20px;cursor:pointer}.bvadd[hidden]{display:none}
 .hijo{white-space:nowrap;font-weight:700}.hijo svg{width:.95em;height:.95em;vertical-align:-.12em;margin-left:3px}.hijo.o svg{fill:#0a84ff}.hijo.a svg{fill:#ff5c93}
 .bverr{background:#fff1ee;color:#c2321f;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.4;margin:0 0 14px}.bverr[hidden]{display:none}#bvPin{letter-spacing:.2em}#bvPin::placeholder{letter-spacing:0;font-weight:500;font-size:15px}#bvS[hidden]+label{margin-top:18px}.bv .bvx{display:block;margin:12px auto 0;border:0;background:none;color:var(--mute);font:600 14px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
+.zona0{margin:34px 0 10px;border-top:1px solid var(--sep);padding-top:20px;text-align:center}.zona0 b{display:block;font-size:15px}.zona0 span{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin:4px 10px 12px}.zona0 .pb{width:100%;font-weight:600;color:#e5383b}
 .enl{display:flex;gap:12px;align-items:center;background:#eef6ff;border-radius:20px;padding:14px 16px;margin:12px 0 0}.enl[hidden]{display:none}.enl .enli{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;overflow:hidden}.enl .enli svg{width:100%;height:100%;display:block}
 .enl b{display:block;font-size:15px;font-weight:700}.enl span{display:block;font-size:13.5px;color:#3a3a3c;line-height:1.4;margin-top:2px}.enl span strong{letter-spacing:.12em;color:var(--blue)}.enl .llave{display:inline-flex;align-items:center;gap:7px;margin-top:8px;background:#fff;border-radius:12px;padding:7px 12px;font-size:13px;font-weight:600;color:#3a3a3c}.enl .llave b{display:inline;font-size:19px;letter-spacing:.16em;color:var(--blue)}
 h1.sal{display:flex;align-items:center;justify-content:space-between;gap:12px}h1.sal #saludo{min-width:0}#yoAv{flex:none;width:46px;height:46px;border-radius:50%;border:0;padding:0;overflow:hidden;background:#eaf5ff;cursor:pointer}#yoAv svg{width:100%;height:100%;display:block}
@@ -527,6 +528,7 @@ body.enf .instala{display:none}
     <div id="people"></div>
     <p class="verse">«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.»</p>
     <p class="ref">Salmo 119:105</p>
+    <div class="zona0"><b>Empezar de nuevo</b><span>Borra en este celular sus nombres, personajes, hijos, la llave de la casa y las marcas.</span><button class="pb" id="borrarNos">Borrar todo y empezar de cero</button></div>
   </section>
 </div>
 
@@ -1244,7 +1246,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("csheet").hidden
 $("yoAv").onclick=()=>abrirPerfil(false);$("perfBtn").onclick=()=>abrirPerfil(false);
 aplicaPerfil();if(YOP&&!(window.LFDB&&!LFDB.activo())){perfilOk();mostrarInicio(false)}else abrirPerfil(true);
 const pregunta=(t,x,si)=>new Promise(ok=>{const C=$("conf");$("cfT").textContent=t;$("cfX").textContent=x;$("cfSi").textContent=si;C.hidden=false;const fin=v=>{C.hidden=true;ok(v)};$("cfSi").onclick=()=>fin(true);$("cfNo").onclick=()=>fin(false);C.onclick=e=>{if(e.target===C)fin(false)}});
-$("borrarBtn").onclick=async()=>{if(!await pregunta("¿Estás seguro?","Se borra en este celular tu nombre, tu personaje, los hijos, el PIN de la casa y las marcas. La app empieza de cero.","Sí, borrar todo"))return;try{Object.keys(localStorage).filter(k=>k.startsWith("lfdb")).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+const borrarTodo=async()=>{if(!await pregunta("¿Estás seguro?","Se borra en este celular tu nombre, tu personaje, los hijos, la llave de la casa y las marcas. La app empieza de cero.","Sí, continuar"))return;
+  if(!await pregunta("¿De verdad quieres borrar todo?","Esto no se puede deshacer. Si no tienen anotada la llave de la casa, no podrán volver a esta misma casa.","Sí, borrar todo"))return;
+  try{Object.keys(localStorage).filter(k=>k.startsWith("lfdb")).forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem("lfdb-inicio")}catch(e){}location.reload()};
+$("borrarBtn").onclick=borrarTodo;$("borrarNos").onclick=borrarTodo;
 $("pinBtn").onclick=async()=>{if(await pregunta("¿Usar otro PIN?","Este celular dejará la casa actual y te pedirá el PIN nuevo.","Sí, cambiar PIN")){try{localStorage.removeItem("lfdb-yo");localStorage.removeItem("lfdb-marcas")}catch(e){}window.cambiarUsuario&&cambiarUsuario()}};
 drawCons();try{drawHoyReto()}catch(e){}try{drawCab()}catch(e){}
 
