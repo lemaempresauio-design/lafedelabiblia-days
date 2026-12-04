@@ -236,6 +236,36 @@ select,input[type=date]{font:16px "Plus Jakarta Sans",-apple-system,system-ui,sa
 .tabs button{border:0;background:transparent;display:grid;justify-items:center;gap:2px;min-height:50px;font:600 11px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;color:var(--mute);cursor:pointer}
 .tabs button svg{width:26px;height:26px}
 .tabs button[aria-current=page]{color:var(--blue)}
+
+#v-hoy .hero{display:none}
+.read{padding:22px 20px 14px}.read .lab{font-size:14px;font-weight:700;color:var(--blue)}
+#empezar{display:block;width:100%;min-height:56px;font-size:18px;margin:18px 0 0;border-radius:16px}
+.linkb{display:block;width:100%;min-height:46px;margin:4px 0 0;border:0;background:none;color:var(--blue);font:700 16px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
+.hoyest{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 18px;background:var(--grp);border-radius:20px}.hoyest svg{width:40px;height:36px;flex:none}.hoyest b{display:block;font-size:16px;line-height:1.3}.hoyest small{color:var(--mute);font-size:14px}
+.steps,.pnav,.enftop{display:none}
+body.enf .steps{display:block;margin-top:18px}body.enf .enftop{display:flex}
+body.enf .bar,body.enf .tabs,body.enf #v-hoy>.date,body.enf #v-hoy>h1,body.enf .read,body.enf .hoyest{display:none}
+.enftop{position:sticky;top:0;z-index:4;align-items:center;gap:12px;margin:0 -18px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 10px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#enfX{width:38px;height:38px;border-radius:50%;border:0;background:var(--grp);color:var(--ink);font-size:16px;cursor:pointer;flex:none}
+.segs{flex:1;display:flex;gap:5px}.segs i{flex:1;height:6px;border-radius:3px;background:var(--sep)}.segs i.on{background:var(--blue)}
+#segN{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+body.enf .pnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0;gap:10px;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--sep)}
+body.enf .pnav .pdots{display:none}body.enf .pnav .pb{min-height:54px;font-size:17px;border-radius:16px}body.enf .pnav .pb.go{flex:1;margin:0}
+.steps.one .step h3{font-size:24px}
+.steps.one .step>p{font-size:18px;line-height:1.5}
+.step .sorbo{margin-top:10px;font-size:15px}
+#leer{display:flex;width:100%;justify-content:center;min-height:54px;margin-top:16px;border-radius:16px;background:var(--blue);color:#fff;font-size:17px}
+#sPien{list-style:none;padding:0!important}#sPien li{font-size:20px;line-height:1.4;font-weight:600;color:#1c1c1e;margin:6px 0 0}
+#hVive{margin-top:22px}#sVive{background:#fff6e5;border-radius:16px;padding:14px 16px;margin-top:8px}#sVive:empty{display:none}
+#sOra{font-size:19px!important;line-height:1.5}
+.steps .step ol.guia{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.steps .step ol.guia li{display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:1px;margin:0;background:#fff;border:2px solid transparent;border-radius:14px;padding:10px 12px}
+.guia li b{font-size:16px;font-weight:800;color:var(--ink)}.guia li i{font-style:normal;font-size:12px;font-weight:800;color:#af52de;background:#f3e6fc;border-radius:999px;padding:3px 9px;white-space:nowrap;align-self:start}
+.guia li span{grid-column:1/3;font-size:15px;line-height:1.4;color:#3a3a3c}
+.guia li.act{border-color:#af52de;box-shadow:0 2px 8px rgba(175,82,222,.18)}.guia li.hecho{opacity:.45}
+.lbl{display:block;font-size:18px;font-weight:700;margin-top:8px}.lbl small{font-weight:500;color:var(--mute);font-size:15px}
+.step textarea{background:var(--grp);min-height:80px}
+.step .marks{margin-top:26px}.step .mkt{font-size:20px;margin-bottom:10px}.step .mk{min-height:60px;font-size:17px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icono-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="lafedelabiblia"><meta name="theme-color" content="#ffffff">
 </head>
@@ -257,9 +287,19 @@ select,input[type=date]{font:16px "Plus Jakarta Sans",-apple-system,system-ui,sa
 <g filter="url(#lg_s)"><g transform="translate(151 92) scale(1.05)"><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="url(#lg_ha)" clip-path="url(#lg_ci2)"/><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="url(#lg_hb)" clip-path="url(#lg_cd2)"/><path d="M100 44 L100 128" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g></svg><span>lafedelabiblia <b>days</b></span></span><span class="sync" id="sync"><i></i><span id="syncT">Abriendo…</span></span></div>
 
   <section class="view" id="v-hoy">
+    <div class="enftop" id="enfTop"><button id="enfX" aria-label="Salir del estudio">✕</button><div class="segs" id="segs"></div><span id="segN"></span></div>
     <div class="date" id="fecha"></div>
     <h1>Hoy</h1>
 
+    <div class="card read">
+      <div class="nav"><button id="prev" aria-label="Día anterior">‹</button><button id="next" aria-label="Día siguiente">›</button></div>
+      <div class="lab" id="dayLbl">Estudio del día 1</div>
+      <div class="pas" id="pas">Mateo 1</div>
+      <p class="frase" id="frase"></p>
+      <button class="pb go" id="empezar">Empezar · 10 min</button>
+      <button class="linkb" id="unMin">Solo tengo 1 minuto ›</button>
+    </div>
+    <div class="hoyest" id="hoyEst"></div>
     <div class="card hero">
       <div class="rings" aria-hidden="true">
         <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#dbeafe" stroke-width="12"/><circle class="p" id="rMe" cx="60" cy="60" r="52" stroke="#0a84ff" stroke-width="12"/><circle cx="60" cy="60" r="37" stroke="#ffe1dc" stroke-width="12"/><circle class="p" id="rOt" cx="60" cy="60" r="37" stroke="#ff6b57" stroke-width="12"/></svg>
@@ -272,36 +312,24 @@ select,input[type=date]{font:16px "Plus Jakarta Sans",-apple-system,system-ui,sa
       </div>
     </div>
 
-    <div class="card read">
-      <div class="nav"><button id="prev" aria-label="Día anterior">‹</button><button id="next" aria-label="Día siguiente">›</button></div>
-      <div class="lab" id="dayLbl">Estudio del día 1</div>
-      <div class="pas" id="pas">Mateo 1</div>
-      <div class="sorbo" id="sorbo"></div>
-      <p class="frase" id="frase"></p>
-      <div class="arranque"><button class="pb go" id="empezar">Empezar</button><button class="pb uno" id="unMin">Solo 1 minuto</button></div>
-    </div>
 
-    <h2>Estudio <span style="font-weight:600;color:var(--mute);font-size:16px">· 10 minutos</span></h2>
+
     <div class="steps" id="steps0">
-      <div class="step"><span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><h3>Lee <span class="mn">5 min</span></h3><p id="sLee"></p><div id="keyv"></div><button class="pill" id="leer">Leer aquí</button> </div>
+      <div class="step"><span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><h3>Lee <span class="mn">5 min</span></h3><p id="sLee"></p><div class="sorbo" id="sorbo"></div><div id="keyv"></div><button class="pill" id="leer">Leer aquí</button> </div>
       <div class="step"><span class="ic" style="background:#00b8a9"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>Busca <span class="mn">1 min</span></h3><p id="sReto"></p><div id="retoUI"></div><div id="retoWhy"></div></div>
       <div class="step"><span class="ic" style="background:#30c76b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><h3>Entiende <span class="mn">2 min</span></h3><div class="gen gen-in"><button class="pill" id="gen" hidden>Preparar el estudio completo</button><button class="pill alt" id="listen" hidden>▶ Escuchar el estudio</button><small id="genNote"></small></div><div id="sEnt" class="parr"></div><details class="mas" id="masIdeas"><summary>Ver 2 ideas más</summary><ul id="sIdeas"></ul></details><div class="conf" id="sConf"></div></div>
       <div class="step"><span class="ic" style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg></span><h3>Piensa y vive <span class="mn">1 min</span></h3><ol id="sPien"></ol><h4 class="sub" id="hVive">Vive</h4><p id="sVive"></p></div>
-      <div class="step"><span class="ic" style="background:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg></span><h3>Ora <span class="mn">2 min</span></h3><p id="sOra"></p>
-        <div class="timer" id="timer"><div class="ttop"><div class="ttit" id="tTit">Oren 2 minutos juntos</div><div class="mins" id="mins" role="group" aria-label="Minutos de oración"><button data-m="1" aria-pressed="false">1 min</button><button data-m="2" aria-pressed="true">2 min</button><button data-m="5" aria-pressed="false">5 min</button><button data-m="10" aria-pressed="false">10 min</button></div></div>
+      <div class="step"><span class="ic" style="background:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg></span><h3>Ora</h3><p id="sOra"></p>
+        <div class="timer" id="timer"><div class="ttop"><div class="ttit" id="tTit">Qué orar en 2 minutos</div><div class="mins" id="mins" role="group" aria-label="Minutos de oración"><button data-m="1" aria-pressed="false">1 min</button><button data-m="2" aria-pressed="true">2 min</button><button data-m="5" aria-pressed="false">5 min</button><button data-m="10" aria-pressed="false">10 min</button></div></div>
+          <ol class="guia" id="oraGuia"></ol>
           <div class="trow"><div class="tring" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" stroke="#e9d8f7"/><circle id="tArc" cx="40" cy="40" r="34" stroke="#af52de"/></svg><b id="tNum">2:00</b></div>
           <div class="tx"><small id="tSub">Con piano suave de fondo. En silencio o en voz alta.</small><button id="tGo">Empezar</button><button class="sec" id="tReset" hidden>Reiniciar</button></div></div></div></div>
+      <div class="step"><span class="ic" style="background:#ff6b57"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>Para terminar</h3>
+        <label for="nota" class="lbl">Una frase que te llevas hoy <small>(si quieres)</small></label><textarea id="nota"></textarea><div id="otraNota"></div>
+        <div class="marks"><div class="mkt">¿Quién terminó hoy?</div><div class="mkr"><button class="mk" data-k="jm">José María</button><button class="mk lu" data-k="lu">Lourdes</button></div></div></div>
     </div>
     <div class="pnav" id="pnav"><button class="pb" id="pAnt">Atrás</button><div class="pdots" id="pdots"></div><button class="pb go" id="pSig">Siguiente</button></div>
 
-    <div class="marks"><div class="mkt">¿Quién terminó hoy?</div><div class="mkr"><button class="mk" data-k="jm">José María</button><button class="mk lu" data-k="lu">Lourdes</button></div></div>
-
-    <h2>Lo que me habló hoy</h2>
-    <div class="card">
-      <label for="nota" style="font-size:14px;color:var(--mute)">Una frase basta: un versículo, una idea, una oración.</label>
-      <textarea id="nota"></textarea>
-      <div id="otraNota"></div>
-    </div>
   </section>
 
   <section class="view" id="v-plan" hidden>
@@ -517,11 +545,11 @@ function render(){
   const k=streak(done);
   $("hint").textContent=(hoyN<pl.n-1?"Un tema a la vez · mañana se abre el día "+(hoyN+2)+".":"Último estudio por ahora.");
   $("next").disabled=cur>=hoyN;
-  $("dayLbl").textContent="Estudio del día "+(cur+1)+" de "+pl.n;
+  $("dayLbl").textContent="Día "+(cur+1);{const a=!!dJ[cur],b=!!dL[cur];$("hoyEst").innerHTML=hzc(a,b)+"<div><b>"+(a&&b?"¡Corazón completo!":a?"José María ya terminó · falta Lourdes":b?"Lourdes ya terminó · falta José María":"Llenen juntos el corazón de hoy")+"</b><small>"+(cur<hoyN?"Están viendo un día anterior.":hoyN<pl.n-1?"Mañana se abre el día "+(hoyN+2)+".":"Último estudio por ahora.")+"</small></div>";$("empezar").textContent=(a||b)?"Repasar el estudio":"Empezar · 10 min"}
   $("pas").textContent=d.t;
   $("sorbo").textContent=refs(d);
   renderStudy(d);keyVerse();
-  document.querySelectorAll(".mk").forEach(b=>{const on=!!md(b.dataset.k)[cur];b.classList.toggle("on",on);b.textContent=(on?"✓ ":"")+(b.dataset.k==="jm"?"José María":"Lourdes")});
+  document.querySelectorAll(".mk[data-k]").forEach(b=>{const on=!!md(b.dataset.k)[cur];b.classList.toggle("on",on);b.textContent=(on?"✓ ":"")+(b.dataset.k==="jm"?"José María":"Lourdes")});
   if(document.activeElement!==$("nota"))$("nota").value=((mine.notas||{})[casa.plan]||{})[cur]||"";
   const on=$("otraNota");on.innerHTML="";
   ok.forEach(([id,o])=>{const t=((o.notas||{})[casa.plan]||{})[cur];if(t){const dv=document.createElement("div");dv.className="otra";const b=document.createElement("b");b.textContent=OTRO+": ";dv.append(b,document.createTextNode(t));on.append(dv)}});
@@ -533,7 +561,7 @@ function render(){
     st.innerHTML='<div class="stat"><b>'+kk+'</b><span>'+(kk===1?"día de racha":"días de racha")+'</span></div><div class="stat"><b>'+c+'</b><span>lecturas de '+pl.n+'</span></div>';
     w.append(t,m,st);ppl.append(w)};
   card("José María",dJ,"var(--blue)");card("Lourdes",dL,"var(--coral)");
-  const hzc=(a,b)=>'<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z" fill="'+(a?"#0a84ff":"#e5e5ea")+'"/><path d="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="'+(b?"#ff6b57":"#e5e5ea")+'"/><path d="M100 44 L100 128" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>';
+  function hzc(a,b){return '<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z" fill="'+(a?"#0a84ff":"#e5e5ea")+'"/><path d="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="'+(b?"#ff6b57":"#e5e5ea")+'"/><path d="M100 44 L100 128" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>'}
   $("cells").innerHTML=Array.from({length:pl.n},(_,i)=>{const a=!!dJ[i],b=!!od[i],h=a||b;return '<button class="cell'+(h?" hz":"")+(a?" me":"")+(b?" ot":"")+(i===cur?" now":"")+(i>hoyN?" lock":"")+'" data-i="'+i+'"'+(i>hoyN?" disabled":"")+' aria-label="Día '+(i+1)+(i>hoyN?", aún cerrado":(a&&b?", lo terminaron los dos":a?", lo terminó José María":b?", lo terminó Lourdes":""))+'">'+(h?"<span>"+(i+1)+"</span>"+hzc(a,b):(i+1))+'</button>'}).join("");
   $("plan").value=casa.plan;$("ini").value=casa.inicio;
 }
@@ -564,12 +592,12 @@ function openDia(i){
     if(e.vive){const hy=document.createElement("div");hy.className="choy";const hb=document.createElement("b");hb.textContent="Vive";const hs=document.createElement("span");rich(hs,e.vive);hy.append(hb,hs);box.append(hy)}
   }
   if(!who.childNodes.length){const f=document.createElement("p");f.className="falta";f.textContent="Todavía no lo terminan.";box.append(f)}
-  const go=document.createElement("button");go.className="abrir";go.textContent="Abrir el estudio ›";go.onclick=()=>{$("cClose").click();cur=i;render();show("hoy")};box.append(go);
+  const go=document.createElement("button");go.className="abrir";go.textContent="Abrir el estudio ›";go.onclick=()=>{$("cClose").click();cur=i;setEnf(false);render();show("hoy")};box.append(go);
   $("csheet").querySelector(".shtit").textContent="Día "+(i+1);$("csheet").hidden=false;document.body.style.overflow="hidden";$("cbody").scrollTop=0;
 }
 let mq=Promise.resolve();
 const saveMarcas=()=>{try{localStorage.setItem("lfdb-marcas",JSON.stringify(marcas))}catch(e){}if(db){const body=JSON.parse(JSON.stringify(marcas));mq=mq.then(()=>db.doc("casa/marcas").set(body)).catch(()=>setSync("Guardado solo en este equipo",false))}};
-document.querySelectorAll(".mk").forEach(b=>b.onclick=()=>{const k=b.dataset.k;marcas[k]=marcas[k]||{};const d=marcas[k][casa.plan]=marcas[k][casa.plan]||{};if(d[cur])delete d[cur];else{d[cur]=today();celebrar(k)}saveMarcas();render()});
+document.querySelectorAll(".mk[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;marcas[k]=marcas[k]||{};const d=marcas[k][casa.plan]=marcas[k][casa.plan]||{};if(d[cur])delete d[cur];else{d[cur]=today();celebrar(k)}saveMarcas();render()});
 for(const p in mine.done||{})for(const i in mine.done[p]){marcas.jm[p]=marcas.jm[p]||{};if(!marcas.jm[p][i])marcas.jm[p][i]=mine.done[p][i]}
 let nt=null;
 $("nota").oninput=()=>{clearTimeout(nt);nt=setTimeout(()=>{mine.notas=mine.notas||{};const n=mine.notas[casa.plan]=mine.notas[casa.plan]||{};const v=$("nota").value.trim();if(v)n[cur]=v.slice(0,2000);else delete n[cur];saveMine()},900)};
@@ -590,21 +618,22 @@ const plain=t=>String(t||"").replace(/\*\*/g,"");
 const RT=(()=>{try{return JSON.parse(localStorage.getItem("lfdb-retos")||"{}")}catch(e){return{}}})();
 const saveRT=()=>{try{localStorage.setItem("lfdb-retos",JSON.stringify(RT))}catch(e){}};
 const MV={};let paso=0,pasoDia=null;
+const setEnf=v=>{document.body.classList.toggle("enf",!!v);window.scrollTo(0,0)};
 function pasos(){const st=[...document.querySelectorAll(".steps .step")];$("steps0").classList.add("one");
   if(pasoDia!==keyOf()){pasoDia=keyOf();paso=0}
   st.forEach((x,i)=>x.hidden=i!==paso);
-  $("pdots").innerHTML=st.map((_,i)=>'<i class="'+(i===paso?"on":i<paso?"ok":"")+'"></i>').join("");
-  $("pAnt").disabled=paso===0;const ult=paso===st.length-1,hecho=!!md(YOK())[cur];$("pSig").textContent=ult?(hecho?"✓ Lo terminé":"Terminé el estudio"):"Siguiente";$("pSig").disabled=false;$("pSig").classList.toggle("ok",ult&&hecho)}
-$("pAnt").onclick=()=>{if(paso>0){paso--;pasos();$("pnav").scrollIntoView({block:"nearest"})}};
-$("pSig").onclick=()=>{const n=document.querySelectorAll(".steps .step").length;if(paso===n-1){const k=YOK();marcas[k]=marcas[k]||{};const d=marcas[k][casa.plan]=marcas[k][casa.plan]||{};if(!d[cur]){d[cur]=today();saveMarcas();celebrar(k)}render();return}if(paso<n-1){paso++;pasos();document.querySelector(".steps").scrollIntoView({behavior:"smooth",block:"start"})}};
-
+  $("pdots").innerHTML="";$("segs").innerHTML=st.map((_,i)=>'<i class="'+(i<=paso?"on":"")+'"></i>').join("");$("segN").textContent=(paso+1)+" de "+st.length;
+  $("pAnt").disabled=paso===0;const ult=paso===st.length-1;$("pSig").textContent=ult?"Listo":"Siguiente";$("pSig").disabled=false;$("pSig").classList.toggle("ok",ult)}
+$("pAnt").onclick=()=>{if(paso>0){paso--;pasos();window.scrollTo(0,0)}};
+$("pSig").onclick=()=>{const n=document.querySelectorAll(".steps .step").length;if(paso===n-1){if(!md("jm")[cur]&&!md("lu")[cur]){const k=YOK();marcas[k]=marcas[k]||{};const d=marcas[k][casa.plan]=marcas[k][casa.plan]||{};d[cur]=today();saveMarcas();celebrar(k)}paso=0;setEnf(false);render();return}if(paso<n-1){paso++;pasos();window.scrollTo(0,0)}};
+$("enfX").onclick=()=>setEnf(false);
 function celebrar(k){const n=k==="lu"?"Lourdes":"José María",dJ=!!md("jm")[cur]||k==="jm",dL=!!md("lu")[cur]||k==="lu";
   const L="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z",R2="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z";
   const f=document.createElement("div");f.className="festejo";f.setAttribute("role","status");
   f.innerHTML='<svg viewBox="0 0 200 180"><path d="'+L+'" fill="'+(dJ?"#0a84ff":"#e5e5ea")+'"/><path d="'+R2+'" fill="'+(dL?"#ff6b57":"#e5e5ea")+'"/><path d="M100 44 L100 128" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
   const b=document.createElement("b");b.textContent=dJ&&dL?"¡Los dos lo lograron!":"¡Lo lograste, "+n.split(" ")[0]+"!";const s=document.createElement("span");s.textContent=dJ&&dL?"El corazón de hoy está completo.":"Día "+(cur+1)+" listo. Dios habló hoy.";f.append(b,s);
   f.onclick=()=>f.remove();document.body.append(f);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}setTimeout(()=>f.remove(),window.__fest||2200)}
-$("empezar").onclick=()=>{paso=0;pasos();document.querySelector(".steps").scrollIntoView({behavior:"smooth",block:"start"})};
+$("empezar").onclick=()=>{pasos();setEnf(true)};
 $("unMin").onclick=()=>{const e=curStudy,d=P().day(cur),box=$("cin");box.textContent="";box.className="sin cin uno1";box.style.setProperty("--cc","#0a84ff");
   const [b,c]=d.p[0],fx=LFP[b+"-"+c];
   if(e&&e.clave&&fx&&fx[e.clave]){const v=document.createElement("div");v.className="vv";rich(v,"«"+fx[e.clave]+"»");const r=document.createElement("div");r.className="vr";r.textContent=(b===18?"Salmo":B[b][0])+" "+c+":"+e.clave;box.append(v,r)}
@@ -643,7 +672,7 @@ function drawReto(){
 
 function renderStudy(d){
   const e=clean(estOf(keyOf()));curStudy=e;
-  rich($("sLee"),"Lee los **4 pasajes cortos** con calma. Mientras lees, busca qué dicen juntos sobre **"+d.t.toLowerCase()+"**.");
+  rich($("sLee"),"Son **4 pasajes cortos**. Mientras lees, busca qué dicen juntos sobre **"+d.t.toLowerCase()+"**.");
   parr($("sEnt"),e?e.entiende:"Tema del día: **"+d.t+"**.");rich($("frase"),e?String(e.entiende).split(/\n\s*\n/)[0]:"");if($("masIdeas"))$("masIdeas").open=false;
   const ul=$("sIdeas");ul.innerHTML="";(e?e.ideas:[]).forEach(t=>{const li=document.createElement("li");rich(li,t);ul.append(li)});
   const ol=$("sPien");ol.innerHTML="";(e?e.preguntas:[PREG[cur%PREG.length],PREG[(cur+5)%PREG.length]]).forEach(t=>{const li=document.createElement("li");rich(li,t);ol.append(li)});
@@ -653,6 +682,7 @@ function renderStudy(d){
   $("genNote").textContent=genBusy?"Preparando el estudio…":(e?"":(sample?"El estudio completo se prepara una vez y lo ven los dos.":""));
   if(sample&&fijoOK&&!e&&!genBusy&&cur===calDay()&&!autoTried[keyOf()]){autoTried[keyOf()]=1;setTimeout(gen,50)}
   if(typeof drawReto==="function"){drawReto();pasos()}
+  try{window.drawGuia&&window.drawGuia()}catch(e){}
 }
 async function gen(){
   if(!sample||genBusy)return;const d=P().day(cur),k=keyOf(),pas="el tema «"+d.t+"» en 4 pasajes cortos que se leen juntos: "+refs(d);
@@ -667,16 +697,23 @@ async function gen(){
 $("gen").onclick=()=>{autoTried[keyOf()]=1;gen()};
 {let T=120;const L=2*Math.PI*34,arc=$("tArc");let left=T,run=null,endAt=0;
 arc.style.strokeDasharray=L;
-const draw=()=>{const sec=Math.ceil(left);$("tNum").textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");arc.style.strokeDashoffset=L*(left/T)};
+const GUIA=()=>{let t="";try{t=P().day(cur).t.toLowerCase()}catch(e){}return{
+1:[["Una sola cosa",60,"Lean juntos la oración de arriba, despacio, y digan **amén**."]],
+2:[["Gracias",60,"Uno da gracias a Dios por lo que leyeron hoy"+(t?": **"+t+"**":"")+"."],["Pidan",60,"El otro pide ayuda para **vivirlo hoy** en casa."]],
+5:[["Adoren",60,"Díganle a Dios **cómo es él**, según lo que leyeron."],["Confiesen",60,"En silencio, cada uno pide **perdón** por algo concreto."],["Gracias",60,"Den gracias por **Cristo** y por algo bueno de hoy."],["Pidan",120,"Oren **el uno por el otro**, y por César, Eva y Salvador."]],
+10:[["Adoren",120,"Lean en voz alta el versículo clave y díganle a Dios **cómo es él**."],["Confiesen",120,"Primero en silencio. Luego, si quieren, pidan **perdón** en voz alta."],["Gracias",120,"Por turnos, una cosa cada uno. Empiecen por **Cristo**."],["El uno por el otro",120,"Pregunten: «¿por qué oro por ti?», y **oren por eso**."],["Los hijos",60,"Por nombre: **César, Eva y Salvador**. Que conozcan a Cristo."],["Los demás",60,"Por la **iglesia** y por alguien que aún no cree."]]}};
+const hl=()=>{const g=GUIA()[T/60]||[],el=T-left;let acc=0,idx=-1;if(left>0&&(run||el>0.5)){for(let k=0;k<g.length;k++){acc+=g[k][1];if(el<acc){idx=k;break}}}[...$("oraGuia").children].forEach((li,k)=>{li.classList.toggle("act",k===idx);li.classList.toggle("hecho",left<=0||(idx>-1&&k<idx))})};
+const drawGuia=()=>{const g=GUIA()[T/60]||[],ol=$("oraGuia");ol.textContent="";g.forEach(([n,s,x])=>{const li=document.createElement("li"),b=document.createElement("b"),c=document.createElement("i"),sp=document.createElement("span");b.textContent=n;c.textContent=(s/60)+" min";rich(sp,x);li.append(b,c,sp);ol.append(li)});hl()};window.drawGuia=drawGuia;
+const draw=()=>{const sec=Math.ceil(left);$("tNum").textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");arc.style.strokeDashoffset=L*(left/T);try{hl()}catch(e){}};
 const chime=()=>{try{const A=new (window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type="sine";o.frequency.value=f;const t=A.currentTime+i*.18;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(g).connect(A.destination);o.start(t);o.stop(t+1.7)})}catch(e){}};
-const titulo=()=>"Oren "+(T/60)+(T===60?" minuto":" minutos")+" juntos";
+const titulo=()=>"Qué orar en "+(T/60)+(T===60?" minuto":" minutos");
 const lock=v=>document.querySelectorAll("#mins button").forEach(b=>b.disabled=v);
 const mus=new Audio("musica/oracion-piano.mp3");mus.loop=true;mus.preload="none";let fadeT=null;
 const fade=(to,ms,then)=>{clearInterval(fadeT);const from=mus.volume,t0=Date.now();fadeT=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);mus.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);then&&then()}},50)};
 const musOn=()=>{try{mus.volume=0;const p=mus.play();p&&p.catch(()=>{});fade(.55,2500)}catch(e){}};
 const musOff=(reset)=>{fade(0,1800,()=>{mus.pause();if(reset)mus.currentTime=0})};
 const stop=()=>{clearInterval(run);run=null};
-document.getElementById("mins").onclick=e=>{const b=e.target.closest("button");if(!b||run)return;T=+b.dataset.m*60;left=T;document.querySelectorAll("#mins button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("timer").classList.remove("fin");$("tTit").textContent=titulo();$("tGo").textContent="Empezar";$("tReset").hidden=true;draw();try{localStorage.setItem("lfdb-min",b.dataset.m)}catch(e){}};
+document.getElementById("mins").onclick=e=>{const b=e.target.closest("button");if(!b||run)return;T=+b.dataset.m*60;left=T;document.querySelectorAll("#mins button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("timer").classList.remove("fin");$("tTit").textContent=titulo();$("tGo").textContent="Empezar";$("tReset").hidden=true;try{drawGuia()}catch(e){}draw();try{localStorage.setItem("lfdb-min",b.dataset.m)}catch(e){}};
 const tick=()=>{left=Math.max(0,(endAt-Date.now())/1000);draw();if(left<=0){stop();musOff(true);$("timer").classList.add("fin");$("tTit").textContent=T===60?"Amén. Un minuto con Dios.":"Amén. "+(T/60)+" minutos con Dios.";lock(false);$("tSub").textContent="Gracias por orar juntos hoy.";$("tGo").textContent="Orar otra vez";$("tReset").hidden=true;chime()}};
 $("tGo").onclick=()=>{if(run){stop();lock(false);musOff(false);$("tGo").textContent="Seguir";return}if(left<=0){left=T;$("timer").classList.remove("fin");$("tTit").textContent=titulo();$("tSub").textContent="En silencio o en voz alta."}
   endAt=Date.now()+left*1000;run=setInterval(tick,200);lock(true);musOn();$("tGo").textContent="Pausar";$("tReset").hidden=false;$("tSub").textContent="En silencio o en voz alta.";try{new (window.AudioContext||window.webkitAudioContext)().resume()}catch(e){}};
