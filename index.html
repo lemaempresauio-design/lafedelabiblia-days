@@ -262,7 +262,7 @@ select,input[type=date]{font:16px "Plus Jakarta Sans",-apple-system,system-ui,sa
 .mos .t[hidden]{display:none}.mos .w2{grid-column:1/-1}.mos .cream{background:#fff8e6}.mos .purple{background:#f6f0fd}.mos .coral{background:#fff1ee}
 .mos .lab{display:block;font-size:12px;font-weight:600;color:var(--mute)}.mos b{display:block;font:700 15px/1.2 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.01em}
 .mos small{display:block;font-size:12px;color:var(--mute);margin-top:2px;line-height:1.35}
-#hoyEst svg{width:30px;height:27px;display:block;margin:8px 0 6px}
+#hoyEst .sem7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:10px 0 8px;text-align:center}#hoyEst .sem7 span{display:grid;justify-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--mute)}#hoyEst .sem7 svg{width:26px;height:23px;display:block}#hoyEst .sem7 .hoy{color:var(--ink)}#hoyEst .sem7 .hoy svg{width:36px;height:32px;margin-top:-5px}#hoyEst .sem7 .hoy i{width:5px;height:5px;border-radius:50%;background:var(--ink);margin-top:-2px}#hoyEst .leg{display:flex;gap:14px;font-size:12.5px;font-weight:600;color:var(--mute)}#hoyEst .leg span{display:flex;align-items:center;gap:6px}#hoyEst .leg i{width:9px;height:9px;border-radius:50%}
 #semT .sem{display:flex;gap:3px;margin:13px 0 11px}#semT .sem svg{width:17px;height:15px;flex:none}#semT .sem svg.h{transform:scale(1.25)}
 #hoyKey .lab{color:#b98300}#hoyKey .kv{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}#hoyKey .kv b{display:inline;font:inherit;font-weight:700}
 .mos .fila{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:12px}.tic{width:30px;height:30px;border-radius:9px;display:grid;place-content:center}.tic svg{width:17px;height:17px}
@@ -442,8 +442,8 @@ body.enf .instala{display:none}
     </div>
     <div class="enl" id="enlace" hidden><div class="enli"></div><div><b id="enlT">Falta enlazar a tu pareja</b><span id="enlS"></span></div></div>
     <div class="mos" id="mos">
-      <button class="t" id="hoyEst" aria-label="Corazón de hoy"></button>
-      <button class="t" id="semT" aria-label="Esta semana"></button>
+      <button class="t w2" id="hoyEst" aria-label="Su semana: cada uno pinta su mitad del corazón"></button>
+      <button class="t" id="semT" hidden></button>
       <button class="t w2 cream" id="hoyKey" hidden></button>
       <button class="t fila purple" id="hoyOra"><span class="tic" style="background:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg></span><span><b>Orar</b><small>Juntos o solo</small></span></button>
       <button class="t fila coral" id="hoyReto"><span class="tic" style="background:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Reto de 3 días</b><small id="hoyRetoS">Día 1 de 3</small></span></button>
@@ -755,10 +755,10 @@ function render(){
   $("next").disabled=cur>=hoyN;$("prev").disabled=cur<=0;
   $("dayLbl").textContent="Día "+(cur+1)+" · 10 min";$("kick").textContent=(cur<hoyN?"Un día anterior":"El tema de hoy")+" · "+catOf(d).n;
   {const h=new Date().getHours();$("saludo").textContent=(h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches")+", "+YO;
-   const a=!!dJ[cur],b=!!dL[cur];$("hoyEst").innerHTML='<span class="lab">Corazón de hoy</span>'+hzc(a,b)+"<b>"+(a&&b?"¡Completo!":a?"Falta "+NOM("lu"):b?"Falta "+NOM("jm"):"Faltan los dos")+"</b>";$("empezar").textContent=(a||b)?"Repasar":"Empezar";
-   const t0=parse(today()),lun=new Date(t0);lun.setDate(t0.getDate()-((t0.getDay()+6)%7));let sm="";
-   for(let j=0;j<7;j++){const dd=new Date(lun);dd.setDate(lun.getDate()+j);const i=Math.round((dd-parse(casa.inicio))/864e5),v=i>=0&&i<=hoyN;sm+=hzc(v&&!!dJ[i],v&&!!dL[i]).replace("<svg",'<svg class="'+(i===hoyN?"h":"")+'"')}
-   $("semT").innerHTML='<span class="lab">Esta semana</span><span class="sem">'+sm+"</span><b>Hoy es el día "+(hoyN+1)+"</b>";
+   const a=!!dJ[cur],b=!!dL[cur];$("empezar").textContent=(a||b)?"Repasar":"Empezar";
+   const t0=parse(today()),lun=new Date(t0);lun.setDate(t0.getDate()-((t0.getDay()+6)%7));let sm="";const LET="LMMJVSD";
+   for(let j=0;j<7;j++){const dd=new Date(lun);dd.setDate(lun.getDate()+j);const i=Math.round((dd-parse(casa.inicio))/864e5),v=i>=0&&i<=hoyN,es=i===hoyN;sm+='<span class="'+(es?"hoy":"")+'">'+LET[j]+hzc(v&&!!dJ[i],v&&!!dL[i])+(es?"<i></i>":"")+"</span>"}
+   $("hoyEst").innerHTML='<span class="lab">Esta semana</span><span class="sem7">'+sm+'</span><span class="leg"><span><i style="background:#0a84ff"></i>'+NOM("jm")+'</span><span><i style="background:#ff5c93"></i>'+NOM("lu")+'</span></span>';
    try{drawHoyReto()}catch(e){}}
   $("pas").textContent=d.t;
   $("sorbo").textContent=refs(d);
@@ -777,7 +777,7 @@ function render(){
     st.innerHTML='<div class="stat"><b>'+kk+'</b><span>'+(kk===1?"día de racha":"días de racha")+'</span></div><div class="stat"><b>'+c+'</b><span>lecturas de '+pl.n+'</span></div>';
     w.append(t,m,st);ppl.append(w)};
   card(NOM("jm"),dJ,"var(--blue)");card(NOM("lu"),dL,"var(--coral)");
-  function hzc(a,b){return '<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z" fill="'+(a?"#0a84ff":"#e5e5ea")+'"/><path d="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="'+(b?"#ff6b57":"#e5e5ea")+'"/><path d="M100 44 L100 128" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>'}
+  function hzc(a,b){return '<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z" fill="'+(a?"#0a84ff":"#e5e5ea")+'"/><path d="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="'+(b?"#ff5c93":"#e5e5ea")+'"/><path d="M100 44 L100 128" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>'}
   $("cells").innerHTML=Array.from({length:pl.n},(_,i)=>{const a=!!dJ[i],b=!!od[i],h=a||b,dd=pl.day(i);return '<button class="cell k-'+catK(dd)+(h?" hz":"")+(i===hoyN?" now":"")+(i>hoyN?" lock":"")+'" data-i="'+i+'" aria-label="Día '+(i+1)+", "+catOf(dd).n+(i>hoyN?", aún cerrado":(a&&b?", lo terminaron los dos":a?", lo terminó "+NOM("jm"):b?", lo terminó "+NOM("lu"):""))+'">'+(h?"<span>"+(i+1)+"</span>"+hzc(a,b):(i+1))+'</button>'}).join("");
   $("plan").value=casa.plan;$("ini").value=casa.inicio;
 }
