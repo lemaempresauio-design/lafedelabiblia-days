@@ -65,7 +65,7 @@ body{color:var(--ink);font:17px/1.47 "Plus Jakarta Sans",-apple-system,"SF Pro T
 .sync i{width:7px;height:7px;border-radius:50%;background:var(--mute)}
 .sync.on i{background:var(--green)}
 .date{margin:18px 0 0;color:var(--mute);font-size:15px;font-weight:600}
-h1{font:800 34px/1.1 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.03em;margin:2px 0 16px}
+h1{font:700 26px/1.12 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.025em;margin:2px 0 14px}
 h2{font:700 22px/1.2 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:28px 0 10px}
 .card{background:var(--grp);border-radius:20px;padding:18px}
 .card+.card{margin-top:12px}
@@ -241,10 +241,32 @@ select,input[type=date]{font:16px "Plus Jakarta Sans",-apple-system,system-ui,sa
 .read{padding:22px 20px 14px}.read .lab{font-size:14px;font-weight:700;color:var(--blue)}
 #empezar{display:block;width:100%;min-height:56px;font-size:18px;margin:18px 0 0;border-radius:16px}
 .linkb{display:block;width:100%;min-height:46px;margin:4px 0 0;border:0;background:none;color:var(--blue);font:700 16px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
-.hoyest{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 18px;background:var(--grp);border-radius:20px}.hoyest svg{width:40px;height:36px;flex:none}.hoyest b{display:block;font-size:16px;line-height:1.3}.hoyest small{color:var(--mute);font-size:14px}
+.bar{font-size:13px;padding-top:10px}.bar .marca .logo{width:24px;height:24px}.sync{font-size:12px}
+#v-hoy>.date{margin-top:14px;font-size:13px;font-weight:500}#v-hoy>h1{font:700 23px/1.15 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.025em;margin:2px 0 14px}
+.portada{position:relative;overflow:hidden;border-radius:26px;padding:18px 20px 20px;color:#fff;background:linear-gradient(150deg,#46a2ff,#0a6cff 70%);box-shadow:0 12px 26px -10px rgba(10,108,255,.55)}
+.portada .c1,.portada .c2{position:absolute;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none}.portada .c1{width:210px;height:210px;right:-70px;top:-90px}.portada .c2{width:150px;height:150px;right:30px;bottom:-110px}
+.sello{position:absolute;right:18px;top:18px;width:68px;height:68px;border-radius:20px;background:#fff;display:grid;place-content:center;box-shadow:0 6px 14px rgba(0,40,120,.25)}.sello svg{width:54px;height:54px;display:block}
+.pnavd{position:relative;display:flex;align-items:center;gap:6px;min-height:30px}.pnavd button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:17px;line-height:1;cursor:pointer}.pnavd button:disabled{display:none}
+.chip{display:inline-block;font-size:12px;font-weight:600;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:20px}
+.kick{position:relative;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.75);margin-top:38px}
+.portada .pas{position:relative;font:700 26px/1.15 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.022em;margin:3px 0 8px;color:#fff;text-wrap:balance}
+.portada .frase{position:relative;font-size:14.5px;line-height:1.45;margin:0;color:rgba(255,255,255,.92)}.portada .frase b,.portada .frase strong{color:#fff;background:none;font-weight:700}
+.prow{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:16px}
+.prow #empezar{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;margin:0;border-radius:13px;background:#fff;color:#0a6cff;font-size:15px;font-weight:600}
+.prow #empezar:before{content:"";border-left:9px solid currentColor;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+.prow .linkb{width:auto;min-height:46px;margin:0;padding:0 16px;border-radius:13px;background:rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:600}
+.mos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mos .t{display:block;border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--grp);border-radius:20px;padding:14px;position:relative;overflow:hidden;font-size:14.5px;line-height:1.45}
+.mos .t[hidden]{display:none}.mos .w2{grid-column:1/-1}.mos .cream{background:#fff8e6}.mos .purple{background:#f6f0fd}.mos .coral{background:#fff1ee}
+.mos .lab{display:block;font-size:12px;font-weight:600;color:var(--mute)}.mos b{display:block;font:700 15px/1.2 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+.mos small{display:block;font-size:12px;color:var(--mute);margin-top:2px;line-height:1.35}
+#hoyEst svg{width:30px;height:27px;display:block;margin:8px 0 6px}
+#semT .sem{display:flex;gap:3px;margin:13px 0 11px}#semT .sem svg{width:17px;height:15px;flex:none}#semT .sem svg.h{transform:scale(1.25)}
+#hoyKey .lab{color:#b98300}#hoyKey .kv{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}#hoyKey .kv b{display:inline;font:inherit;font-weight:700}
+.mos .fila{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:12px}.tic{width:30px;height:30px;border-radius:9px;display:grid;place-content:center}.tic svg{width:17px;height:17px}
 .steps,.pnav,.enftop{display:none}
 body.enf .steps{display:block;margin-top:18px}body.enf .enftop{display:flex}
-body.enf .bar,body.enf .tabs,body.enf #v-hoy>.date,body.enf #v-hoy>h1,body.enf .read,body.enf .hoyest{display:none}
+body.enf .bar,body.enf .tabs,body.enf #v-hoy>.date,body.enf #v-hoy>h1,body.enf .read,body.enf .mos{display:none}
 .enftop{position:sticky;top:0;z-index:4;align-items:center;gap:12px;margin:0 -18px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 10px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #enfX{width:38px;height:38px;border-radius:50%;border:0;background:var(--grp);color:var(--ink);font-size:16px;cursor:pointer;flex:none}
 .segs{flex:1;display:flex;gap:5px}.segs i{flex:1;height:6px;border-radius:3px;background:var(--sep)}.segs i.on{background:var(--blue)}
@@ -277,7 +299,7 @@ button,.pill,summary{-webkit-user-select:none;user-select:none;touch-action:mani
 button{transition:transform .12s ease,opacity .12s ease}
 button:active:not(:disabled){transform:scale(.97);opacity:.82}
 .tabs button:active{transform:scale(.92)}
-.view:not([hidden]){animation:vIn .24s ease both}
+.view:not([hidden]){animation:vIn .24s ease}
 .steps.one .step:not([hidden]){animation:pIn .26s cubic-bezier(.2,.8,.2,1) both}
 .sheet:not([hidden]){animation:sUp .32s cubic-bezier(.2,.8,.2,1) both}
 body.enf .enftop{animation:vIn .2s ease both}
@@ -311,17 +333,23 @@ body.enf .instala{display:none}
   <section class="view" id="v-hoy">
     <div class="enftop" id="enfTop"><button id="enfX" aria-label="Salir del estudio">✕</button><div class="segs" id="segs"></div><span id="segN"></span></div>
     <div class="date" id="fecha"></div>
-    <h1>Hoy</h1>
+    <h1 id="saludo">Hoy</h1>
 
-    <div class="card read">
-      <div class="nav"><button id="prev" aria-label="Día anterior">‹</button><button id="next" aria-label="Día siguiente">›</button></div>
-      <div class="lab" id="dayLbl">Estudio del día 1</div>
+    <div class="read portada">
+      <i class="c1"></i><i class="c2"></i><div class="sello" id="sello" aria-hidden="true"></div>
+      <div class="pnavd"><button id="prev" aria-label="Día anterior">‹</button><span class="chip" id="dayLbl">Día 1 · 10 min</span><button id="next" aria-label="Día siguiente">›</button></div>
+      <div class="kick" id="kick">El tema de hoy</div>
       <div class="pas" id="pas">Mateo 1</div>
       <p class="frase" id="frase"></p>
-      <button class="pb go" id="empezar">Empezar · 10 min</button>
-      <button class="linkb" id="unMin">Solo tengo 1 minuto ›</button>
+      <div class="prow"><button class="pb go" id="empezar">Empezar</button><button class="linkb" id="unMin">1 minuto</button></div>
     </div>
-    <div class="hoyest" id="hoyEst"></div>
+    <div class="mos" id="mos">
+      <button class="t" id="hoyEst" aria-label="Corazón de hoy"></button>
+      <button class="t" id="semT" aria-label="Esta semana"></button>
+      <button class="t w2 cream" id="hoyKey" hidden></button>
+      <button class="t fila purple" id="hoyOra"><span class="tic" style="background:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg></span><span><b>Orar</b><small>Juntos o solo</small></span></button>
+      <button class="t fila coral" id="hoyReto"><span class="tic" style="background:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Reto de 3 días</b><small id="hoyRetoS">Día 1 de 3</small></span></button>
+    </div>
     <div class="card hero">
       <div class="rings" aria-hidden="true">
         <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#dbeafe" stroke-width="12"/><circle class="p" id="rMe" cx="60" cy="60" r="52" stroke="#0a84ff" stroke-width="12"/><circle cx="60" cy="60" r="37" stroke="#ffe1dc" stroke-width="12"/><circle class="p" id="rOt" cx="60" cy="60" r="37" stroke="#ff6b57" stroke-width="12"/></svg>
@@ -454,7 +482,7 @@ if(!enApp&&/iphone|ipad|ipod|android/i.test(navigator.userAgent))lista.then(()=>
   const im=document.createElement("img");im.src="icono-180.png";im.alt="";const t=document.createElement("div");t.style.flex="1";const b=document.createElement("b");b.textContent="Guárdala como app";const sp=document.createElement("span");
   sp.textContent=/android/i.test(navigator.userAgent)?"Toca ⋮ arriba y luego «Agregar a pantalla principal». Se abre sin la barra del navegador.":"Toca ••• abajo, luego Compartir y «Agregar a pantalla de inicio». Se abre sin la barra de Safari.";
   const x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","Cerrar");x.onclick=()=>{c.remove();try{localStorage.setItem("lfdb-instala","1")}catch(e){}};t.append(b,sp);c.append(im,t,x);
-  const est=document.getElementById("hoyEst");est?est.after(c):h.append(c)}catch(e){}});
+  const est=document.getElementById("mos")||document.getElementById("hoyEst");est?est.after(c):h.append(c)}catch(e){}});
 })();
 </script>
 <script>
@@ -573,8 +601,14 @@ function render(){
   $("lgOtN").textContent=ocnt+" / "+pl.n;
   const k=streak(done);
   $("hint").textContent=(hoyN<pl.n-1?"Un tema a la vez · mañana se abre el día "+(hoyN+2)+".":"Último estudio por ahora.");
-  $("next").disabled=cur>=hoyN;
-  $("dayLbl").textContent="Día "+(cur+1);{const a=!!dJ[cur],b=!!dL[cur];$("hoyEst").innerHTML=hzc(a,b)+"<div><b>"+(a&&b?"¡Corazón completo!":a?"José María ya terminó · falta Lourdes":b?"Lourdes ya terminó · falta José María":"Llenen juntos el corazón de hoy")+"</b><small>"+(cur<hoyN?"Están viendo un día anterior.":hoyN<pl.n-1?"Mañana se abre el día "+(hoyN+2)+".":"Último estudio por ahora.")+"</small></div>";$("empezar").textContent=(a||b)?"Repasar el estudio":"Empezar · 10 min"}
+  $("next").disabled=cur>=hoyN;$("prev").disabled=cur<=0;
+  $("dayLbl").textContent="Día "+(cur+1)+" · 10 min";$("kick").textContent=cur<hoyN?"Un día anterior":"El tema de hoy";
+  {const h=new Date().getHours();$("saludo").textContent=(h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches")+", "+YO;
+   const a=!!dJ[cur],b=!!dL[cur];$("hoyEst").innerHTML='<span class="lab">Corazón de hoy</span>'+hzc(a,b)+"<b>"+(a&&b?"¡Completo!":a?"Falta Lourdes":b?"Falta José María":"Faltan los dos")+"</b>";$("empezar").textContent=(a||b)?"Repasar":"Empezar";
+   const t0=parse(today()),lun=new Date(t0);lun.setDate(t0.getDate()-((t0.getDay()+6)%7));let sm="";
+   for(let j=0;j<7;j++){const dd=new Date(lun);dd.setDate(lun.getDate()+j);const i=Math.round((dd-parse(casa.inicio))/864e5),v=i>=0&&i<=hoyN;sm+=hzc(v&&!!dJ[i],v&&!!dL[i]).replace("<svg",'<svg class="'+(i===hoyN?"h":"")+'"')}
+   $("semT").innerHTML='<span class="lab">Esta semana</span><span class="sem">'+sm+"</span><b>Hoy es el día "+(hoyN+1)+"</b>";
+   try{drawHoyReto()}catch(e){}}
   $("pas").textContent=d.t;
   $("sorbo").textContent=refs(d);
   renderStudy(d);keyVerse();
@@ -663,6 +697,14 @@ function celebrar(k){const n=k==="lu"?"Lourdes":"José María",dJ=!!md("jm")[cur
   const b=document.createElement("b");b.textContent=dJ&&dL?"¡Los dos lo lograron!":"¡Lo lograste, "+n.split(" ")[0]+"!";const s=document.createElement("span");s.textContent=dJ&&dL?"El corazón de hoy está completo.":"Día "+(cur+1)+" listo. Dios habló hoy.";f.append(b,s);
   f.onclick=()=>f.remove();document.body.append(f);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}setTimeout(()=>f.remove(),window.__fest||2200)}
 $("empezar").onclick=()=>{pasos();setEnf(true)};
+const irPaso=n=>{pasoDia=keyOf();paso=n;pasos();setEnf(true)};
+$("hoyEst").onclick=()=>irPaso(document.querySelectorAll(".steps .step").length-1);
+$("hoyOra").onclick=()=>irPaso(4);
+$("hoyKey").onclick=()=>$("leer").click();
+$("semT").onclick=()=>show("plan");
+$("hoyReto").onclick=()=>openPara(YOK());
+function drawHoyReto(){const {s}=ciclo();$("hoyRetoS").textContent=hice(YOK(),calDay())?"Hecho hoy ✓":"Día "+(s+1)+" de 3"}
+try{$("sello").innerHTML=document.querySelector(".marca .logo").outerHTML}catch(e){}
 $("unMin").onclick=()=>{const e=curStudy,d=P().day(cur),box=$("cin");box.textContent="";box.className="sin cin uno1";box.style.setProperty("--cc","#0a84ff");
   const [b,c]=d.p[0],fx=LFP[b+"-"+c];
   if(e&&e.clave&&fx&&fx[e.clave]){const v=document.createElement("div");v.className="vv";rich(v,"«"+fx[e.clave]+"»");const r=document.createElement("div");r.className="vr";r.textContent=(b===18?"Salmo":B[b][0])+" "+c+":"+e.clave;box.append(v,r)}
@@ -799,9 +841,10 @@ $("leer").onclick=()=>{$("sheet").hidden=false;document.body.style.overflow="hid
 function mbar(){const m=$("mbar"),st=clean(estOf(keyOf()));if(!m||!st||!st.reto)return;const n=Object.keys(MV[keyOf()]||{}).length;m.textContent="Toca cada versículo donde aparece «"+st.reto.busca+"» · marcados: "+n}
 $("shClose").onclick=()=>{if(typeof drawReto==="function")drawReto();$("sheet").hidden=true;document.body.style.overflow="";sheetGen++};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)$("shClose").click()});
-let kvTok=0;async function keyVerse(){const tok=++kvTok,e=clean(estOf(keyOf())),el=$("keyv");el.textContent="";if(!e||!e.clave)return;const dd=P().day(cur),[b,c]=dd.p?dd.p[0]:dd.main[0];
+let kvTok=0;async function keyVerse(){const tok=++kvTok,e=clean(estOf(keyOf())),el=$("keyv");el.textContent="";$("hoyKey").hidden=true;if(!e||!e.clave)return;const dd=P().day(cur),[b,c]=dd.p?dd.p[0]:dd.main[0];
   try{const base=(await libro(b))[c-1]||[];const fx=LFP[b+"-"+c];const lf=fx&&fx[e.clave]?null:(LF[b+"-"+c]||await lfGet(b,c));const t=fx&&fx[e.clave]?fx[e.clave]:(lf&&lf.length===base.length&&lf[e.clave-1]);if(!t||tok!==kvTok)return;el.textContent="";
-    const w=document.createElement("div");w.className="keyv";const h=document.createElement("b");h.textContent="Versículo clave · "+(b===18?"Salmo":B[b][0])+" "+c+":"+e.clave;const s2=document.createElement("span");rich(s2,t);w.append(h,s2);el.append(w)}catch(x){}}
+    const w=document.createElement("div");w.className="keyv";const h=document.createElement("b");h.textContent="Versículo clave · "+(b===18?"Salmo":B[b][0])+" "+c+":"+e.clave;const s2=document.createElement("span");rich(s2,t);w.append(h,s2);el.append(w);
+    const hk=$("hoyKey");hk.textContent="";const hl=document.createElement("span");hl.className="lab";hl.textContent=h.textContent;const hv=document.createElement("span");hv.className="kv";rich(hv,"«"+t+"»");hk.append(hl,hv);hk.hidden=false}catch(x){}}
 const studyText=()=>{const e=curStudy;if(!e)return"";return plain([e.entiende, ...e.ideas, "Piensa. "+e.preguntas.join(" "), e.vive?"Vive. "+e.vive:"", "Ora. "+e.ora].filter(Boolean).join("\n\n"))};
 let speaking=false;
 $("listen").onclick=async()=>{if(!tts)return;if(speaking){tts.stop();return}const t=studyText();if(!t)return;try{await tts.speak(t.slice(0,2000),{language:"es",rate:1.25,voice:"airy"})}catch(e){if(e&&e.code==="not_granted")$("listen").hidden=true}};
@@ -815,8 +858,8 @@ setSync("En este equipo",false);
   try{tts=await window.claude?.use("tts")}catch(e){}
   if(tts)tts.onState(({state})=>{speaking=state==="speaking";$("listen").textContent=speaking?"Detener":"▶ Escuchar el estudio"});
   try{user=await window.claude?.use("user");db=await window.claude?.use("db")}catch(e){}
+  try{if(user&&(await user.isOwner())===false){YO="Lourdes";OTRO="José María"}}catch(e){}
   if(!db||!user){render();return}
-  try{if((await user.isOwner())===false){YO="Lourdes";OTRO="José María"}}catch(e){}
   meId=await user.id();if(!meId){db=null;render();return}
   setSync("Conectando…",false);
   const tm=setTimeout(()=>setSync("Sin conexión · en este equipo",false),10000);
@@ -968,7 +1011,7 @@ function openPara(q){
   [0,1,2].forEach(j=>{const x=document.createElement("span");x.className=j===s?"hoy":(j<s?"ya":"");x.textContent=(j<s&&hice(q,d0+j)?"✓ ":"")+"Día "+(j+1);dots.append(x)});
   const rc=document.createElement("div");rc.className="rcard";const rl=document.createElement("b");rl.textContent="Pon en práctica hoy";const rt=document.createElement("p");rich(rt,k.r[s]);
   const bt=document.createElement("button");bt.className="hice";const pinta=()=>{const on=hice(q,calDay());bt.classList.toggle("on",on);bt.textContent=on?"♥ ¡Lo hice!":"Lo hice"};pinta();
-  bt.onclick=()=>{HICE[q]=HICE[q]||{};if(HICE[q][calDay()])delete HICE[q][calDay()];else HICE[q][calDay()]=today();try{localStorage.setItem("lfdb-hice",JSON.stringify(HICE))}catch(e){}pinta();drawCorazon()};
+  bt.onclick=()=>{HICE[q]=HICE[q]||{};if(HICE[q][calDay()])delete HICE[q][calDay()];else HICE[q][calDay()]=today();try{localStorage.setItem("lfdb-hice",JSON.stringify(HICE))}catch(e){}pinta();drawCorazon();try{drawHoyReto()}catch(e){}};
   rc.append(rl,rt,bt);
   const nx=document.createElement("p");nx.className="falta";nx.textContent=s<2?"Mañana se abre el reto del día "+(s+2)+".":"Mañana empieza un reto nuevo.";
   const v=document.createElement("div");v.className="cvers";const vs=document.createElement("span");rich(vs,"«"+k.vers+"»");const r=document.createElement("b");r.textContent=k.ref;v.append(vs,r);
@@ -985,7 +1028,7 @@ function drawCorazon(){
 }
 $("cClose").onclick=()=>{$("csheet").hidden=true;$("cin").className="sin cin";document.body.style.overflow="";const c=$("corazon");if(c){c.classList.remove("eligiendo");c.querySelectorAll(".mitad").forEach(o=>o.classList.remove("luz","apaga"))}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("csheet").hidden)$("cClose").click()});
-drawCons();
+drawCons();try{drawHoyReto()}catch(e){}
 
 }
 </script>
