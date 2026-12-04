@@ -343,6 +343,15 @@ body.enf .pnav .pb{min-height:50px;font-size:16px;font-weight:600;border-radius:
 .dconf{font-size:14px;color:#3a3a3c;margin:12px 0 0;padding:11px 13px;border-radius:14px;background:var(--grp)}.dconf b{display:block;font-size:12px;color:var(--mute);font-weight:700}
 .dlock{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px;border-radius:16px;background:#f2f2f5;color:var(--mute);font-size:13.5px}.dlock svg{width:26px;height:26px;flex:none}.dlock b{display:block;color:var(--ink);font-size:15px;font-weight:700}
 .dsum .who{margin:14px 0 0}.dsum .abrir{margin-top:14px;font-size:16px;font-weight:600}.dsum .cvers{font-size:15.5px;margin:14px 0 0}
+#bienv{position:fixed;inset:0;z-index:60;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}#bienv[hidden]{display:none}
+.bv{max-width:430px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 26px) 22px 32px}
+.bv .ilu{width:158px;display:block;margin:0 auto 6px}.bv h2{font-size:25px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;text-align:center}
+.bv>p{color:var(--mute);font-size:14.5px;text-align:center;margin:0 0 20px}.bv label,.bv .bvl{display:block;font-size:12px;font-weight:600;color:var(--mute);margin:0 0 7px 2px;text-transform:none}
+.bv input{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--grp);padding:0 15px;font:600 17px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;color:var(--ink);margin:0 0 18px;-webkit-user-select:text;user-select:text}
+.bvg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 0 20px}.bvg button{border:0;padding:0;border-radius:18px;background:#eaf5ff;aspect-ratio:1/1.08;overflow:hidden;cursor:pointer;outline:3px solid transparent;outline-offset:-3px;transition:transform .15s,outline-color .15s}
+.bvg button.m{background:#fff0f5}.bvg button svg{width:100%;height:100%;display:block}.bvg button[aria-pressed=true]{outline-color:var(--blue);transform:scale(1.04)}.bvg button.m[aria-pressed=true]{outline-color:#ff5c93}
+.bv .pb.go{width:100%;min-height:50px;margin:0;font-weight:600}.bv .bvx[hidden]{display:none}#bvS[hidden]+label{margin-top:18px}.bv .bvx{display:block;margin:12px auto 0;border:0;background:none;color:var(--mute);font:600 14px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
+h1.sal{display:flex;align-items:center;justify-content:space-between;gap:12px}h1.sal #saludo{min-width:0}#yoAv{flex:none;width:46px;height:46px;border-radius:50%;border:0;padding:0;overflow:hidden;background:#eaf5ff;cursor:pointer}#yoAv svg{width:100%;height:100%;display:block}
 .view:not([hidden]){animation:vIn .24s ease}
 .steps.one .step:not([hidden]){animation:pIn .26s cubic-bezier(.2,.8,.2,1) both}
 .sheet:not([hidden]){animation:sUp .32s cubic-bezier(.2,.8,.2,1) both}
@@ -377,7 +386,7 @@ body.enf .instala{display:none}
   <section class="view" id="v-hoy">
     <div class="enftop" id="enfTop"><button id="enfX" aria-label="Salir del estudio">✕</button><div class="segs" id="segs"></div><span id="segN"></span></div>
     <div class="date" id="fecha"></div>
-    <h1 id="saludo">Hoy</h1>
+    <h1 class="sal"><span id="saludo">Hoy</span><button id="yoAv" aria-label="Cambiar mi nombre o mi personaje"></button></h1>
 
     <div class="read portada">
       <i class="c1"></i><i class="c2"></i><div class="sello" id="sello" aria-hidden="true"></div>
@@ -400,8 +409,8 @@ body.enf .instala{display:none}
         <div class="c"><b id="ringN">1</b><span>día</span></div>
       </div>
       <div class="leg">
-        <div><i style="background:var(--blue)"></i><span id="lgMe">José María</span><small id="lgMeN">0 / 260</small></div>
-        <div><i style="background:var(--coral)"></i><span id="lgOt">Lourdes</span><small id="lgOtN">0 / 260</small></div>
+        <div><i style="background:var(--blue)"></i><span id="lgMe">Esposo</span><small id="lgMeN">0 / 260</small></div>
+        <div><i style="background:var(--coral)"></i><span id="lgOt">Esposa</span><small id="lgOtN">0 / 260</small></div>
         <div class="hint" id="hint">Un tema a la vez.</div>
       </div>
     </div>
@@ -420,7 +429,7 @@ body.enf .instala{display:none}
           <div class="tx"><small id="tSub">Con piano suave de fondo. En silencio o en voz alta.</small><button id="tGo">Empezar</button><button class="sec" id="tReset" hidden>Reiniciar</button></div></div></div></div>
       <div class="step"><div class="cab" style="--c1:#ff9479;--c2:#ff5a4e"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="abrazo" aria-hidden="true"></div><span class="chip">Paso 6 de 6</span><h3>Para terminar</h3><p class="cabs">Guarden una frase y llenen el corazón de hoy.</p></div>
         <label for="nota" class="lbl">Una frase que te llevas hoy <small>(si quieres)</small></label><textarea id="nota"></textarea><div id="otraNota"></div>
-        <div class="marks"><div class="mkt">¿Quién terminó hoy?</div><div class="mkhz" id="mkHz" aria-hidden="true"></div><div class="mkr"><button class="mk" data-k="jm">José María</button><button class="mk lu" data-k="lu">Lourdes</button></div><div class="toca">Toca tu nombre para llenar el corazón de hoy.</div></div></div>
+        <div class="marks"><div class="mkt">¿Quién terminó hoy?</div><div class="mkhz" id="mkHz" aria-hidden="true"></div><div class="mkr"><button class="mk" data-k="jm">Esposo</button><button class="mk lu" data-k="lu">Esposa</button></div><div class="toca">Toca tu nombre para llenar el corazón de hoy.</div></div></div>
     </div>
     <div class="pnav" id="pnav"><button class="pb" id="pAnt">Atrás</button><div class="pdots" id="pdots"></div><button class="pb go" id="pSig">Siguiente</button></div>
 
@@ -431,7 +440,7 @@ body.enf .instala{display:none}
     <h1>Plan</h1>
     <div class="cats" id="cats" role="group" aria-label="Tipos de tema"></div>
     <div class="card plancal"><div class="cells" id="cells"></div>
-      <div class="key"><span><i style="background:var(--blue)"></i>José María</span><span><i style="background:var(--coral)"></i>Lourdes</span><span><i style="outline:2px solid var(--ink);outline-offset:1px;border-radius:3px"></i>Hoy</span></div>
+      <div class="key"><span><i style="background:var(--blue)"></i><b id="kJ" style="font-weight:inherit">Esposo</b></span><span><i style="background:var(--coral)"></i><b id="kL" style="font-weight:inherit">Esposa</b></span><span><i style="outline:2px solid var(--ink);outline-offset:1px;border-radius:3px"></i>Hoy</span></div>
     </div>
     <p class="foot">Cada color es un tipo de tema. Toquen un día para saber de qué trata; los que aún no llegan se pueden ver, pero se abren uno por día.</p>
     <h2>Ajustes</h2>
@@ -439,6 +448,7 @@ body.enf .instala{display:none}
       <div class="field"><label for="plan">Plan</label><select id="plan"><option value="temas">Un tema al día · 4 pasajes cortos</option></select></div>
       <div class="field"><label for="ini">Empezamos el</label><input type="date" id="ini"></div>
     </div>
+    <button class="pb" id="perfBtn" style="width:100%;margin-top:12px;font-weight:600">Cambiar mi nombre o mi personaje</button>
     <h2>Recordatorio</h2>
     <div class="list">
       <div class="field"><label for="momento">Leemos</label><select id="momento"><option value="06:45">con el café de la mañana</option><option value="13:30">en la siesta de Salvador</option><option value="20:30" selected>cuando los niños se duermen</option><option value="otra">a otra hora</option></select></div>
@@ -450,15 +460,15 @@ body.enf .instala{display:none}
   </section>
 
   <section class="view" id="v-nos" hidden>
-    <div class="date">José María y Lourdes</div>
+    <div class="date" id="nosD">Los dos</div>
     <h1>Nosotros</h1>
     <div class="card corazon" id="corazon">
       <div class="lab">Un mismo corazón</div>
       <svg viewBox="-20 -14 240 206" role="group" aria-label="Corazón de José María y Lourdes">
         <defs><linearGradient id="hzA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aaeff"/><stop offset="1" stop-color="#0a6cff"/></linearGradient>
         <linearGradient id="hzB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa36e"/><stop offset="1" stop-color="#ff5a4e"/></linearGradient></defs>
-        <g class="mitad" data-q="jm" role="button" tabindex="0" aria-label="Reto como esposo, José María"><path class="halo" d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z" fill="#8cc4ff"/><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z" fill="url(#hzA)"/><text x="56" y="84">José</text><text x="56" y="102">María</text></g>
-        <g class="mitad" data-q="lu" role="button" tabindex="0" aria-label="Reto como esposa, Lourdes"><path class="halo" d="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="#ffb3a6"/><path d="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="url(#hzB)"/><text x="144" y="93">Lourdes</text></g>
+        <g class="mitad" data-q="jm" role="button" tabindex="0" aria-label="Reto como esposo, José María"><path class="halo" d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z" fill="#8cc4ff"/><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z" fill="url(#hzA)"/><text x="56" y="93" id="hzJ">Esposo</text></g>
+        <g class="mitad" data-q="lu" role="button" tabindex="0" aria-label="Reto como esposa, Lourdes"><path class="halo" d="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="#ffb3a6"/><path d="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="url(#hzB)"/><text x="144" y="93" id="hzL">Esposa</text></g>
         <path d="M100 44 L100 128" stroke="#fff" stroke-width="3.5" stroke-linecap="round" pointer-events="none"/>
       </svg>
       <div class="corH">Toca tu mitad</div>
@@ -483,6 +493,10 @@ body.enf .instala{display:none}
   <button data-v="nos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.2a5 5 0 0 1 6.5 4.8"/></svg>Nosotros</button>
 </div></nav>
 
+<div id="bienv" hidden><div class="bv"><div id="bvIlu"></div><h2 id="bvT">Bienvenidos</h2><p id="bvS">Diez minutos al día en la Biblia, para los dos.</p>
+<label for="bvN">¿Cómo te llamas?</label><input id="bvN" maxlength="24" autocomplete="given-name" autocapitalize="words" placeholder="Tu nombre">
+<div class="bvl">Elige tu personaje</div><div class="bvg" id="bvG" role="group" aria-label="Personajes"></div>
+<button class="pb go" id="bvGo" disabled>Entrar</button><button class="bvx" id="bvX" hidden>Cancelar</button></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
@@ -495,8 +509,7 @@ body.enf .instala{display:none}
 #gate .go{margin-top:18px;min-height:54px;border:0;border-radius:16px;background:#0a84ff;color:#fff;font:700 17px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;width:100%;cursor:pointer}#gate .go[disabled]{opacity:.4}
 #gate small{display:block;color:#86868b;margin-top:12px;font-size:13px}
 </style>
-<div id="gate" hidden><img src="icono-512.png" alt="" style="width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.08);margin:0 0 18px"><h1>lafedelabiblia days</h1><p>¿Quién está usando este celular?</p>
-<div class="who"><button data-q="jm">José María</button><button class="lu" data-q="lu">Lourdes</button></div>
+<div id="gate" hidden><img src="icono-512.png" alt="" style="width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.08);margin:0 0 18px"><h1>lafedelabiblia days</h1><p>Escriban el PIN de su casa. Es el mismo en los dos celulares.</p>
 <div id="pinBox"><label for="pin">PIN de la casa</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••"></div>
 <button class="go" id="gateGo" disabled>Entrar</button><small>Se pide una sola vez en este celular.</small></div>
 <script>
@@ -505,15 +518,16 @@ const K="lfdb-web",cfg=window.FIREBASE_CONFIG||null;let st={};try{st=JSON.parse(
 let listo;const lista=new Promise(r=>listo=r);
 const hex=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("lfdb:"+t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
 function gate(){const g=document.getElementById("gate");g.hidden=false;if(!cfg)document.getElementById("pinBox").hidden=true;
-  let q=null;const go=document.getElementById("gateGo"),pin=document.getElementById("pin");const chk=()=>go.disabled=!q||(cfg&&pin.value.trim().length<4);
-  g.querySelectorAll(".who button").forEach(b=>b.onclick=()=>{q=b.dataset.q;g.querySelectorAll(".who button").forEach(x=>x.setAttribute("aria-pressed",x===b));chk()});pin.oninput=chk;
+  let q=st.q||"";const go=document.getElementById("gateGo"),pin=document.getElementById("pin");const chk=()=>go.disabled=!!(cfg&&pin.value.trim().length<4);
+  pin.oninput=chk;chk();
   go.onclick=async()=>{st={q,casa:cfg?await hex(pin.value.trim()):""};try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}g.hidden=true;listo()}}
-const arr=()=>{if(st.q&&(st.casa||!cfg))listo();else gate()};
+const arr=()=>{if(st.casa||!cfg)listo();else gate()};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arr);else arr();
 let fs=null;
 const db=async()=>{await lista;if(!cfg||!st.casa)return null;if(!fs){firebase.initializeApp(cfg);fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}}
   const R="casas/"+st.casa+"/";return{doc:p=>fs.doc(R+p),collection:p=>fs.collection(R+p)}};
-const user={isOwner:async()=>{await lista;return st.q==="jm"},id:async()=>{await lista;return st.q},profiles:async()=>({jm:{name:"José María"},lu:{name:"Lourdes"}})};
+const yo=()=>{try{return JSON.parse(localStorage.getItem("lfdb-yo")).k}catch(e){return st.q||"jm"}};
+const user={isOwner:async()=>{await lista;return yo()==="jm"},id:async()=>{await lista;return yo()},profiles:async()=>({jm:{name:"José María"},lu:{name:"Lourdes"}})};
 let cb=()=>{};
 const voz=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));return vs.find(v=>/paulina|m[oó]nica|marisol|sof[ií]a|ang[eé]lica|isabela|female|mujer/i.test(v.name))||vs.find(v=>/es-(MX|US|419|EC|CO)/i.test(v.lang))||vs[0]||null};
 const tts="speechSynthesis" in window?{onState:f=>cb=f,stop:()=>{speechSynthesis.cancel();cb({state:"idle"})},
@@ -619,7 +633,7 @@ const $=id=>document.getElementById(id);
 const fecha=new Date().toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
 $("fecha").textContent=fecha.charAt(0).toUpperCase()+fecha.slice(1);
 
-let YO="José María",OTRO="Lourdes";
+let YO="",OTRO="",YOKEY="jm",YOP=null;try{YOP=JSON.parse(localStorage.getItem("lfdb-yo")||"null");if(YOP&&(YOP.k==="jm"||YOP.k==="lu"))YOKEY=YOP.k;else YOP=null}catch(e){YOP=null}
 let casa={plan:"temas",inicio:today()},mine={done:{},notas:{}},others={},meId=null,names={},cur=null,db=null,user=null,tts=null,sample=null;
 const LS="lfdb-days";
 try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){casa=s.casa||casa;mine=s.mine||mine}}catch(e){}
@@ -628,8 +642,18 @@ const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({casa,mine}))}ca
 const P=()=>PLANS.temas;
 const ref=x=>(x[0]===18?"Salmo":B[x[0]][0])+" "+x[1]+":"+x[2]+(x[3]>x[2]?"–"+x[3]:"");
 const refs=d=>d.p.map(ref).join(" · ");
-let marcas={jm:{},lu:{}};try{const m=JSON.parse(localStorage.getItem("lfdb-marcas")||"null");if(m&&m.jm&&m.lu)marcas=m}catch(e){}
-const YOK=()=>YO==="Lourdes"?"lu":"jm";
+let mListo=false,marcas={jm:{},lu:{}};try{const m=JSON.parse(localStorage.getItem("lfdb-marcas")||"null");if(m&&m.jm&&m.lu)marcas=m}catch(e){}
+const YOK=()=>YOKEY;
+const PF=k=>(marcas._p&&marcas._p[k])||(YOP&&YOP.k===k?YOP:null)||null;
+const NOM=k=>{const p=PF(k);return (p&&p.n)||(k==="jm"?"Esposo":"Esposa")};
+const pn=t=>String(t).replace(/José María/g,()=>{const p=PF("jm");return (p&&p.n)||"tu esposo"}).replace(/Lourdes/g,()=>{const p=PF("lu");return (p&&p.n)||"tu esposa"});
+function aplicaPerfil(){YO=NOM(YOKEY);OTRO=NOM(YOKEY==="jm"?"lu":"jm");const a=PF("jm"),b=PF("lu");try{ILU.set(a&&a.av,b&&b.av)}catch(e){}
+  const tx=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};tx("lgMe",NOM("jm"));tx("lgOt",NOM("lu"));tx("kJ",NOM("jm"));tx("kL",NOM("lu"));tx("nosD",NOM("jm")+" y "+NOM("lu"));
+  const hzT=(id,n,x)=>{const e=document.getElementById(id);if(!e)return;e.textContent="";const c=n.lastIndexOf(" "),p=n.length>8&&c>0?[n.slice(0,c),n.slice(c+1)]:[n],lg=Math.max(...p.map(t=>t.length));e.style.fontSize=lg>10?"11px":"";
+    p.forEach((t,i)=>{const ts=document.createElementNS("http://www.w3.org/2000/svg","tspan");ts.setAttribute("x",x);ts.setAttribute("y",p.length>1?(i?102:84):93);ts.textContent=t;e.append(ts)})};hzT("hzJ",NOM("jm"),56);hzT("hzL",NOM("lu"),144);
+  const at=(q,t)=>{const e=document.querySelector(q);if(e)e.setAttribute("aria-label",t)};at("#corazon svg","Corazón de "+NOM("jm")+" y "+NOM("lu"));at('.mitad[data-q="jm"]',"Reto como esposo, "+NOM("jm"));at('.mitad[data-q="lu"]',"Reto como esposa, "+NOM("lu"));
+  try{const y=document.getElementById("yoAv");if(y)y.innerHTML=ILU.av((PF(YOKEY)||{}).av||(YOKEY==="jm"?"h1":"m1"))}catch(e){}}
+function repinta(){aplicaPerfil();try{drawCab()}catch(e){}try{drawCons()}catch(e){}try{drawCorazon()}catch(e){}try{render()}catch(e){}}
 const md=k=>(marcas[k]&&marcas[k][casa.plan])||{};
 const myDone=()=>md(YOK());
 let diaVisto=null;setInterval(()=>{if(diaVisto&&today()!==diaVisto){cur=null;render()}},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&diaVisto&&today()!==diaVisto){cur=null;render()}});
@@ -653,7 +677,7 @@ function render(){
   $("next").disabled=cur>=hoyN;$("prev").disabled=cur<=0;
   $("dayLbl").textContent="Día "+(cur+1)+" · 10 min";$("kick").textContent=(cur<hoyN?"Un día anterior":"El tema de hoy")+" · "+catOf(d).n;
   {const h=new Date().getHours();$("saludo").textContent=(h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches")+", "+YO;
-   const a=!!dJ[cur],b=!!dL[cur];$("hoyEst").innerHTML='<span class="lab">Corazón de hoy</span>'+hzc(a,b)+"<b>"+(a&&b?"¡Completo!":a?"Falta Lourdes":b?"Falta José María":"Faltan los dos")+"</b>";$("empezar").textContent=(a||b)?"Repasar":"Empezar";
+   const a=!!dJ[cur],b=!!dL[cur];$("hoyEst").innerHTML='<span class="lab">Corazón de hoy</span>'+hzc(a,b)+"<b>"+(a&&b?"¡Completo!":a?"Falta "+NOM("lu"):b?"Falta "+NOM("jm"):"Faltan los dos")+"</b>";$("empezar").textContent=(a||b)?"Repasar":"Empezar";
    const t0=parse(today()),lun=new Date(t0);lun.setDate(t0.getDate()-((t0.getDay()+6)%7));let sm="";
    for(let j=0;j<7;j++){const dd=new Date(lun);dd.setDate(lun.getDate()+j);const i=Math.round((dd-parse(casa.inicio))/864e5),v=i>=0&&i<=hoyN;sm+=hzc(v&&!!dJ[i],v&&!!dL[i]).replace("<svg",'<svg class="'+(i===hoyN?"h":"")+'"')}
    $("semT").innerHTML='<span class="lab">Esta semana</span><span class="sem">'+sm+"</span><b>Hoy es el día "+(hoyN+1)+"</b>";
@@ -663,7 +687,7 @@ function render(){
   {const g=$("pasG");g.textContent="";(d.p||[]).forEach((x,i)=>{const b=document.createElement("button"),n=document.createElement("i"),t=document.createElement("b"),m=document.createElement("small");n.textContent=i+1;t.textContent=ref(x);m.textContent="Leer ›";b.append(n,t,m);b.onclick=()=>{irPas=i;$("leer").click()};g.append(b)})}
   renderStudy(d);keyVerse();
   $("mkHz").innerHTML=hzc(!!dJ[cur],!!dL[cur]);
-  document.querySelectorAll(".mk[data-k]").forEach(b=>{const on=!!md(b.dataset.k)[cur];b.classList.toggle("on",on);b.textContent=(on?"✓ ":"")+(b.dataset.k==="jm"?"José María":"Lourdes")});
+  document.querySelectorAll(".mk[data-k]").forEach(b=>{const on=!!md(b.dataset.k)[cur];b.classList.toggle("on",on);b.textContent=(on?"✓ ":"")+NOM(b.dataset.k)});
   if(document.activeElement!==$("nota"))$("nota").value=((mine.notas||{})[casa.plan]||{})[cur]||"";
   const on=$("otraNota");on.innerHTML="";
   ok.forEach(([id,o])=>{const t=((o.notas||{})[casa.plan]||{})[cur];if(t){const dv=document.createElement("div");dv.className="otra";const b=document.createElement("b");b.textContent=OTRO+": ";dv.append(b,document.createTextNode(t));on.append(dv)}});
@@ -674,9 +698,9 @@ function render(){
     const st=document.createElement("div");st.className="stats";const kk=streak(dn);
     st.innerHTML='<div class="stat"><b>'+kk+'</b><span>'+(kk===1?"día de racha":"días de racha")+'</span></div><div class="stat"><b>'+c+'</b><span>lecturas de '+pl.n+'</span></div>';
     w.append(t,m,st);ppl.append(w)};
-  card("José María",dJ,"var(--blue)");card("Lourdes",dL,"var(--coral)");
+  card(NOM("jm"),dJ,"var(--blue)");card(NOM("lu"),dL,"var(--coral)");
   function hzc(a,b){return '<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z" fill="'+(a?"#0a84ff":"#e5e5ea")+'"/><path d="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="'+(b?"#ff6b57":"#e5e5ea")+'"/><path d="M100 44 L100 128" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>'}
-  $("cells").innerHTML=Array.from({length:pl.n},(_,i)=>{const a=!!dJ[i],b=!!od[i],h=a||b,dd=pl.day(i);return '<button class="cell k-'+catK(dd)+(h?" hz":"")+(i===hoyN?" now":"")+(i>hoyN?" lock":"")+'" data-i="'+i+'" aria-label="Día '+(i+1)+", "+catOf(dd).n+(i>hoyN?", aún cerrado":(a&&b?", lo terminaron los dos":a?", lo terminó José María":b?", lo terminó Lourdes":""))+'">'+(h?"<span>"+(i+1)+"</span>"+hzc(a,b):(i+1))+'</button>'}).join("");
+  $("cells").innerHTML=Array.from({length:pl.n},(_,i)=>{const a=!!dJ[i],b=!!od[i],h=a||b,dd=pl.day(i);return '<button class="cell k-'+catK(dd)+(h?" hz":"")+(i===hoyN?" now":"")+(i>hoyN?" lock":"")+'" data-i="'+i+'" aria-label="Día '+(i+1)+", "+catOf(dd).n+(i>hoyN?", aún cerrado":(a&&b?", lo terminaron los dos":a?", lo terminó "+NOM("jm"):b?", lo terminó "+NOM("lu"):""))+'">'+(h?"<span>"+(i+1)+"</span>"+hzc(a,b):(i+1))+'</button>'}).join("");
   $("plan").value=casa.plan;$("ini").value=casa.inicio;
 }
 
@@ -709,7 +733,7 @@ function openDia(i){
     if(e){const [bk,ch]=d.p[0],fx=LFP[bk+"-"+ch];
       if(e.clave&&fx&&fx[e.clave]){const v=document.createElement("div");v.className="cvers";const vs=document.createElement("span");rich(vs,"«"+fx[e.clave]+"»");const rb=document.createElement("b");rb.textContent=(bk===18?"Salmo":B[bk][0])+" "+ch+":"+e.clave;v.append(vs,rb);box.append(v)}}
     const who=document.createElement("div");who.className="who";
-    [["jm","José María","#0a84ff"],["lu","Lourdes","#ff6b57"]].forEach(([k,n,c])=>{const f=md(k)[i];if(f){const sp=document.createElement("span");sp.style.background=c;sp.textContent="♥ "+n+" · "+fFecha(f);who.append(sp)}});
+    [["jm",NOM("jm"),"#0a84ff"],["lu",NOM("lu"),"#ff6b57"]].forEach(([k,n,c])=>{const f=md(k)[i];if(f){const sp=document.createElement("span");sp.style.background=c;sp.textContent="♥ "+n+" · "+fFecha(f);who.append(sp)}});
     if(who.childNodes.length)box.append(who);else{const f=document.createElement("p");f.className="falta";f.textContent="Todavía no lo terminan.";box.append(f)}
     const go=document.createElement("button");go.className="abrir";go.textContent="Abrir el estudio ›";go.onclick=()=>{$("cClose").click();cur=i;setEnf(false);render();show("hoy")};box.append(go)}
   $("csheet").querySelector(".shtit").textContent="Día "+(i+1);$("csheet").hidden=false;document.body.style.overflow="hidden";$("cbody").scrollTop=0;
@@ -732,7 +756,7 @@ const keyOf=()=>casa.plan+"-"+cur;
 const clean=v=>{if(!v||typeof v!=="object")return null;const S=x=>typeof x==="string"?x.slice(0,600):"";const A=x=>Array.isArray(x)?x.map(S).filter(Boolean).slice(0,4):[];const cfv=v.conf&&typeof v.conf==="object"?{cap:Number.isInteger(v.conf.cap)&&v.conf.cap>=1&&v.conf.cap<=32?v.conf.cap:0,nota:S(v.conf.nota)}:null;const rt=v.reto&&typeof v.reto==="object"&&["contar","elegir","vf","palabra"].includes(v.reto.tipo)?{tipo:v.reto.tipo,pide:S(v.reto.pide),frase:S(v.reto.frase).slice(0,220),correctas:Array.isArray(v.reto.correctas)?v.reto.correctas.map(x=>String(x).toLowerCase().replace(/[^a-záéíóúüñ]/g,"")).filter(Boolean).slice(0,3):[],busca:S(v.reto.busca).slice(0,60),opciones:A(v.reto.opciones).slice(0,3),respuesta:v.reto.tipo==="vf"?!!v.reto.respuesta:(Number.isInteger(v.reto.respuesta)?v.reto.respuesta:-1),porque:S(v.reto.porque)}:null;
 const o={reto:rt&&rt.pide&&rt.porque&&(rt.tipo!=="elegir"||rt.opciones.length>=2)&&(rt.tipo!=="palabra"||(rt.frase&&rt.correctas.length))?rt:null,conf:cfv,clave:Number.isInteger(v.clave)&&v.clave>0&&v.clave<200?v.clave:0,entiende:S(v.entiende),ideas:A(v.ideas),preguntas:A(v.preguntas),vive:S(v.vive),ora:S(v.ora)};return o.entiende&&o.preguntas.length?o:null};
 let curStudy=null,genBusy=false,autoTried={};
-const parr=(el,t)=>{el.textContent="";String(t||"").split(/\n\s*\n/).forEach(x=>{if(!x.trim())return;const q=document.createElement("p");rich(q,x.trim());el.append(q)})};const rich=(el,t)=>{el.textContent="";String(t||"").split("**").forEach((p,i)=>{if(!p)return;if(i%2){const b=document.createElement("strong");b.textContent=p;el.append(b)}else el.append(document.createTextNode(p))})};
+const parr=(el,t)=>{el.textContent="";String(t||"").split(/\n\s*\n/).forEach(x=>{if(!x.trim())return;const q=document.createElement("p");rich(q,x.trim());el.append(q)})};const rich=(el,t)=>{el.textContent="";pn(t||"").split("**").forEach((p,i)=>{if(!p)return;if(i%2){const b=document.createElement("strong");b.textContent=p;el.append(b)}else el.append(document.createTextNode(p))})};
 const plain=t=>String(t||"").replace(/\*\*/g,"");
 const RT=(()=>{try{return JSON.parse(localStorage.getItem("lfdb-retos")||"{}")}catch(e){return{}}})();
 const saveRT=()=>{try{localStorage.setItem("lfdb-retos",JSON.stringify(RT))}catch(e){}};
@@ -746,7 +770,7 @@ function pasos(){const st=[...document.querySelectorAll(".steps .step")];$("step
 $("pAnt").onclick=()=>{if(paso>0){paso--;pasos();window.scrollTo(0,0)}};
 $("pSig").onclick=()=>{const n=document.querySelectorAll(".steps .step").length;if(paso===n-1){const mk=document.querySelector(".step .marks");if(!md("jm")[cur]&&!md("lu")[cur]&&!mk.classList.contains("pide")){mk.classList.add("pide");mk.scrollIntoView({block:"center"});return}mk.classList.remove("pide");paso=0;setEnf(false);render();return}if(paso<n-1){paso++;pasos();window.scrollTo(0,0)}};
 $("enfX").onclick=()=>setEnf(false);
-function celebrar(k){const n=k==="lu"?"Lourdes":"José María",dJ=!!md("jm")[cur]||k==="jm",dL=!!md("lu")[cur]||k==="lu";
+function celebrar(k){const n=NOM(k),dJ=!!md("jm")[cur]||k==="jm",dL=!!md("lu")[cur]||k==="lu";
   const L="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z",R2="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z";
   const f=document.createElement("div");f.className="festejo";f.setAttribute("role","status");
   f.innerHTML='<svg viewBox="0 0 200 180"><path d="'+L+'" fill="'+(dJ?"#0a84ff":"#e5e5ea")+'"/><path d="'+R2+'" fill="'+(dL?"#ff6b57":"#e5e5ea")+'"/><path d="M100 44 L100 128" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
@@ -768,7 +792,7 @@ $("unMin").onclick=()=>{const e=curStudy,d=P().day(cur),box=$("cin");box.textCon
   const p=document.createElement("p");p.className="pp";rich(p,e?String(e.entiende).split(/\n\s*\n/)[0]:"Tema de hoy: **"+d.t+"**.");box.append(p);
   const o=document.createElement("div");o.className="oo";const ob=document.createElement("b");ob.textContent="Ora";const os=document.createElement("span");rich(os,e&&e.ora?e.ora.split(/(?<=\.)\s/)[0]:"Señor, háblanos hoy por tu Palabra. Amén.");o.append(ob,os);box.append(o);
   const t=document.createElement("div");t.className="mkt";t.style.marginTop="22px";t.textContent="¿Quién lo hizo?";const row=document.createElement("div");row.className="mkr";
-  [["jm","José María"],["lu","Lourdes"]].forEach(([k,n])=>{const bt=document.createElement("button");bt.className="mk"+(k==="lu"?" lu":"");const on=!!md(k)[cur];bt.classList.toggle("on",on);bt.textContent=(on?"✓ ":"")+n;bt.onclick=()=>{if(md(k)[cur])return;marcas[k]=marcas[k]||{};const dd=marcas[k][casa.plan]=marcas[k][casa.plan]||{};dd[cur]=today();saveMarcas();render();$("cClose").click();celebrar(k)};row.append(bt)});
+  [["jm",NOM("jm")],["lu",NOM("lu")]].forEach(([k,n])=>{const bt=document.createElement("button");bt.className="mk"+(k==="lu"?" lu":"");const on=!!md(k)[cur];bt.classList.toggle("on",on);bt.textContent=(on?"✓ ":"")+n;bt.onclick=()=>{if(md(k)[cur])return;marcas[k]=marcas[k]||{};const dd=marcas[k][casa.plan]=marcas[k][casa.plan]||{};dd[cur]=today();saveMarcas();render();$("cClose").click();celebrar(k)};row.append(bt)});
   const nt=document.createElement("p");nt.className="hint";nt.style.textAlign="center";nt.textContent="Un minuto también cuenta. Mañana, si pueden, el estudio completo.";
   box.append(t,row,nt);abrirSheet("1 minuto con Dios")};
 $("momento").onchange=()=>{const v=$("momento").value;$("horaF").hidden=v!=="otra";if(v!=="otra")$("hora").value=v};
@@ -911,13 +935,25 @@ $("listen").onclick=async()=>{if(!tts)return;if(speaking){tts.stop();return}cons
 render();
 setSync("En este equipo",false);
 
+let perfilOk;const perfilListo=new Promise(r=>perfilOk=r);
+const AVN={h1:"Hombre con barba",h2:"Hombre sin barba",h3:"Hombre moreno con barba",h4:"Hombre moreno sin barba",m1:"Mujer de cabello teñido",m2:"Mujer de cabello negro",m3:"Mujer morena de cabello teñido",m4:"Mujer morena de cabello negro"};
+function abrirPerfil(primera){const B=$("bienv"),inp=$("bvN"),g=$("bvG"),go=$("bvGo");let sel=YOP?YOP.av:null;
+  if(primera&&!YOP){try{const w=JSON.parse(localStorage.getItem("lfdb-web")||"{}");if(w.q==="jm"){inp.value="José María";sel="h1"}else if(w.q==="lu"){inp.value="Lourdes";sel="m1"}}catch(e){}}else if(YOP)inp.value=YOP.n;
+  $("bvIlu").innerHTML=ILU("abrazo","#eef6ff");$("bvT").textContent=primera?"Bienvenidos":"Tu nombre y tu personaje";$("bvS").hidden=!primera;go.textContent=primera?"Entrar":"Guardar";$("bvX").hidden=primera;
+  const chk=()=>{go.disabled=!inp.value.trim()||!sel};g.textContent="";
+  Object.keys(ILU.AV).forEach(id=>{const b=document.createElement("button");b.type="button";b.className=ILU.AV[id].w==="ella"?"m":"";b.setAttribute("aria-label",AVN[id]);b.setAttribute("aria-pressed",id===sel);b.innerHTML=ILU.av(id);
+    b.onclick=()=>{sel=id;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));chk()};g.append(b)});
+  inp.oninput=chk;chk();$("bvX").onclick=()=>{B.hidden=true};
+  go.onclick=()=>{const n=inp.value.trim().slice(0,24);if(!n||!sel)return;YOKEY=ILU.AV[sel].w==="el"?"jm":"lu";YOP={k:YOKEY,n,av:sel};try{localStorage.setItem("lfdb-yo",JSON.stringify(YOP))}catch(e){}
+    marcas._p=marcas._p||{};marcas._p[YOKEY]={n,av:sel};try{localStorage.setItem("lfdb-marcas",JSON.stringify(marcas))}catch(e){}if(db&&mListo)saveMarcas();B.hidden=true;repinta();perfilOk()};
+  B.hidden=false;B.scrollTop=0}
 (async()=>{
   try{sample=await window.claude?.use("sample")}catch(e){}
   if(sample)render();
   try{tts=await window.claude?.use("tts")}catch(e){}
   if(tts)tts.onState(({state})=>{speaking=state==="speaking";$("listen").textContent=speaking?"Detener":"▶ Escuchar el estudio"});
   try{user=await window.claude?.use("user");db=await window.claude?.use("db")}catch(e){}
-  try{if(user&&(await user.isOwner())===false){YO="Lourdes";OTRO="José María"}}catch(e){}
+  await perfilListo;
   if(!db||!user){render();return}
   meId=await user.id();if(!meId){db=null;render();return}
   setSync("Conectando…",false);
@@ -925,11 +961,12 @@ setSync("En este equipo",false);
   let first=true;
   const resolveNames=async()=>{try{const ids=[meId,...Object.keys(others)];const ps=await user.profiles(ids);ids.forEach(id=>{const n=ps[id]&&ps[id].name;if(n)names[id]=n.split(" ")[0]})}catch(e){}render()};
   db.doc("casa/ajustes").onSnapshot(s=>{if(s.exists){const v=s.data();if(v.plan&&PLANS[v.plan])casa.plan=v.plan;if(typeof v.inicio==="string"&&/^\d{4}-\d\d-\d\d$/.test(v.inicio))casa.inicio=v.inicio;saveLocal();render()}else if(!s.metadata.fromCache){saveCasa()}},()=>{});
-  let mFirst=true;db.doc("casa/marcas").onSnapshot(s=>{if(s.metadata.fromCache&&!s.exists)return;const v=s.exists?s.data():{};const nm={jm:{},lu:{}};let changed=false;
+  let mFirst=true;db.doc("casa/marcas").onSnapshot(s=>{if(s.metadata.fromCache&&!s.exists)return;const v=s.exists?s.data():{};const nm={jm:{},lu:{}};let changed=false;{const vp=v._p&&typeof v._p==="object"?v._p:{},lp=marcas._p||{};nm._p={};for(const k of ["jm","lu"]){const r=vp[k];if(r&&typeof r.n==="string"&&r.n.trim()&&ILU.AV[r.av])nm._p[k]={n:r.n.trim().slice(0,24),av:r.av};
+      if(mFirst&&lp[k]&&(k===YOKEY||!nm._p[k])){const o=nm._p[k];if(!o||o.n!==lp[k].n||o.av!==lp[k].av){nm._p[k]=lp[k];changed=true}}}}
     for(const k of ["jm","lu"]){const r=v[k]&&typeof v[k]==="object"?v[k]:{};for(const p in r){if(!PLANS[p]||typeof r[p]!=="object")continue;nm[k][p]={};for(const i in r[p])if(/^\d+$/.test(i)&&typeof r[p][i]==="string")nm[k][p][i]=r[p][i]}
       if(mFirst)for(const p in marcas[k]||{})for(const i in marcas[k][p]){nm[k][p]=nm[k][p]||{};if(!nm[k][p][i]){nm[k][p][i]=marcas[k][p][i];changed=true}}}
     marcas=nm;try{localStorage.setItem("lfdb-marcas",JSON.stringify(marcas))}catch(e){}
-    if(mFirst&&!s.metadata.fromCache){mFirst=false;if(changed||!s.exists)saveMarcas()}render()},()=>{});
+    if(mFirst&&!s.metadata.fromCache){mFirst=false;mListo=true;if(changed||!s.exists)saveMarcas()}repinta()},()=>{});
   db.collection("estudios2").onSnapshot(s=>{s.docs.forEach(d=>{const c=clean(d.data());if(c)EST[d.id]=c});render()},()=>{});
   db.collection("lecturas").onSnapshot(s=>{
     others={};let mineFound=false;
@@ -940,9 +977,14 @@ setSync("En este equipo",false);
 })();
 const CONS=[{"t": "Al despertar","s": "El primer abrazo del día","c": "#ff9f0a","ref": "Lamentaciones 3:22-23","vers": "Por la misericordia de Jehová no hemos sido consumidos; **nuevas son cada mañana**; grande es tu fidelidad.","p": ["Que lo primero que vea el otro sea **tu sonrisa**, no tu celular.","Un beso y su nombre: **«buenos días, mi amor»**. Así empieza bien todo.","Pregúntale qué le espera hoy, y **dile que estarás pensando en él/ella**."],"hoy": "Antes de levantarse, tómense de la mano y digan: **«Gracias, Señor, por despertar a su lado»**."},{"t": "El amor que Dios pide","s": "Amar como Cristo nos amó","c": "#ff375f","ref": "1 Juan 4:19","vers": "Nosotros le amamos a él, **porque él nos amó primero**.","p": ["Amar es **elegirse cada día**, también los días difíciles.","Cristo te amó primero; **tu amor nace del suyo**.","Los detalles pequeños dicen «te elijo» mejor que las palabras grandes."],"hoy": "Díganse algo que aman del otro y nunca le han dicho. Por ejemplo: **«Me encanta cómo cuidas a los que quieres»**."},{"t": "En el enojo","s": "Cuando se calienta","c": "#ff3b30","ref": "Efesios 4:26","vers": "Airaos, pero **no pequéis; no se ponga el sol sobre vuestro enojo**.","p": ["**Escucha primero**, habla después, despacio.","Están **del mismo lado**: el problema es el rival, no tu esposo o tu esposa.","Baja la voz: **la respuesta suave calma** (Proverbios 15:1)."],"hoy": "Acuerden una frase para pausar sin herir. Por ejemplo: **«Amor, te amo; necesito 10 minutos y volvemos a hablar»**. Y luego vuelvan de verdad."},{"t": "Cómo perdonar","s": "Como Dios nos perdonó","c": "#30c76b","ref": "Efesios 4:32","vers": "**Perdonándoos unos a otros**, como también Dios os perdonó en Cristo.","p": ["Pedir perdón es corto y claro, **sin «pero»**.","Perdonar es **no volver a sacar** esa falta.","Dios te perdonó todo; **perdonar es devolver un poco de ese regalo**."],"hoy": "Si quedó algo pendiente, díganlo así: **«Me equivoqué en esto. Te lastimé. ¿Me perdonas?»**, y respondan: **«Te perdono»**."},{"t": "Hablarse bonito","s": "Palabras que abrazan","c": "#0a84ff","ref": "Efesios 4:29","vers": "Ninguna palabra mala salga de vuestra boca, sino **la que sea buena para edificar**.","p": ["El tono importa tanto como las palabras: **háblale con cariño**.","Elógiale delante de otros; **corrige en privado** y con ternura.","Cuando no entiendas, pregunta: **«¿Quieres decir que…?»**."],"hoy": "Mándale un mensaje a media mañana. Por ejemplo: **«Estaba pensando en ti. Qué bendición tenerte»**."},{"t": "Servirse uno al otro","s": "Tú primero","c": "#5e5ce6","ref": "Filipenses 2:3-4","vers": "Con humildad, **estimad cada uno a los demás como superiores a vosotros mismos**.","p": ["Jesús **vino a servir**; en casa, ese es el modelo.","No lleven la cuenta de quién hizo más: **el amor no guarda registro**.","Un servicio sin que te lo pidan **vale doble**."],"hoy": "Haz algo que normalmente hace el otro, sin avisar. Por ejemplo: **prepara el café o lava los platos**, y deja una notita: «Con amor»."},{"t": "Esposo y esposa en Cristo","s": "El diseño de Dios","c": "#af52de","ref": "Génesis 2:24","vers": "Se unirá a su mujer, y **serán una sola carne**.","p": ["Son **una sola carne**: un equipo para toda la vida.","Esposo: **ama como Cristo**, que se entregó por su iglesia.","Esposa: **respeta y acompaña**; juntos muestran el amor de Cristo."],"hoy": "Díganse esta frase mirándose a los ojos: **«Te elijo otra vez, hoy y siempre»**."},{"t": "En el cansancio","s": "Cuando cuesta","c": "#64d2ff","ref": "Eclesiastés 4:9-12","vers": "Si uno cae, el otro levanta a su compañero; **cordón de tres dobleces no se rompe pronto**.","p": ["Son **un equipo**: «¿cómo lo enfrentamos juntos?».","Oren aunque sea **una frase**, tomados de la mano.","A veces amar es **dejarle descansar**."],"hoy": "Pregúntale: **«¿Qué te pesa más esta semana?»**, y solo escucha, sin dar soluciones."},{"t": "El dinero en casa","s": "Contentos y en paz","c": "#34c759","ref": "Hebreos 13:5","vers": "**Contentos con lo que tenéis ahora**; porque él dijo: No te desampararé, ni te dejaré.","p": ["**Primero Dios**, luego lo demás.","Decidan juntos lo grande: **nada de secretos**.","Agradezcan lo que hay **antes de soñar con lo que falta**."],"hoy": "Siéntense 10 minutos con un café y digan: **«Gracias, Señor, porque nunca nos ha faltado lo necesario»**."},{"t": "Intimidad y ternura","s": "Cercanía que cuida","c": "#ff6b57","ref": "Proverbios 5:18","vers": "**Alégrate con la esposa de tu juventud.**","p": ["La intimidad es **un regalo de Dios** para ustedes dos.","Se cultiva todo el día: **un abrazo, una caricia, una mirada**.","Piensa primero **en lo que le hace sentir amado/a**."],"hoy": "Abrácense 20 segundos sin decir nada. Parece poco, pero **calma y une**."},{"t": "Tiempo juntos","s": "Disfrutarse","c": "#ffcc00","ref": "Eclesiastés 9:9","vers": "**Goza de la vida con la mujer que amas**, todos los días de tu vida.","p": ["El matrimonio también **se disfruta**: rían juntos.","Una cita a la semana, aunque sea en casa, **sin celulares**.","Recuerden **cómo se enamoraron**."],"hoy": "Esta noche cuéntense **un recuerdo bonito de cuando eran novios**. Por ejemplo, la primera vez que se tomaron de la mano."},{"t": "Antes de dormir","s": "Cerrar el día en paz","c": "#5856d6","ref": "Salmo 4:8","vers": "**En paz me acostaré, y asimismo dormiré**; porque solo tú, Jehová, me haces vivir confiado.","p": ["Cuéntense **lo mejor del día**, aunque sea una cosa.","Nada pendiente: **arreglen antes de dormir**.","Entreguen a Dios lo que les preocupa y **descansen juntos**."],"hoy": "Antes de apagar la luz, cada uno diga: **«Hoy te agradezco por…»** y complétalo."}];
 const consHoy=()=>Math.floor(calDay()/7)%CONS.length;
-/* Muñequitos de José María y Lourdes, dibujados con código (sin IA) */
+/* Muñequitos de la pareja, dibujados con código (sin IA); cada uno elige el suyo */
 const ILU=(()=>{
-const SK="#f3c9a4",SK2="#e8b48c",HE="#3a2a22",HA="#cf9f58",CE="#2a2a2e",CA="#ff6b57",BL="#ff8fa3";
+const CE="#62bcf6",CE2="#3d9fe6",CA="#ff8fb5",BL="#ff8fa3";
+const PIEL={clara:["#f3c9a4","#e8b48c"],morena:["#b47b55","#9f6945"]};
+const ST={el:{w:"el",piel:"clara",barba:true},ella:{w:"ella",piel:"clara",pelo:"tenido"}};
+const sk=w=>PIEL[ST[w].piel]||PIEL.clara;
+const cpelo=w=>w==="el"?(ST.el.piel==="morena"?"#1f1512":"#3a2a22"):(ST.ella.pelo==="negro"?"#241916":"#cf9f58");
+const luz=w=>w==="el"?(ST.el.piel==="morena"?"#3d2c24":"#5a4334"):(ST.ella.pelo==="negro"?"#4d3b33":"#e6c184");
 const hz=(x,y,s,c,o)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 9 C-7 4,-10 0,-9-4 C-8-8,-3-9,0-5 C3-9,8-8,9-4 C10 0,7 4,0 9Z" fill="${c}" opacity="${o||1}"/>`;
 const star=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-6 L1.5-1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5-1.5Z" fill="#ffd23f"/>`;
 function ojos(cx,tipo){
@@ -953,18 +995,20 @@ function ojos(cx,tipo){
     return `<ellipse cx="${x}" cy="${y}" rx="3.2" ry="3.8" fill="#2b1d16"/><circle cx="${x+1.1}" cy="${y-1.3}" r="1.1" fill="#fff"/>`}).join("");
 }
 function cabeza(cx,who,o){
+  const [SK,SK2]=sk(who),HE=cpelo("el"),HA=cpelo("ella"),LZ=luz(who);
   const t=o.tilt||0,boca=o.boca==="o"?`<ellipse cx="${cx}" cy="84" rx="3" ry="3.6" fill="#b3473a"/>`:`<path d="M${cx-6} 82 Q${cx} ${o.ojos==="brillo"||o.ojos==="corazon"?90:88} ${cx+6} 82" stroke="#b3473a" stroke-width="2.4" fill="${o.ojos==="brillo"||o.ojos==="corazon"?"#fff":"none"}" stroke-linecap="round"/>`;
-  const pelo=who==="el"?`<path d="M${cx-28} 76 Q${cx-32} 40 ${cx-2} 38 Q${cx+32} 37 ${cx+28} 76 Q${cx+25} 57 ${cx+13} 51 Q${cx+3} 47 ${cx-1} 53 Q${cx-7} 47 ${cx-16} 51 Q${cx-26} 57 ${cx-28} 76Z" fill="${HE}"/><path d="M${cx-8} 44 Q${cx-18} 47 ${cx-22} 56 M${cx+6} 43 Q${cx+17} 46 ${cx+21} 55" stroke="#5a4334" stroke-width="2" fill="none" stroke-linecap="round"/>`
-    :`<path d="M${cx-27} 68 Q${cx-24} 42 ${cx+2} 42 Q${cx+26} 42 ${cx+28} 66 Q${cx+14} 50 ${cx-4} 56 Q${cx-16} 60 ${cx-27} 68Z" fill="${HA}"/><path d="M${cx-14} 50 Q${cx} 44 ${cx+14} 49" stroke="#e6c184" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`;
-  return `<g transform="rotate(${t} ${cx} 98)"><circle cx="${cx-25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx+25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx}" cy="72" r="26" fill="${SK}"/>${pelo}${ojos(cx,o.ojos||"normal")}<circle cx="${cx-15}" cy="80" r="4.5" fill="${BL}" opacity="${who==="el"?".16":".38"}"/><circle cx="${cx+15}" cy="80" r="4.5" fill="${BL}" opacity="${who==="el"?".16":".38"}"/>${who==="el"?`<path d="M${cx-4} 62 Q${cx-9} 58.5 ${cx-15} 62.5 M${cx+4} 62 Q${cx+9} 58.5 ${cx+15} 62.5" stroke="${HE}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M${cx-26} 74 Q${cx-27} 100 ${cx-13} 109 Q${cx} 118 ${cx+13} 109 Q${cx+27} 100 ${cx+26} 74 Q${cx+22} 92 ${cx+11} 95 Q${cx} 97 ${cx-11} 95 Q${cx-22} 92 ${cx-26} 74Z" fill="${HE}"/><path d="M${cx-17} 95 Q${cx-16} 82 ${cx-7} 79.5 Q${cx-2} 79 ${cx} 81 Q${cx+2} 79 ${cx+7} 79.5 Q${cx+16} 82 ${cx+17} 95 L${cx+11} 95 Q${cx+10} 87 ${cx+5} 86 Q${cx} 85.5 ${cx-5} 86 Q${cx-10} 87 ${cx-11} 95Z" fill="${HE}"/><path d="M${cx-6} 88 Q${cx} 94 ${cx+6} 88Z" fill="#fff" stroke="#8a3f30" stroke-width="2" stroke-linejoin="round"/>`:""}${who==="el"&&o.boca!=="o"?"":boca}</g>`;
+  const pelo=who==="el"?`<path d="M${cx-28} 76 Q${cx-32} 40 ${cx-2} 38 Q${cx+32} 37 ${cx+28} 76 Q${cx+25} 57 ${cx+13} 51 Q${cx+3} 47 ${cx-1} 53 Q${cx-7} 47 ${cx-16} 51 Q${cx-26} 57 ${cx-28} 76Z" fill="${HE}"/><path d="M${cx-8} 44 Q${cx-18} 47 ${cx-22} 56 M${cx+6} 43 Q${cx+17} 46 ${cx+21} 55" stroke="${LZ}" stroke-width="2" fill="none" stroke-linecap="round"/>`
+    :`<path d="M${cx-27} 68 Q${cx-24} 42 ${cx+2} 42 Q${cx+26} 42 ${cx+28} 66 Q${cx+14} 50 ${cx-4} 56 Q${cx-16} 60 ${cx-27} 68Z" fill="${HA}"/><path d="M${cx-14} 50 Q${cx} 44 ${cx+14} 49" stroke="${LZ}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`;
+  return `<g transform="rotate(${t} ${cx} 98)"><circle cx="${cx-25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx+25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx}" cy="72" r="26" fill="${SK}"/>${pelo}${ojos(cx,o.ojos||"normal")}<circle cx="${cx-15}" cy="80" r="4.5" fill="${BL}" opacity="${who==="el"?".16":".38"}"/><circle cx="${cx+15}" cy="80" r="4.5" fill="${BL}" opacity="${who==="el"?".16":".38"}"/>${who==="el"?`<path d="M${cx-4} 62 Q${cx-9} 58.5 ${cx-15} 62.5 M${cx+4} 62 Q${cx+9} 58.5 ${cx+15} 62.5" stroke="${HE}" stroke-width="3.4" fill="none" stroke-linecap="round"/>${ST.el.barba?`<path d="M${cx-26} 74 Q${cx-27} 100 ${cx-13} 109 Q${cx} 118 ${cx+13} 109 Q${cx+27} 100 ${cx+26} 74 Q${cx+22} 92 ${cx+11} 95 Q${cx} 97 ${cx-11} 95 Q${cx-22} 92 ${cx-26} 74Z" fill="${HE}"/><path d="M${cx-17} 95 Q${cx-16} 82 ${cx-7} 79.5 Q${cx-2} 79 ${cx} 81 Q${cx+2} 79 ${cx+7} 79.5 Q${cx+16} 82 ${cx+17} 95 L${cx+11} 95 Q${cx+10} 87 ${cx+5} 86 Q${cx} 85.5 ${cx-5} 86 Q${cx-10} 87 ${cx-11} 95Z" fill="${HE}"/><path d="M${cx-6} 88 Q${cx} 94 ${cx+6} 88Z" fill="#fff" stroke="#8a3f30" stroke-width="2" stroke-linejoin="round"/>`:""}`:""}${who==="el"&&ST.el.barba&&o.boca!=="o"?"":boca}</g>`;
 }
 function persona(cx,who,o){
+  const [SK,SK2]=sk(who),HA=cpelo("ella");
   const pb=who==="ella"?`<g transform="rotate(${o.tilt||0} ${cx} 98)"><path d="M${cx-30} 74 Q${cx-34} 40 ${cx} 38 Q${cx+34} 40 ${cx+30} 74 L${cx+33} 116 Q${cx+20} 122 ${cx+14} 106 L${cx-14} 106 Q${cx-20} 122 ${cx-33} 116Z" fill="${HA}"/></g>`:"";
-  const cuerpo=who==="el"?`<path d="M${cx-25} 172 L${cx-23} 114 Q${cx-22} 99 ${cx-8} 97 L${cx+8} 97 Q${cx+22} 99 ${cx+23} 114 L${cx+25} 172Z" fill="${CE}"/><path d="M${cx-7} 97 L${cx} 106 L${cx+7} 97" fill="#55555c"/>`
+  const cuerpo=who==="el"?`<path d="M${cx-25} 172 L${cx-23} 114 Q${cx-22} 99 ${cx-8} 97 L${cx+8} 97 Q${cx+22} 99 ${cx+23} 114 L${cx+25} 172Z" fill="${CE}"/><path d="M${cx-7} 97 L${cx} 106 L${cx+7} 97" fill="${CE2}"/>`
     :`<path d="M${cx-31} 172 Q${cx-25} 124 ${cx-18} 106 Q${cx-14} 97 ${cx-4} 97 L${cx+4} 97 Q${cx+14} 97 ${cx+18} 106 Q${cx+25} 124 ${cx+31} 172Z" fill="${CA}"/><path d="M${cx-6} 98 Q${cx} 104 ${cx+6} 98" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`;
   return pb+`<rect x="${cx-6}" y="90" width="12" height="10" rx="4" fill="${SK2}"/>`+cuerpo+cabeza(cx,who,o);
 }
-const brazo=(d,hx,hy,c)=>`<path d="${d}" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5.6" fill="${SK}"/>`;
+const brazo=(d,hx,hy,c)=>`<path d="${d}" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5.6" fill="${sk(c===CE?"el":"ella")[0]}"/>`;
 const abajo=(cx,c,lado)=>lado<0?brazo(`M${cx-19} 106 Q${cx-28} 128 ${cx-27} 148`,cx-27,151,c):brazo(`M${cx+19} 106 Q${cx+28} 128 ${cx+27} 148`,cx+27,151,c);
 const E=92,A=150;
 const S={
@@ -1011,12 +1055,16 @@ escuchar:w=>persona(C,w,{ojos:"normal",tilt:w==="el"?8:-8})+abajo(C,col(w),w==="
 };
 const f=(n,tint)=>`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(S[n]||S.abrazo)()}</svg>`;
 f.solo=(w,n,tint)=>`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(SOLO[n]||SOLO.corazon)(w)}</svg>`;
+f.AV={h1:{w:"el",piel:"clara",barba:true},h2:{w:"el",piel:"clara",barba:false},h3:{w:"el",piel:"morena",barba:true},h4:{w:"el",piel:"morena",barba:false},
+  m1:{w:"ella",piel:"clara",pelo:"tenido"},m2:{w:"ella",piel:"clara",pelo:"negro"},m3:{w:"ella",piel:"morena",pelo:"tenido"},m4:{w:"ella",piel:"morena",pelo:"negro"}};
+f.set=(a,b)=>{ST.el=(f.AV[a]&&f.AV[a].w==="el")?f.AV[a]:f.AV.h1;ST.ella=(f.AV[b]&&f.AV[b].w==="ella")?f.AV[b]:f.AV.m1};
+f.av=id=>{const a=f.AV[id]||f.AV.h1,w=a.w,old=ST[w];ST[w]=a;const g=persona(C,w,{ojos:"normal"});ST[w]=old;return `<svg class="avs" viewBox="${C-42} 28 84 96" aria-hidden="true">${g}</svg>`};
 return f;
 })();
 
 const CONS_ILU=["cafe_el","abrazo","escuchar_ella","abrazo","escuchar_el","cafe_ella","manos","abrazo","nota","abrazo","manos","orar"];
 const PARA={
-jm:{n:"José María",rol:"Reto como esposo",c:"#0a84ff",tint:"#eaf3ff",l:[
+jm:{get n(){return NOM("jm")},rol:"Reto como esposo",c:"#0a84ff",tint:"#eaf3ff",l:[
 {t:"Amarla como Cristo",i:"cafe_el",ref:"Efesios 5:25",vers:"Maridos, amad a vuestras mujeres, **así como Cristo amó a la iglesia**.",r:["Sirve primero: hazle hoy el café o la cena sin que lo pida, y dile **«siéntate, yo me encargo»**.","Toma tú la iniciativa de orar: **«¿oramos un minuto antes de dormir?»**.","Antes de dormir pregúntate: **¿hoy Lourdes se sintió amada?** Si no, abrázala y díselo."]},
 {t:"Vivir con ella sabiamente",i:"manos",ref:"1 Pedro 3:7",vers:"Vivid con ellas sabiamente, **dando honor a la mujer**.",r:["Anota en el celular **3 cosas que le encantan** y usa una hoy.","Hónrala delante de otros: **«gracias, amor, eso te quedó increíble»**.","Pregúntale: **«¿qué te haría sentir cuidada esta semana?»**, y hazlo."]},
 {t:"Nunca áspero",i:"abrazo",ref:"Colosenses 3:19",vers:"Maridos, amad a vuestras mujeres, **y no seáis ásperos con ellas**.",r:["Cuida el tono al llegar a casa. Cambia «¿otra vez?» por **«tranquila, lo vemos juntos»**.","Si estás tenso, avísale antes: **«estoy cansado, no es contigo»**.","Pide perdón primero por algo pequeño: **«perdóname por cómo te hablé»**."]},
@@ -1026,7 +1074,7 @@ jm:{n:"José María",rol:"Reto como esposo",c:"#0a84ff",tint:"#eaf3ff",l:[
 {t:"Escucharla",i:"escuchar_el",ref:"Santiago 1:19",vers:"Todo hombre sea **pronto para oír, tardo para hablar**.",r:["Pregúntale: **«¿te ayudo a resolverlo o solo te escucho?»**.","Repite lo que entendiste: **«entonces te sentiste sola en esto»**.","Esta noche, **diez minutos solo para escucharla**, sin corregir."]},
 {t:"Ojos solo para ella",i:"mirada_el",ref:"Job 31:1",vers:"**Hice pacto con mis ojos.**",r:["En redes, **aparta la vista y sigue de largo**. Hoy y siempre.","Deja tu celular abierto para ella: **nada de secretos**.","Dile con tus palabras: **«eres la única para mí»**."]}
 ]},
-lu:{n:"Lourdes",rol:"Reto como esposa",c:"#ff6b57",tint:"#fff1ee",l:[
+lu:{get n(){return NOM("lu")},rol:"Reto como esposa",c:"#ff6b57",tint:"#fff1ee",l:[
 {t:"Respeto que edifica",i:"mirada_ella",ref:"Efesios 5:33",vers:"**Y la mujer respete a su marido.**",r:["Dile una cosa que admiras de él: **«admiro cómo…»**.","Apóyalo en una decisión: **«confío en ti, yo te apoyo»**.","Si no están de acuerdo, dilo en privado: **«¿lo vemos otra vez juntos?»**."]},
 {t:"Ayuda idónea",i:"cafe_ella",ref:"Génesis 2:18",vers:"No es bueno que el hombre esté solo; **le haré ayuda idónea para él**.",r:["Pregúntale: **«¿cómo te puedo apoyar esta semana?»**.","Ora por su mayor carga y cuéntale: **«hoy oré por tu reunión»**.","Dile con cariño lo que tú ves en algo que decide: **tus dones completan los suyos**."]},
 {t:"La belleza del corazón",i:"orar",ref:"1 Pedro 3:4",vers:"El interno, el del corazón… **un espíritu afable y apacible**.",r:["Cuando algo te preocupe, **entrégalo primero a Dios** en una oración corta.","Di algo difícil con suavidad: **«amor, me dolió esto; ¿lo hablamos?»**.","Antes de responder, **respira y ora un segundo**."]},
@@ -1087,6 +1135,8 @@ function drawCorazon(){
 }
 $("cClose").onclick=()=>{$("csheet").hidden=true;$("cin").className="sin cin";document.body.style.overflow="";const c=$("corazon");if(c){c.classList.remove("eligiendo");c.querySelectorAll(".mitad").forEach(o=>o.classList.remove("luz","apaga"))}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("csheet").hidden)$("cClose").click()});
+$("yoAv").onclick=()=>abrirPerfil(false);$("perfBtn").onclick=()=>abrirPerfil(false);
+aplicaPerfil();if(YOP)perfilOk();else abrirPerfil(true);
 drawCons();try{drawHoyReto()}catch(e){}try{drawCab()}catch(e){}
 
 }
