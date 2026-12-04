@@ -8,6 +8,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+.corazon .corH{font:800 20px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.01em;margin-top:2px}
+.corazon .halo{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .25s,transform .35s}
+.corazon .mitad{transition:opacity .25s,transform .25s,filter .25s}
+.corazon .mitad.luz{filter:brightness(1.12) saturate(1.1)}.corazon .mitad.luz .halo{opacity:.75;transform:scale(1.14);filter:blur(6px)}
+.corazon .mitad.luz{animation:latir .48s ease}
+@keyframes latir{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1.04)}}
+.corazon .mitad.apaga{opacity:.28}
+.juntos{cursor:pointer;text-align:left}.juntos .lab{font-size:13px;color:var(--mute);font-weight:700}
+.juntos .ct{font:800 22px/1.15 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:2px 0 6px}
+.cp1{font-size:16px;margin:0 0 10px}
+.iluw{margin:-6px -6px 6px}.juntos .iluw .ilu{max-width:230px}.iluw .ilu{display:block;width:100%;max-width:300px;margin:0 auto;height:auto}
+.iluw.grande{margin:0 0 6px}.iluw.grande .ilu{max-width:320px}
+.minis{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;margin:0 -16px;padding-left:16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.minis::-webkit-scrollbar{display:none}
+.mini{flex:none;width:132px;scroll-snap-align:start;border:0;background:var(--grp);border-radius:18px;padding:8px 8px 12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:center}
+.mini .ilu{width:100%;height:auto;display:block}.mini b{display:block;font-size:14px;line-height:1.2;margin-top:4px}
+.rnos h3{margin-top:6px}.tres{display:flex;gap:8px;margin:10px 0 14px}
+.tres span{flex:1;text-align:center;font-size:13px;font-weight:700;padding:7px 0;border-radius:99px;background:var(--grp);color:var(--mute)}
+.tres span.hoy{background:var(--cc);color:#fff}.tres span.ya{color:var(--ink)}
+.rcard{background:var(--grp);border-radius:20px;padding:18px 18px 16px}.rcard>b{font-size:13px;color:var(--cc)}
+.rcard p{font-size:19px;line-height:1.4;margin:6px 0 14px;font-weight:500}
+.hice{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--cc);background:#fff;color:var(--cc);font:700 17px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
+.hice.on{background:var(--cc);color:#fff}
+.rnos .falta{color:var(--mute);font-size:14px;text-align:center;margin:12px 0 4px}
 .cell.hz,.cell.hz.me,.cell.hz.ot{background:#fff;box-shadow:inset 0 0 0 1px var(--sep);color:var(--mute)}
 .cell.hz.me,.cell.hz.ot{color:var(--mute)}
 .cell.hz span{position:absolute;top:3px;left:6px;font-size:10px;font-weight:700}
@@ -297,20 +321,20 @@ select,input[type=date]{font:16px "Plus Jakarta Sans",-apple-system,system-ui,sa
     <div class="date">José María y Lourdes</div>
     <h1>Nosotros</h1>
     <div class="card corazon" id="corazon">
-      <div class="lab">Un mismo corazón · toca tu mitad</div>
-      <svg viewBox="0 0 200 180" role="group" aria-label="Corazón de José María y Lourdes">
-        <defs><clipPath id="hzI"><rect x="0" y="0" width="100" height="180"/></clipPath><clipPath id="hzD"><rect x="100" y="0" width="100" height="180"/></clipPath>
-        <linearGradient id="hzA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aaeff"/><stop offset="1" stop-color="#0a6cff"/></linearGradient>
+      <div class="lab">Un mismo corazón</div>
+      <svg viewBox="-20 -14 240 206" role="group" aria-label="Corazón de José María y Lourdes">
+        <defs><linearGradient id="hzA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aaeff"/><stop offset="1" stop-color="#0a6cff"/></linearGradient>
         <linearGradient id="hzB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa36e"/><stop offset="1" stop-color="#ff5a4e"/></linearGradient></defs>
-        <g class="mitad" data-q="jm" role="button" tabindex="0" aria-label="Consejos para José María"><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="url(#hzA)" clip-path="url(#hzI)"/><text x="56" y="82">José</text><text x="56" y="100">María</text></g>
-        <g class="mitad" data-q="lu" role="button" tabindex="0" aria-label="Consejos para Lourdes"><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="url(#hzB)" clip-path="url(#hzD)"/><text x="144" y="91">Lourdes</text></g>
+        <g class="mitad" data-q="jm" role="button" tabindex="0" aria-label="Reto como esposo, José María"><path class="halo" d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z" fill="#8cc4ff"/><path d="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z" fill="url(#hzA)"/><text x="56" y="84">José</text><text x="56" y="102">María</text></g>
+        <g class="mitad" data-q="lu" role="button" tabindex="0" aria-label="Reto como esposa, Lourdes"><path class="halo" d="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="#ffb3a6"/><path d="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z" fill="url(#hzB)"/><text x="144" y="93">Lourdes</text></g>
         <path d="M100 44 L100 128" stroke="#fff" stroke-width="3.5" stroke-linecap="round" pointer-events="none"/>
       </svg>
+      <div class="corH">Toca tu mitad</div>
       <div class="corT" id="corT"></div><div class="corN" id="corN"></div>
     </div>
-    <div class="card choy1" id="consHoy"></div>
-    <h2>Consejos para el matrimonio</h2>
-    <div class="cgrid" id="consGrid"></div>
+    <div class="card juntos" id="consHoy"></div>
+    <h2>Más para los dos</h2>
+    <div class="minis" id="consGrid"></div>
     <h2>Nuestro avance</h2>
     <div id="people"></div>
     <p class="verse">«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.»</p>
@@ -517,7 +541,7 @@ $("next").onclick=()=>{cur=Math.min(calDay(),cur+1);render()};
 $("cells").onclick=e=>{const b=e.target.closest(".cell");if(b&&!b.disabled)openDia(+b.dataset.i)};
 const fFecha=x=>{try{return new Date(x+"T12:00:00").toLocaleDateString("es-EC",{day:"numeric",month:"long"})}catch(e){return x}};
 function openDia(i){
-  const d=P().day(i),e=clean(estOf(casa.plan+"-"+i)),box=$("cin");box.textContent="";box.style.setProperty("--cc","#ff6b57");box.classList.add("dsum");
+  const d=P().day(i),e=clean(estOf(casa.plan+"-"+i)),box=$("cin");box.textContent="";box.className="sin cin dsum";box.style.setProperty("--cc","#ff6b57");
   const who=document.createElement("div");who.className="who";
   [["jm","José María","#0a84ff"],["lu","Lourdes","#ff6b57"]].forEach(([k,n,c])=>{const f=md(k)[i];if(f){const sp=document.createElement("span");sp.style.background=c;sp.textContent="♥ "+n+" · "+fFecha(f);who.append(sp)}});
   const lb=document.createElement("div");lb.className="csub";lb.textContent="Día "+(i+1)+" de "+P().n;
@@ -708,98 +732,141 @@ setSync("En este equipo",false);
 })();
 const CONS=[{"t": "Al despertar","s": "El primer abrazo del día","c": "#ff9f0a","ref": "Lamentaciones 3:22-23","vers": "Por la misericordia de Jehová no hemos sido consumidos; **nuevas son cada mañana**; grande es tu fidelidad.","p": ["Que lo primero que vea el otro sea **tu sonrisa**, no tu celular.","Un beso y su nombre: **«buenos días, mi amor»**. Así empieza bien todo.","Pregúntale qué le espera hoy, y **dile que estarás pensando en él/ella**."],"hoy": "Antes de levantarse, tómense de la mano y digan: **«Gracias, Señor, por despertar a su lado»**."},{"t": "El amor que Dios pide","s": "Amar como Cristo nos amó","c": "#ff375f","ref": "1 Juan 4:19","vers": "Nosotros le amamos a él, **porque él nos amó primero**.","p": ["Amar es **elegirse cada día**, también los días difíciles.","Cristo te amó primero; **tu amor nace del suyo**.","Los detalles pequeños dicen «te elijo» mejor que las palabras grandes."],"hoy": "Díganse algo que aman del otro y nunca le han dicho. Por ejemplo: **«Me encanta cómo cuidas a los que quieres»**."},{"t": "En el enojo","s": "Cuando se calienta","c": "#ff3b30","ref": "Efesios 4:26","vers": "Airaos, pero **no pequéis; no se ponga el sol sobre vuestro enojo**.","p": ["**Escucha primero**, habla después, despacio.","Están **del mismo lado**: el problema es el rival, no tu esposo o tu esposa.","Baja la voz: **la respuesta suave calma** (Proverbios 15:1)."],"hoy": "Acuerden una frase para pausar sin herir. Por ejemplo: **«Amor, te amo; necesito 10 minutos y volvemos a hablar»**. Y luego vuelvan de verdad."},{"t": "Cómo perdonar","s": "Como Dios nos perdonó","c": "#30c76b","ref": "Efesios 4:32","vers": "**Perdonándoos unos a otros**, como también Dios os perdonó en Cristo.","p": ["Pedir perdón es corto y claro, **sin «pero»**.","Perdonar es **no volver a sacar** esa falta.","Dios te perdonó todo; **perdonar es devolver un poco de ese regalo**."],"hoy": "Si quedó algo pendiente, díganlo así: **«Me equivoqué en esto. Te lastimé. ¿Me perdonas?»**, y respondan: **«Te perdono»**."},{"t": "Hablarse bonito","s": "Palabras que abrazan","c": "#0a84ff","ref": "Efesios 4:29","vers": "Ninguna palabra mala salga de vuestra boca, sino **la que sea buena para edificar**.","p": ["El tono importa tanto como las palabras: **háblale con cariño**.","Elógiale delante de otros; **corrige en privado** y con ternura.","Cuando no entiendas, pregunta: **«¿Quieres decir que…?»**."],"hoy": "Mándale un mensaje a media mañana. Por ejemplo: **«Estaba pensando en ti. Qué bendición tenerte»**."},{"t": "Servirse uno al otro","s": "Tú primero","c": "#5e5ce6","ref": "Filipenses 2:3-4","vers": "Con humildad, **estimad cada uno a los demás como superiores a vosotros mismos**.","p": ["Jesús **vino a servir**; en casa, ese es el modelo.","No lleven la cuenta de quién hizo más: **el amor no guarda registro**.","Un servicio sin que te lo pidan **vale doble**."],"hoy": "Haz algo que normalmente hace el otro, sin avisar. Por ejemplo: **prepara el café o lava los platos**, y deja una notita: «Con amor»."},{"t": "Esposo y esposa en Cristo","s": "El diseño de Dios","c": "#af52de","ref": "Génesis 2:24","vers": "Se unirá a su mujer, y **serán una sola carne**.","p": ["Son **una sola carne**: un equipo para toda la vida.","Esposo: **ama como Cristo**, que se entregó por su iglesia.","Esposa: **respeta y acompaña**; juntos muestran el amor de Cristo."],"hoy": "Díganse esta frase mirándose a los ojos: **«Te elijo otra vez, hoy y siempre»**."},{"t": "En el cansancio","s": "Cuando cuesta","c": "#64d2ff","ref": "Eclesiastés 4:9-12","vers": "Si uno cae, el otro levanta a su compañero; **cordón de tres dobleces no se rompe pronto**.","p": ["Son **un equipo**: «¿cómo lo enfrentamos juntos?».","Oren aunque sea **una frase**, tomados de la mano.","A veces amar es **dejarle descansar**."],"hoy": "Pregúntale: **«¿Qué te pesa más esta semana?»**, y solo escucha, sin dar soluciones."},{"t": "El dinero en casa","s": "Contentos y en paz","c": "#34c759","ref": "Hebreos 13:5","vers": "**Contentos con lo que tenéis ahora**; porque él dijo: No te desampararé, ni te dejaré.","p": ["**Primero Dios**, luego lo demás.","Decidan juntos lo grande: **nada de secretos**.","Agradezcan lo que hay **antes de soñar con lo que falta**."],"hoy": "Siéntense 10 minutos con un café y digan: **«Gracias, Señor, porque nunca nos ha faltado lo necesario»**."},{"t": "Intimidad y ternura","s": "Cercanía que cuida","c": "#ff6b57","ref": "Proverbios 5:18","vers": "**Alégrate con la esposa de tu juventud.**","p": ["La intimidad es **un regalo de Dios** para ustedes dos.","Se cultiva todo el día: **un abrazo, una caricia, una mirada**.","Piensa primero **en lo que le hace sentir amado/a**."],"hoy": "Abrácense 20 segundos sin decir nada. Parece poco, pero **calma y une**."},{"t": "Tiempo juntos","s": "Disfrutarse","c": "#ffcc00","ref": "Eclesiastés 9:9","vers": "**Goza de la vida con la mujer que amas**, todos los días de tu vida.","p": ["El matrimonio también **se disfruta**: rían juntos.","Una cita a la semana, aunque sea en casa, **sin celulares**.","Recuerden **cómo se enamoraron**."],"hoy": "Esta noche cuéntense **un recuerdo bonito de cuando eran novios**. Por ejemplo, la primera vez que se tomaron de la mano."},{"t": "Antes de dormir","s": "Cerrar el día en paz","c": "#5856d6","ref": "Salmo 4:8","vers": "**En paz me acostaré, y asimismo dormiré**; porque solo tú, Jehová, me haces vivir confiado.","p": ["Cuéntense **lo mejor del día**, aunque sea una cosa.","Nada pendiente: **arreglen antes de dormir**.","Entreguen a Dios lo que les preocupa y **descansen juntos**."],"hoy": "Antes de apagar la luz, cada uno diga: **«Hoy te agradezco por…»** y complétalo."}];
 const consHoy=()=>Math.floor(calDay()/7)%CONS.length;
-function drawCons(){
-  const i=consHoy(),k=CONS[i],h=$("consHoy");h.textContent="";const dn=calDay()%7,hoyI=Math.min(3,Math.floor(dn*4/7));
-  const lab=document.createElement("div");lab.className="lab";lab.textContent="Esta semana para nosotros · cambia en "+(7-dn)+(7-dn===1?" día":" días");
-  const t=document.createElement("div");t.className="ct";t.textContent=k.t;
-  const ol=document.createElement("ol");ol.className="c4";k.p.concat(["**Hoy pueden:** "+k.hoy]).forEach((x,j)=>{const li=document.createElement("li");if(j===hoyI)li.className="hoy";rich(li,x);ol.append(li)});
-  const a=document.createElement("button");a.className="pill";a.textContent="Ver el versículo y más ›";a.onclick=()=>openCons(i);
-  h.style.setProperty("--cc",k.c);h.append(lab,t,ol,a);
-  const g=$("consGrid");g.textContent="";
-  CONS.forEach((c,j)=>{const b=document.createElement("button");b.className="tile";b.style.setProperty("--cc",c.c);
-    const x=document.createElement("b");x.textContent=c.t;const y=document.createElement("span");y.textContent=c.s;b.append(x,y);b.onclick=()=>openCons(j);g.append(b)});
+/* Muñequitos de José María y Lourdes, dibujados con código (sin IA) */
+const ILU=(()=>{
+const SK="#f3c9a4",SK2="#e8b48c",HE="#3a2a22",HA="#6e3b25",CE="#2f80ed",CA="#ff6b57",BL="#ff8fa3";
+const hz=(x,y,s,c,o)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 9 C-7 4,-10 0,-9-4 C-8-8,-3-9,0-5 C3-9,8-8,9-4 C10 0,7 4,0 9Z" fill="${c}" opacity="${o||1}"/>`;
+const star=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-6 L1.5-1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5-1.5Z" fill="#ffd23f"/>`;
+function ojos(cx,tipo){
+  return [-9,9].map(d=>{const x=cx+d,y=72;
+    if(tipo==="cerrados")return `<path d="M${x-4} ${y} Q${x} ${y+4} ${x+4} ${y}" stroke="#2b1d16" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    if(tipo==="corazon")return hz(x,y-1,.62,"#ff3b5c");
+    if(tipo==="brillo")return `<ellipse cx="${x}" cy="${y}" rx="4.4" ry="5.2" fill="#2b1d16"/><circle cx="${x+1.6}" cy="${y-2}" r="1.8" fill="#fff"/><circle cx="${x-1.4}" cy="${y+1.8}" r=".9" fill="#fff"/>`;
+    return `<ellipse cx="${x}" cy="${y}" rx="3.2" ry="3.8" fill="#2b1d16"/><circle cx="${x+1.1}" cy="${y-1.3}" r="1.1" fill="#fff"/>`}).join("");
 }
+function cabeza(cx,who,o){
+  const t=o.tilt||0,boca=o.boca==="o"?`<ellipse cx="${cx}" cy="84" rx="3" ry="3.6" fill="#b3473a"/>`:`<path d="M${cx-6} 82 Q${cx} ${o.ojos==="brillo"||o.ojos==="corazon"?90:88} ${cx+6} 82" stroke="#b3473a" stroke-width="2.4" fill="${o.ojos==="brillo"||o.ojos==="corazon"?"#fff":"none"}" stroke-linecap="round"/>`;
+  const pelo=who==="el"?`<path d="M${cx-26} 70 Q${cx-30} 40 ${cx-2} 41 Q${cx+28} 39 ${cx+26} 68 Q${cx+20} 54 ${cx+6} 53 Q${cx-12} 50 ${cx-26} 70Z" fill="${HE}"/>`
+    :`<path d="M${cx-27} 68 Q${cx-24} 42 ${cx+2} 42 Q${cx+26} 42 ${cx+28} 66 Q${cx+14} 50 ${cx-4} 56 Q${cx-16} 60 ${cx-27} 68Z" fill="${HA}"/>`;
+  return `<g transform="rotate(${t} ${cx} 98)"><circle cx="${cx-25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx+25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx}" cy="72" r="26" fill="${SK}"/>${pelo}${ojos(cx,o.ojos||"normal")}<circle cx="${cx-15}" cy="81" r="4.5" fill="${BL}" opacity=".55"/><circle cx="${cx+15}" cy="81" r="4.5" fill="${BL}" opacity=".55"/>${boca}</g>`;
+}
+function persona(cx,who,o){
+  const pb=who==="ella"?`<g transform="rotate(${o.tilt||0} ${cx} 98)"><path d="M${cx-30} 74 Q${cx-34} 40 ${cx} 38 Q${cx+34} 40 ${cx+30} 74 L${cx+33} 116 Q${cx+20} 122 ${cx+14} 106 L${cx-14} 106 Q${cx-20} 122 ${cx-33} 116Z" fill="${HA}"/></g>`:"";
+  const cuerpo=who==="el"?`<path d="M${cx-25} 172 L${cx-23} 114 Q${cx-22} 99 ${cx-8} 97 L${cx+8} 97 Q${cx+22} 99 ${cx+23} 114 L${cx+25} 172Z" fill="${CE}"/><path d="M${cx-7} 97 L${cx} 106 L${cx+7} 97" fill="#fff" opacity=".9"/>`
+    :`<path d="M${cx-31} 172 Q${cx-25} 124 ${cx-18} 106 Q${cx-14} 97 ${cx-4} 97 L${cx+4} 97 Q${cx+14} 97 ${cx+18} 106 Q${cx+25} 124 ${cx+31} 172Z" fill="${CA}"/><path d="M${cx-6} 98 Q${cx} 104 ${cx+6} 98" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`;
+  return pb+`<rect x="${cx-6}" y="90" width="12" height="10" rx="4" fill="${SK2}"/>`+cuerpo+cabeza(cx,who,o);
+}
+const brazo=(d,hx,hy,c)=>`<path d="${d}" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5.6" fill="${SK}"/>`;
+const abajo=(cx,c,lado)=>lado<0?brazo(`M${cx-19} 106 Q${cx-28} 128 ${cx-27} 148`,cx-27,151,c):brazo(`M${cx+19} 106 Q${cx+28} 128 ${cx+27} 148`,cx+27,151,c);
+const E=92,A=150;
+const S={
+abrazo:()=>persona(E,"el",{ojos:"cerrados",tilt:9})+persona(A,"ella",{ojos:"cerrados",tilt:-9})+abajo(E,CE,-1)+abajo(A,CA,1)
+  +brazo(`M${A-18} 108 Q${A-36} 132 ${E+6} 136`,E+4,136,CA)+brazo(`M${E+18} 108 Q${E+50} 108 ${A+20} 118`,A+21,120,CE)+hz(121,30,1.5,"#ff3b5c")+hz(98,22,.8,"#ff8fa3",.8)+hz(146,18,.9,"#ff8fa3",.8),
+mirada_ella:()=>persona(E,"el",{ojos:"normal",tilt:4})+persona(A,"ella",{ojos:"brillo",tilt:-8})+abajo(E,CE,-1)+abajo(E,CE,1)
+  +brazo(`M${A-19} 106 Q${A-22} 124 ${A-4} 122`,A-3,121,CA)+brazo(`M${A+19} 106 Q${A+22} 124 ${A+5} 122`,A+5,121,CA)+hz(122,40,.8,"#ff3b5c")+hz(110,26,1.1,"#ff6b8a")+hz(132,16,.7,"#ff8fa3",.8)+star(176,40,.9)+star(186,58,.6),
+mirada_el:()=>persona(E,"el",{ojos:"brillo",tilt:8})+persona(A,"ella",{ojos:"normal",tilt:-4})+abajo(A,CA,-1)+abajo(A,CA,1)
+  +brazo(`M${E-19} 106 Q${E-22} 124 ${E-4} 122`,E-4,121,CE)+brazo(`M${E+19} 106 Q${E+22} 124 ${E+4} 122`,E+4,121,CE)+hz(120,40,.8,"#ff3b5c")+hz(132,26,1.1,"#ff6b8a")+hz(110,16,.7,"#ff8fa3",.8)+star(62,40,.9)+star(52,58,.6),
+orar:()=>`<g opacity=".55"><path d="M121 8 L121 26 M96 16 L104 30 M146 16 L138 30" stroke="#ffcf4a" stroke-width="4" stroke-linecap="round"/></g>`+persona(E,"el",{ojos:"cerrados",tilt:5})+persona(A,"ella",{ojos:"cerrados",tilt:-5})
+  +brazo(`M${E-19} 106 Q${E-14} 126 ${E} 116`,E,114,CE)+brazo(`M${E+19} 106 Q${E+14} 126 ${E} 116`,E+1,114,CE)+brazo(`M${A-19} 106 Q${A-14} 126 ${A} 116`,A,114,CA)+brazo(`M${A+19} 106 Q${A+14} 126 ${A} 116`,A+1,114,CA),
+biblia:()=>persona(E,"el",{ojos:"normal",tilt:7})+persona(A,"ella",{ojos:"brillo",tilt:-7})+abajo(E,CE,-1)+abajo(A,CA,1)
+  +brazo(`M${E+18} 106 Q${E+26} 128 ${E+20} 134`,E+20,134,CE)+brazo(`M${A-18} 106 Q${A-26} 128 ${A-20} 134`,A-20,134,CA)
+  +`<path d="M98 122 Q110 116 121 124 L121 146 Q110 138 98 144Z" fill="#fffaf0" stroke="#e7d3bc" stroke-width="1.5"/><path d="M144 122 Q132 116 121 124 L121 146 Q132 138 144 144Z" fill="#fffaf0" stroke="#e7d3bc" stroke-width="1.5"/><path d="M96 144 Q110 140 121 148 Q132 140 146 144 L146 148 Q132 144 121 152 Q110 144 96 148Z" fill="#d94a3d"/>`
+  +star(108,104,.7)+star(136,98,.9)+hz(121,90,.7,"#ff6b8a"),
+manos:()=>persona(E,"el",{ojos:"normal",tilt:6})+persona(A,"ella",{ojos:"brillo",tilt:-6})+abajo(E,CE,-1)+abajo(A,CA,1)
+  +brazo(`M${E+19} 106 Q${E+28} 130 ${E+27} 144`,119,145,CE)+brazo(`M${A-19} 106 Q${A-28} 130 ${A-27} 144`,123,145,CA)+hz(121,122,1.1,"#ff3b5c")+hz(104,30,.7,"#ff8fa3",.8)+hz(140,24,.9,"#ff8fa3",.8),
+cafe_el:()=>persona(E,"el",{ojos:"normal",tilt:5})+persona(A,"ella",{ojos:"brillo",tilt:-5})+abajo(E,CE,-1)+abajo(A,CA,1)
+  +brazo(`M${E+18} 106 Q${E+30} 122 ${E+34} 118`,E+34,118,CE)+brazo(`M${A-18} 106 Q${A-28} 126 ${A-22} 124`,A-22,124,CA)
+  +`<rect x="118" y="106" width="16" height="18" rx="4" fill="#fff" stroke="#d9c6b4" stroke-width="2"/><path d="M134 110 q7 0 7 6 t-7 6" stroke="#d9c6b4" stroke-width="2.4" fill="none"/><path d="M122 100 q-3-6 0-10 M129 100 q-3-6 0-10" stroke="#c9b8a8" stroke-width="2" fill="none" stroke-linecap="round"/>`+hz(150,30,.8,"#ff8fa3"),
+cafe_ella:()=>persona(E,"el",{ojos:"brillo",tilt:5})+persona(A,"ella",{ojos:"normal",tilt:-5})+abajo(E,CE,-1)+abajo(A,CA,1)
+  +brazo(`M${A-18} 106 Q${A-30} 122 ${A-34} 118`,A-34,118,CA)+brazo(`M${E+18} 106 Q${E+28} 126 ${E+22} 124`,E+22,124,CE)
+  +`<rect x="106" y="106" width="16" height="18" rx="4" fill="#fff" stroke="#d9c6b4" stroke-width="2"/><path d="M106 110 q-7 0-7 6 t7 6" stroke="#d9c6b4" stroke-width="2.4" fill="none"/><path d="M111 100 q-3-6 0-10 M118 100 q-3-6 0-10" stroke="#c9b8a8" stroke-width="2" fill="none" stroke-linecap="round"/>`+hz(92,30,.8,"#ff8fa3"),
+escuchar_el:()=>persona(E,"el",{ojos:"normal",tilt:10})+persona(A,"ella",{ojos:"normal",tilt:-3,boca:"o"})+abajo(E,CE,-1)+abajo(A,CA,-1)+abajo(A,CA,1)
+  +brazo(`M${E+18} 106 Q${E+26} 98 ${E+10} 92`,E+9,92,CE)
+  +`<path d="M166 18 h44 a10 10 0 0 1 10 10 v14 a10 10 0 0 1-10 10 h-30 l-10 9 v-9 h-4 a10 10 0 0 1-10-10 v-14 a10 10 0 0 1 10-10z" fill="#fff" stroke="#f0d6cf" stroke-width="2"/><circle cx="178" cy="35" r="3" fill="${CA}"/><circle cx="188" cy="35" r="3" fill="${CA}"/><circle cx="198" cy="35" r="3" fill="${CA}"/>`+hz(60,40,.8,"#ff8fa3"),
+escuchar_ella:()=>persona(E,"el",{ojos:"normal",tilt:3,boca:"o"})+persona(A,"ella",{ojos:"brillo",tilt:-10})+abajo(E,CE,-1)+abajo(E,CE,1)+abajo(A,CA,1)
+  +brazo(`M${A-18} 106 Q${A-26} 98 ${A-10} 92`,A-9,92,CA)
+  +`<path d="M30 18 h44 a10 10 0 0 1 10 10 v14 a10 10 0 0 1-10 10 h-4 v9 l-10-9 h-30 a10 10 0 0 1-10-10 v-14 a10 10 0 0 1 10-10z" fill="#fff" stroke="#d6e6fb" stroke-width="2"/><circle cx="42" cy="35" r="3" fill="${CE}"/><circle cx="52" cy="35" r="3" fill="${CE}"/><circle cx="62" cy="35" r="3" fill="${CE}"/>`+hz(182,40,.8,"#ff8fa3"),
+nota:()=>persona(E,"el",{ojos:"normal",tilt:8})+persona(A,"ella",{ojos:"corazon",tilt:-4})+abajo(E,CE,-1)+abajo(E,CE,1)
+  +brazo(`M${A-19} 106 Q${A-20} 124 ${A-8} 122`,A-8,121,CA)+brazo(`M${A+19} 106 Q${A+20} 124 ${A+8} 122`,A+8,121,CA)
+  +`<rect x="${A-14}" y="106" width="28" height="22" rx="3" fill="#fff" stroke="#f1d7cc" stroke-width="2" transform="rotate(-6 ${A} 117)"/>`+hz(A,116,.75,"#ff3b5c")+hz(120,34,.9,"#ff8fa3",.9)+star(186,46,.8)
+};
+return (n,tint)=>`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(S[n]||S.abrazo)()}</svg>`;
+})();
+
+const CONS_ILU=["cafe_el","abrazo","escuchar_ella","abrazo","escuchar_el","cafe_ella","manos","abrazo","nota","abrazo","manos","orar"];
+const PARA={
+jm:{n:"José María",rol:"Reto como esposo",c:"#0a84ff",tint:"#eaf3ff",l:[
+{t:"Amarla como Cristo",i:"cafe_el",ref:"Efesios 5:25",vers:"Maridos, amad a vuestras mujeres, **así como Cristo amó a la iglesia**.",r:["Sirve primero: hazle hoy el café o la cena sin que lo pida, y dile **«siéntate, yo me encargo»**.","Toma tú la iniciativa de orar: **«¿oramos un minuto antes de dormir?»**.","Antes de dormir pregúntate: **¿hoy Lourdes se sintió amada?** Si no, abrázala y díselo."]},
+{t:"Vivir con ella sabiamente",i:"manos",ref:"1 Pedro 3:7",vers:"Vivid con ellas sabiamente, **dando honor a la mujer**.",r:["Anota en el celular **3 cosas que le encantan** y usa una hoy.","Hónrala delante de otros: **«gracias, amor, eso te quedó increíble»**.","Pregúntale: **«¿qué te haría sentir cuidada esta semana?»**, y hazlo."]},
+{t:"Nunca áspero",i:"abrazo",ref:"Colosenses 3:19",vers:"Maridos, amad a vuestras mujeres, **y no seáis ásperos con ellas**.",r:["Cuida el tono al llegar a casa. Cambia «¿otra vez?» por **«tranquila, lo vemos juntos»**.","Si estás tenso, avísale antes: **«estoy cansado, no es contigo»**.","Pide perdón primero por algo pequeño: **«perdóname por cómo te hablé»**."]},
+{t:"Llevarla a la Palabra",i:"biblia",ref:"Efesios 5:26",vers:"Para santificarla… **por la palabra**.",r:["Mándale un versículo a media mañana con **«me acordé de ti»**.","Pregúntale: **«¿qué te habló Dios hoy?»**, y escucha sin corregir.","Léele en voz alta **el versículo clave del día**."]},
+{t:"Enamorarla todavía",i:"nota",ref:"Proverbios 5:18-19",vers:"Alégrate con la mujer de tu juventud… **y en su amor recréate siempre**.",r:["Déjale una notita en el espejo: **«me sigo enamorando de ti»**.","Cuando te hable, **celular boca abajo y mírala a los ojos**.","Sorpréndela con algo pequeño: **su postre, su flor o su canción**."]},
+{t:"Cuidarla y protegerla",i:"abrazo",ref:"Efesios 5:29",vers:"Nadie aborreció jamás a su propia carne, sino que **la sustenta y la cuida**.",r:["Llega a la hora que dijiste, **o avisa antes**.","Lleva tú una carga suya: **«yo hago esa llamada difícil»**.","Habla bien de ella cuando no está. **Nadie la critica delante de ti.**"]},
+{t:"Escucharla",i:"escuchar_el",ref:"Santiago 1:19",vers:"Todo hombre sea **pronto para oír, tardo para hablar**.",r:["Pregúntale: **«¿te ayudo a resolverlo o solo te escucho?»**.","Repite lo que entendiste: **«entonces te sentiste sola en esto»**.","Esta noche, **diez minutos solo para escucharla**, sin corregir."]},
+{t:"Ojos solo para ella",i:"mirada_el",ref:"Job 31:1",vers:"**Hice pacto con mis ojos.**",r:["En redes, **aparta la vista y sigue de largo**. Hoy y siempre.","Deja tu celular abierto para ella: **nada de secretos**.","Dile con tus palabras: **«eres la única para mí»**."]}
+]},
+lu:{n:"Lourdes",rol:"Reto como esposa",c:"#ff6b57",tint:"#fff1ee",l:[
+{t:"Respeto que edifica",i:"mirada_ella",ref:"Efesios 5:33",vers:"**Y la mujer respete a su marido.**",r:["Dile una cosa que admiras de él: **«admiro cómo…»**.","Apóyalo en una decisión: **«confío en ti, yo te apoyo»**.","Si no están de acuerdo, dilo en privado: **«¿lo vemos otra vez juntos?»**."]},
+{t:"Ayuda idónea",i:"cafe_ella",ref:"Génesis 2:18",vers:"No es bueno que el hombre esté solo; **le haré ayuda idónea para él**.",r:["Pregúntale: **«¿cómo te puedo apoyar esta semana?»**.","Ora por su mayor carga y cuéntale: **«hoy oré por tu reunión»**.","Dile con cariño lo que tú ves en algo que decide: **tus dones completan los suyos**."]},
+{t:"La belleza del corazón",i:"orar",ref:"1 Pedro 3:4",vers:"El interno, el del corazón… **un espíritu afable y apacible**.",r:["Cuando algo te preocupe, **entrégalo primero a Dios** en una oración corta.","Di algo difícil con suavidad: **«amor, me dolió esto; ¿lo hablamos?»**.","Antes de responder, **respira y ora un segundo**."]},
+{t:"Un corazón en quien confiar",i:"abrazo",ref:"Proverbios 31:11",vers:"**El corazón de su marido está en ella confiado.**",r:["Recíbelo con **un abrazo largo** antes de cualquier tema.","Lo que te cuenta, **se queda entre ustedes**.","Habla bien de él **con tu familia o tus amigas**."]},
+{t:"Palabras que animan",i:"escuchar_ella",ref:"Proverbios 31:26",vers:"Abre su boca con sabiduría, **y la ley de clemencia está en su lengua**.",r:["Díselo claro: **«estoy orgullosa de ti»**.","Mándale un mensaje sin motivo: **«pienso en ti»**.","Escríbele **por qué te alegra que sea tu esposo**."]},
+{t:"Su amada y su amiga",i:"manos",ref:"Cantares 5:16",vers:"**Tal es mi amado, y tal es mi amigo.**",r:["**Tómale la mano** cuando caminen juntos.","Interésate en algo que a él le gusta: **pregúntale y escucha**.","Proponle tú una cita esta semana, **aunque sea un café**."]},
+{t:"Confiar en el orden de Dios",i:"biblia",ref:"Efesios 5:22",vers:"Las casadas estén sujetas a sus propios maridos, **como al Señor**.",r:["Deja que él guíe en algo y anímalo: **«me gusta que tomes la iniciativa»**.","Pídele que ore por ti, y **dale gracias** cuando lo haga.","Recuerda: tu esperanza está en Dios, **no en que él sea perfecto**."]},
+{t:"Esperar en Dios",i:"orar",ref:"Salmo 62:5",vers:"Alma mía, en Dios solamente reposa, **porque de él es mi esperanza**.",r:["Antes de reclamar, ora: **«Señor, ayúdame a hablarle bien»**.","Ora por él por nombre: **su trabajo, su fe y su pureza**.","Lee un salmo para ti sola: **tu fe es tuya, no prestada**."]}
+]}};
+const ciclo=()=>{const d=calDay();return{b:Math.floor(d/3),s:d%3,quedan:3-d%3}};
+let HICE={};try{HICE=JSON.parse(localStorage.getItem("lfdb-hice")||"{}")}catch(e){}
+const hice=(q,d)=>!!(HICE[q]&&HICE[q][d]);
+function drawCons(){
+  const {b,s,quedan}=ciclo(),i=b%CONS.length,k=CONS[i],h=$("consHoy");h.textContent="";h.style.setProperty("--cc",k.c);
+  const il=document.createElement("div");il.className="iluw";il.innerHTML=ILU(CONS_ILU[i],"#fff6e8");
+  const lab=document.createElement("div");lab.className="lab";lab.textContent="Juntos · día "+(s+1)+" de 3";
+  const t=document.createElement("div");t.className="ct";t.textContent=k.t;
+  const p=document.createElement("p");p.className="cp1";rich(p,k.p[s]);
+  const a=document.createElement("button");a.className="pill";a.textContent="Ver más ›";a.onclick=()=>openCons(i);
+  h.append(il,lab,t,p,a);h.onclick=e=>{if(e.target===a)return;openCons(i)};
+  const g=$("consGrid");g.textContent="";
+  CONS.forEach((c,j)=>{const x=document.createElement("button");x.className="mini";x.innerHTML=ILU(CONS_ILU[j],"#f5f5f7");const tt=document.createElement("b");tt.textContent=c.t;x.append(tt);x.onclick=()=>openCons(j);g.append(x)});
+  if(typeof drawCorazon==="function")drawCorazon();
+}
+function abrirSheet(tit){$("csheet").querySelector(".shtit").textContent=tit;$("csheet").hidden=false;document.body.style.overflow="hidden";$("cbody").scrollTop=0}
 function openCons(i){
-  const k=CONS[i],box=$("cin");box.textContent="";box.classList.remove("dsum");box.style.setProperty("--cc",k.c);
+  const k=CONS[i],box=$("cin");box.textContent="";box.className="sin cin";box.style.setProperty("--cc",k.c);
+  const il=document.createElement("div");il.className="iluw grande";il.innerHTML=ILU(CONS_ILU[i],"#fff6e8");
   const t=document.createElement("h3");t.textContent=k.t;const s=document.createElement("div");s.className="csub";s.textContent=k.s;
-  const v=document.createElement("div");v.className="cvers";const vs=document.createElement("span");rich(vs,"«"+k.vers+"»");const r=document.createElement("b");r.textContent=k.ref;v.append(vs,r);
   const ol=document.createElement("ol");ol.className="cl";k.p.forEach(x=>{const li=document.createElement("li");rich(li,x);ol.append(li)});
   const hy=document.createElement("div");hy.className="choy";const hb=document.createElement("b");hb.textContent="Hoy pueden";const hs=document.createElement("span");rich(hs,k.hoy);hy.append(hb,hs);
-  box.append(t,s,v,ol,hy);$("csheet").querySelector(".shtit").textContent="Para nosotros";$("csheet").hidden=false;document.body.style.overflow="hidden";$("cbody").scrollTop=0;
-}
-$("cClose").onclick=()=>{$("csheet").hidden=true;document.body.style.overflow=""};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("csheet").hidden)$("cClose").click()});
-drawCons();
-const PARA={
-jm:{n:"José María",o:"Lourdes",c:"#0a84ff",sub:"Cómo amar a Lourdes",l:[
-{t:"Amarla como Cristo",ref:"Efesios 5:25",vers:"Maridos, amad a vuestras mujeres, **así como Cristo amó a la iglesia**, y se entregó a sí mismo por ella.",
- p:["Amar como Cristo es **dar primero**, sin esperar tu turno. Si llega cansada, prepara tú el café y dile: «siéntate, yo me encargo».","Guiar es **servir**: toma tú la iniciativa para orar, no para mandar. Por ejemplo: «¿oramos un minuto antes de dormir?».","Que su bien sea tu meta. Cada noche pregúntate: **«¿hoy Lourdes se sintió amada?»**."],
- hoy:"Dile una cosa concreta que te gusta de cómo es ella con Dios."},
-{t:"Vivir con ella sabiamente",ref:"1 Pedro 3:7",vers:"Vosotros, maridos, igualmente, **vivid con ellas sabiamente, dando honor a la mujer**… para que vuestras oraciones no tengan estorbo.",
- p:["**Conócela**: qué la cansa y qué la alegra. Anota en el celular tres cosas que le gustan y usa una esta semana.","**Hónrala delante de otros**. Por ejemplo, frente a la familia: «gracias, amor, eso lo hiciste muy bien».","Tu trato con ella toca tu oración. **Si la heriste, arréglalo antes de orar.**"],
- hoy:"Pregúntale: «¿qué te haría sentir cuidada esta semana?», y hazlo."},
-{t:"Nunca áspero",ref:"Colosenses 3:19",vers:"Maridos, amad a vuestras mujeres, **y no seáis ásperos con ellas**.",
- p:["La aspereza está en el tono, no solo en las palabras. En vez de «¿otra vez?», di: **«tranquila, lo vemos juntos»**.","Si estás tenso, avísale antes: **«estoy cansado, no es contigo»**. Así ella no carga con tu día.","Pide perdón primero, aunque ella también tenga parte: **«perdóname por cómo te hablé»**."],
- hoy:"Cuida el tono en la primera conversación al llegar a casa."},
-{t:"Llevarla a la Palabra",ref:"Efesios 5:26",vers:"Para santificarla, habiéndola purificado **en el lavamiento del agua por la palabra**.",
- p:["Dios te encargó cuidar su alma. **Llévala a la Palabra con cariño, no con sermones.** Mándale un versículo a media mañana con «me acordé de ti».","Pregúntale: **«¿qué te habló Dios hoy en el estudio?»**, y escucha sin corregir.","Que te vea leer y orar primero: **tu ejemplo enseña más que tus palabras**."],
- hoy:"Léele en voz alta el versículo clave de hoy."},
-{t:"Enamorarla todavía",ref:"Proverbios 5:18-19",vers:"Alégrate con la mujer de tu juventud… **y en su amor recréate siempre**.",
- p:["El romance no se jubila. **Déjale una notita** en el espejo o en la cartera: «me sigo enamorando de ti».","Cuando te hable, **pon el celular boca abajo y mírala a los ojos**.","Recuerda sus detalles: su flor, su comida, su canción. **Que note que la conoces.**"],
- hoy:"Planea una sorpresa pequeña para esta semana, aunque sea su postre favorito."},
-{t:"Proveer y proteger",ref:"1 Timoteo 5:8 · Efesios 5:29",vers:"Nadie aborreció jamás a su propia carne, sino que **la sustenta y la cuida**, como también Cristo a la iglesia.",
- p:["Provee con trabajo **y con presencia**: llega a la hora que dijiste o avisa antes.","Llévale las cargas que puedes llevar tú. Por ejemplo: **«yo hago esa llamada difícil»**.","Protege su corazón: **nadie habla mal de ella delante de ti**, y tú tampoco."],
- hoy:"Haz hoy una tarea que a ella le pesa, sin que te la pida."},
-{t:"Escucharla",ref:"Santiago 1:19",vers:"Todo hombre sea **pronto para oír, tardo para hablar**, tardo para airarse.",
- p:["A veces no quiere soluciones, quiere compañía. Pregúntale: **«¿te ayudo a resolverlo o solo te escucho?»**.","Repite lo que entendiste: **«entonces te sentiste sola en esto»**. Sentirse entendida la calma.","Primero valida, después explica: **«tiene sentido que te duela»**."],
- hoy:"Esta noche, diez minutos solo para escucharla, sin corregir nada."},
-{t:"Fiel con los ojos y el corazón",ref:"Job 31:1 · Proverbios 5:15",vers:"**Hice pacto con mis ojos**; ¿cómo, pues, había yo de mirar a una virgen?",
- p:["La fidelidad empieza en lo que miras. En redes, **aparta la vista y sigue de largo**.","**Nada de secretos**: tu celular y tus conversaciones, abiertos para ella.","Habla bien de ella cuando no está. **Así se guarda el corazón.**"],
- hoy:"Dile hoy, con tus palabras: «eres la única para mí»."}
-]},
-lu:{n:"Lourdes",o:"José María",c:"#ff6b57",sub:"Cómo amar a José María",l:[
-{t:"Respeto que edifica",ref:"Efesios 5:33",vers:"Cada uno de vosotros ame también a su mujer como a sí mismo; **y la mujer respete a su marido**.",
- p:["El respeto se nota en el tono y en lo que dices de él. Por ejemplo: **«confío en ti; decide tú y yo te apoyo»**.","Agradece lo que hace: **«gracias por trabajar tanto por nosotros»**.","Si no estás de acuerdo, dilo en privado y con calma: **«¿lo vemos otra vez juntos?»**."],
- hoy:"Dile hoy una cosa que admiras de él."},
-{t:"Ayuda idónea",ref:"Génesis 2:18",vers:"No es bueno que el hombre esté solo; **le haré ayuda idónea para él**.",
- p:["Ser ayuda es un honor: **Dios mismo se llama «nuestra ayuda»** (Salmo 121:2).","Ayúdalo a cumplir lo que Dios le pide. Pregúntale: **«¿cómo te puedo apoyar esta semana?»**.","Tus dones completan los suyos: **dile con sabiduría lo que tú ves**."],
- hoy:"Pregúntale cuál es su mayor carga esta semana y ora por eso."},
-{t:"La belleza del corazón",ref:"1 Pedro 3:3-4",vers:"Vuestro atavío sea… **el interno, el del corazón**, en el incorruptible ornato de un espíritu afable y apacible.",
- p:["La paz de tu corazón llena la casa. Cuando algo te preocupe, **entrégalo primero a Dios** en una oración corta.","Afable no es callada: es **decir la verdad con suavidad**. «Amor, me dolió esto; ¿lo hablamos?».","Cuídate también por fuera, para él y para ti, **sin compararte con nadie**."],
- hoy:"Antes de responder algo difícil, respira y ora un segundo."},
-{t:"Un corazón en quien confiar",ref:"Proverbios 31:11-12",vers:"**El corazón de su marido está en ella confiado**… Le da ella bien y no mal todos los días de su vida.",
- p:["Que él sepa que contigo está seguro: **lo que te cuenta, se queda entre ustedes**.","«Bien y no mal todos los días»: **recíbelo con una sonrisa** antes de contar los problemas del día.","**Habla bien de él** con tu familia y tus amigas."],
- hoy:"Recíbelo hoy con un abrazo largo antes de cualquier tema."},
-{t:"Palabras que animan",ref:"Proverbios 31:26",vers:"Abre su boca con sabiduría, **y la ley de clemencia está en su lengua**.",
- p:["Un hombre florece con ánimo. Díselo claro: **«estoy orgullosa de ti»**.","Corrige con cariño y en el momento oportuno, **no cuando llega cansado**.","Mándale un mensaje sin motivo: **«pienso en ti»**."],
- hoy:"Escríbele hoy por qué te alegra que sea tu esposo."},
-{t:"Su amada y su amiga",ref:"Cantares 5:16",vers:"Su paladar, dulcísimo, y todo él codiciable. **Tal es mi amado, y tal es mi amigo.**",
- p:["Disfrútalo: rían, salgan, compartan. **Proponle tú la cita de esta semana.**","Interésate en lo que a él le gusta, **aunque no sea lo tuyo**.","Busca su cercanía: **tómale la mano al caminar**, abrázalo sin motivo."],
- hoy:"Tómale la mano hoy cuando estén juntos."},
-{t:"Sujeta en el Señor",ref:"Efesios 5:22-24",vers:"Las casadas estén sujetas a sus propios maridos, **como al Señor**… así como la iglesia está sujeta a Cristo.",
- p:["No es ser menos: es **confiar en el orden de Dios**, como la iglesia confía en Cristo.","Deja que él guíe y anímalo cuando lo haga: **«me gusta que tomes la iniciativa de orar»**.","Tu esperanza está en Dios, **no en que él sea perfecto** (1 Pedro 3:5)."],
- hoy:"Pídele que ore por ti hoy, y dale gracias cuando lo haga."},
-{t:"Esperar en Dios",ref:"1 Pedro 3:5 · Salmo 62:5",vers:"Alma mía, en Dios solamente reposa, **porque de él es mi esperanza**.",
- p:["Cuando él falle, tu paz no depende de él sino de Dios. Antes de reclamar, ora: **«Señor, ayúdame a hablarle bien»**.","**Ora por él cada día**: por su trabajo, su fe y su pureza.","Sigue creciendo en la Palabra: **tu fe es tuya, no prestada**."],
- hoy:"Ora hoy por él, por nombre, en tres cosas concretas."}
-]}};
-function drawCorazon(){
-  const w=Math.floor(calDay()/7),dn=calDay()%7;
-  const box=$("corazon");if(!box)return;
-  box.querySelectorAll("[data-q]").forEach(g=>{g.onclick=()=>openPara(g.dataset.q);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPara(g.dataset.q)}}});
-  const cT=$("corT");cT.textContent="";["jm","lu"].forEach(q=>{const d=document.createElement("div");const b=document.createElement("b");b.style.color=PARA[q].c;b.textContent=PARA[q].n+": ";d.append(b,PARA[q].l[w%PARA[q].l.length].t);cT.append(d)});
-  $("corN").textContent="cambia en "+(7-dn)+(7-dn===1?" día":" días");
+  const v=document.createElement("div");v.className="cvers";const vs=document.createElement("span");rich(vs,"«"+k.vers+"»");const r=document.createElement("b");r.textContent=k.ref;v.append(vs,r);
+  box.append(il,t,s,ol,hy,v);abrirSheet("Juntos");
 }
 function openPara(q){
-  const P=PARA[q],w=Math.floor(calDay()/7),k=P.l[w%P.l.length],box=$("cin");box.textContent="";box.classList.remove("dsum");box.style.setProperty("--cc",P.c);
-  const who=document.createElement("div");who.className="pwho";who.textContent="Para "+P.n;
-  const t=document.createElement("h3");t.textContent=k.t;const s=document.createElement("div");s.className="csub";s.textContent=P.sub+" esta semana";
+  const P=PARA[q],{b,s,quedan}=ciclo(),k=P.l[b%P.l.length],d0=calDay()-s,box=$("cin");box.textContent="";box.className="sin cin rnos";box.style.setProperty("--cc",P.c);
+  const il=document.createElement("div");il.className="iluw grande";il.innerHTML=ILU(k.i,P.tint);
+  const who=document.createElement("div");who.className="pwho";who.textContent=P.rol;
+  const t=document.createElement("h3");t.textContent=k.t;
+  const dots=document.createElement("div");dots.className="tres";
+  [0,1,2].forEach(j=>{const x=document.createElement("span");x.className=j===s?"hoy":(j<s?"ya":"");x.textContent=(j<s&&hice(q,d0+j)?"✓ ":"")+"Día "+(j+1);dots.append(x)});
+  const rc=document.createElement("div");rc.className="rcard";const rl=document.createElement("b");rl.textContent="Pon en práctica hoy";const rt=document.createElement("p");rich(rt,k.r[s]);
+  const bt=document.createElement("button");bt.className="hice";const pinta=()=>{const on=hice(q,calDay());bt.classList.toggle("on",on);bt.textContent=on?"♥ ¡Lo hice!":"Lo hice"};pinta();
+  bt.onclick=()=>{HICE[q]=HICE[q]||{};if(HICE[q][calDay()])delete HICE[q][calDay()];else HICE[q][calDay()]=today();try{localStorage.setItem("lfdb-hice",JSON.stringify(HICE))}catch(e){}pinta();drawCorazon()};
+  rc.append(rl,rt,bt);
+  const nx=document.createElement("p");nx.className="falta";nx.textContent=s<2?"Mañana se abre el reto del día "+(s+2)+".":"Mañana empieza un reto nuevo.";
   const v=document.createElement("div");v.className="cvers";const vs=document.createElement("span");rich(vs,"«"+k.vers+"»");const r=document.createElement("b");r.textContent=k.ref;v.append(vs,r);
-  const ol=document.createElement("ol");ol.className="cl";k.p.forEach(x=>{const li=document.createElement("li");rich(li,x);ol.append(li)});
-  const hy=document.createElement("div");hy.className="choy";const hb=document.createElement("b");hb.textContent="Hoy puedes";const hs=document.createElement("span");rich(hs,k.hoy);hy.append(hb,hs);
-  box.append(who,t,s,v,ol,hy);$("csheet").querySelector(".shtit").textContent="Para "+P.n;$("csheet").hidden=false;document.body.style.overflow="hidden";$("cbody").scrollTop=0;
+  box.append(il,who,t,dots,rc,nx,v);abrirSheet(P.n);
 }
-drawCorazon();
+function drawCorazon(){
+  const box=$("corazon");if(!box)return;const {s,quedan}=ciclo();
+  box.querySelectorAll(".mitad").forEach(g=>{const q=g.dataset.q;
+    const go=()=>{if(box.classList.contains("eligiendo"))return;box.classList.add("eligiendo");g.classList.add("luz");box.querySelectorAll(".mitad").forEach(o=>{if(o!==g)o.classList.add("apaga")});setTimeout(()=>openPara(q),480)};
+    g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}};
+    g.classList.toggle("hecho",hice(q,calDay()))});
+  $("corT").textContent="Reto de 3 días · hoy es el día "+(s+1);
+  $("corN").textContent=quedan===1?"mañana empieza un reto nuevo":"cambia en "+quedan+" días";
+}
+$("cClose").onclick=()=>{$("csheet").hidden=true;document.body.style.overflow="";const c=$("corazon");if(c){c.classList.remove("eligiendo");c.querySelectorAll(".mitad").forEach(o=>o.classList.remove("luz","apaga"))}};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("csheet").hidden)$("cClose").click()});
+drawCons();
 
 }
 </script>
