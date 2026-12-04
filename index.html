@@ -119,7 +119,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 .steps.one .step{padding-bottom:6px}.steps.one .step:before{display:none}
 .pnav{display:flex;align-items:center;gap:10px;margin:14px 0 6px}
 .pb{min-height:46px;padding:0 18px;border-radius:14px;border:0;background:var(--grp);color:var(--ink);font:700 16px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
-.pb.go{background:var(--blue);color:#fff;margin-left:auto}.pb[disabled]{opacity:.35}
+.pb.go{background:var(--blue);color:#fff;margin-left:auto}.pb.go.ok{background:var(--green)}.pb[disabled]{opacity:.35}
 .pdots{display:flex;gap:6px;flex:1;justify-content:center}.pdots i{width:8px;height:8px;border-radius:50%;background:var(--sep)}.pdots i.on{background:var(--blue);width:20px;border-radius:4px}.pdots i.ok{background:#9cc9ff}
 .reto{margin-top:12px}.rnum{display:flex;align-items:center;gap:12px}.rnum button{width:46px;height:46px;border-radius:50%;border:0;background:var(--grp);font:700 22px system-ui;color:var(--ink);cursor:pointer}.rnum b{font:800 34px "Plus Jakarta Sans",system-ui;min-width:44px;text-align:center}
 .ropt{display:grid;gap:8px}.ropt button{text-align:left;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--sep);background:#fff;font:600 16px "Plus Jakarta Sans",system-ui;color:var(--ink);cursor:pointer}
@@ -498,9 +498,9 @@ function pasos(){const st=[...document.querySelectorAll(".steps .step")];$("step
   if(pasoDia!==keyOf()){pasoDia=keyOf();paso=0}
   st.forEach((x,i)=>x.hidden=i!==paso);
   $("pdots").innerHTML=st.map((_,i)=>'<i class="'+(i===paso?"on":i<paso?"ok":"")+'"></i>').join("");
-  $("pAnt").disabled=paso===0;$("pSig").textContent=paso===st.length-1?"Listo":"Siguiente";$("pSig").disabled=paso===st.length-1}
+  $("pAnt").disabled=paso===0;const ult=paso===st.length-1,hecho=!!md(YOK())[cur];$("pSig").textContent=ult?(hecho?"✓ Lo terminé":"Terminé el estudio"):"Siguiente";$("pSig").disabled=false;$("pSig").classList.toggle("ok",ult&&hecho)}
 $("pAnt").onclick=()=>{if(paso>0){paso--;pasos();$("pnav").scrollIntoView({block:"nearest"})}};
-$("pSig").onclick=()=>{const n=document.querySelectorAll(".steps .step").length;if(paso<n-1){paso++;pasos();document.querySelector(".steps").scrollIntoView({behavior:"smooth",block:"start"})}};
+$("pSig").onclick=()=>{const n=document.querySelectorAll(".steps .step").length;if(paso===n-1){const k=YOK();marcas[k]=marcas[k]||{};const d=marcas[k][casa.plan]=marcas[k][casa.plan]||{};if(!d[cur]){d[cur]=today();saveMarcas()}render();return}if(paso<n-1){paso++;pasos();document.querySelector(".steps").scrollIntoView({behavior:"smooth",block:"start"})}};
 function drawReto(){
   const e=curStudy,r=e&&e.reto,ui=$("retoUI"),wy=$("retoWhy");ui.textContent="";wy.textContent="";
   if(!r){rich($("sReto"),e?"Relee los pasajes y busca **la palabra que más se repite**. ¿Qué te dice?":"El reto de hoy aparece cuando el estudio esté listo.");return}
