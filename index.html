@@ -920,7 +920,7 @@ function renderStudy(d){
   const ol=$("sPien");ol.innerHTML="";(e?e.preguntas:[PREG[cur%PREG.length],PREG[(cur+5)%PREG.length]]).forEach(t=>{const li=document.createElement("li");rich(li,t);ol.append(li)});
   rich($("sVive"),e&&e.vive?e.vive:"");$("hVive").hidden=!(e&&e.vive);const cf=$("sConf");cf.textContent="";cf.hidden=true;if(false){const h=document.createElement("b");h.textContent="Confesión de Fe Bautista de Londres de 1689 · Cap. "+e.conf.cap+(CONF[e.conf.cap]?": "+CONF[e.conf.cap]:"");const t=document.createElement("span");rich(t,e.conf.nota);cf.append(h,t)}
   rich($("sOra"),e&&e.ora?e.ora:"Señor, abre nuestros ojos para ver **las maravillas de tu Palabra**, y ayúdanos a vivirla juntos en casa. Amén.");
-  $("gen").hidden=!sample||!!e||genBusy;$("listen").hidden=!(tts&&e);
+  $("gen").hidden=!sample||!!e||genBusy;$("listen").hidden=true;/* escuchar el estudio: desactivado por ahora (2026-12-04) */
   $("genNote").textContent=genBusy?"Preparando el estudio…":(e?"":(sample?"El estudio completo se prepara una vez y lo ven los dos.":""));
   if(sample&&fijoOK&&!e&&!genBusy&&cur===calDay()&&!autoTried[keyOf()]){autoTried[keyOf()]=1;setTimeout(gen,50)}
   if(typeof drawReto==="function"){drawReto();pasos()}
