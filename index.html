@@ -245,10 +245,11 @@ select,input[type=date]{font:16px "Plus Jakarta Sans",-apple-system,system-ui,sa
 #v-hoy>.date{margin-top:14px;font-size:13px;font-weight:500}#v-hoy>h1{font:700 23px/1.15 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.025em;margin:2px 0 14px}
 .portada{position:relative;overflow:hidden;border-radius:26px;padding:18px 20px 20px;color:#fff;background:linear-gradient(150deg,#46a2ff,#0a6cff 70%);box-shadow:0 12px 26px -10px rgba(10,108,255,.55)}
 .portada .c1,.portada .c2{position:absolute;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none}.portada .c1{width:210px;height:210px;right:-70px;top:-90px}.portada .c2{width:150px;height:150px;right:30px;bottom:-110px}
+.hpar{position:relative;width:min(330px,100%);margin:-4px auto 0}.hpar svg{width:100%;display:block}.hparK{position:relative;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.82;margin:0 0 12px}
 .sello{position:absolute;right:18px;top:18px;width:68px;height:68px;border-radius:20px;background:#fff;display:grid;place-content:center;box-shadow:0 6px 14px rgba(0,40,120,.25)}.sello svg{width:54px;height:54px;display:block}
 .pnavd{position:relative;display:flex;align-items:center;gap:6px;min-height:30px}.pnavd button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:17px;line-height:1;cursor:pointer}.pnavd button:disabled{display:none}
 .chip{display:inline-block;font-size:12px;font-weight:600;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:20px}
-.kick{position:relative;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.75);margin-top:38px}
+.kick{position:relative;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.75);margin-top:14px}
 .portada .pas{position:relative;font:700 26px/1.15 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.022em;margin:3px 0 8px;color:#fff;text-wrap:balance}
 .portada .frase{position:relative;font-size:14.5px;line-height:1.45;margin:0;color:rgba(255,255,255,.92)}.portada .frase b,.portada .frase strong{color:#fff;background:none;font-weight:700}
 .prow{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:16px}
@@ -431,7 +432,7 @@ body.enf .instala{display:none}
     <h1 class="sal"><span id="saludo">Hoy</span><button id="yoAv" aria-label="Cambiar mi nombre o mi personaje"></button></h1>
 
     <div class="read portada">
-      <i class="c1"></i><i class="c2"></i><div class="sello" id="sello" aria-hidden="true"></div>
+      <i class="c1"></i><i class="c2"></i><div class="hpar cil" data-ilu="juntos" aria-hidden="true"></div><div class="hparK" id="hparK">Con Cristo en el centro</div>
       <div class="pnavd"><button id="prev" aria-label="Día anterior">‹</button><span class="chip" id="dayLbl">Día 1 · 10 min</span><button id="next" aria-label="Día siguiente">›</button></div>
       <div class="kick" id="kick">El tema de hoy</div>
       <div class="pas" id="pas">Mateo 1</div>
@@ -863,7 +864,7 @@ $("semT").onclick=()=>show("plan");
 $("hoyReto").onclick=()=>openPara(YOK());
 function drawHoyReto(){const {s}=ciclo();$("hoyRetoS").textContent=hice(YOK(),calDay())?"Hecho hoy ✓":"Día "+(s+1)+" de 3"}
 try{$("sello").innerHTML=document.querySelector(".marca .logo").outerHTML}catch(e){}
-function drawCab(){document.querySelectorAll(".cil").forEach(x=>{x.innerHTML=ILU(x.dataset.ilu,"rgba(255,255,255,.22)")})}
+function drawCab(){try{const f=ILU.uno&&ILU.uno();$("hparK").textContent=f?"Tu casa está lista · falta tu "+(f==="el"?"esposa":"esposo"):"Con Cristo en el centro"}catch(e){}document.querySelectorAll(".cil").forEach(x=>{x.innerHTML=ILU(x.dataset.ilu,"rgba(255,255,255,.22)")})}
 $("unMin").onclick=()=>{const e=curStudy,d=P().day(cur),box=$("cin");box.textContent="";box.className="sin cin uno1";box.style.setProperty("--cc","#0a84ff");
   const [b,c]=d.p[0],fx=LFP[b+"-"+c];
   if(e&&e.clave&&fx&&fx[e.clave]){const v=document.createElement("div");v.className="vv";rich(v,"«"+fx[e.clave]+"»");const r=document.createElement("div");r.className="vr";r.textContent=(b===18?"Salmo":B[b][0])+" "+c+":"+e.clave;box.append(v,r)}
@@ -1050,7 +1051,7 @@ function abrirPerfil(primera){const B=$("bienv"),inp=$("bvN"),g=$("bvG"),go=$("b
       marcas._p=Object.assign({},P,marcas._p||{});if(r.h_&&r.h_.length&&!hs.some(x=>x.n.trim()))hs=r.h_;L.entrar(r)}
     else if(!primera&&marcas._p&&marcas._p[otro]&&mismo(marcas._p[otro]))return malo(n+" ya es tu pareja en esta casa. Elige el personaje de tu lado.");
     YOKEY=ILU.AV[sel].w==="el"?"jm":"lu";YOP={k:YOKEY,n,av:sel};try{localStorage.setItem("lfdb-yo",JSON.stringify(YOP))}catch(e){}
-    marcas._p=marcas._p||{};marcas._p[YOKEY]={n,av:sel};marcas._h=hs.filter(x=>x.n.trim()).map(x=>({n:x.n.trim().slice(0,20),s:x.s==="a"?"a":"o"}));try{localStorage.setItem("lfdb-marcas",JSON.stringify(marcas))}catch(e){}if(db&&mListo)saveMarcas();B.hidden=true;repinta();perfilOk();if(primera)mostrarInicio(true)};
+    marcas._p=marcas._p||{};marcas._p[YOKEY]={n,av:sel};marcas._h=hs.filter(x=>x.n.trim()).map(x=>({n:x.n.trim().slice(0,20),s:x.s==="a"?"a":"o"}));try{localStorage.setItem("lfdb-marcas",JSON.stringify(marcas))}catch(e){}if(db&&mListo)saveMarcas();B.hidden=true;repinta();perfilOk();};
   B.hidden=false;B.scrollTop=0}
 (async()=>{
   try{sample=await window.claude?.use("sample")}catch(e){}
@@ -1248,7 +1249,7 @@ function drawCorazon(){
 $("cClose").onclick=()=>{$("csheet").hidden=true;$("cin").className="sin cin";document.body.style.overflow="";const c=$("corazon");if(c){c.classList.remove("eligiendo");c.querySelectorAll(".mitad").forEach(o=>o.classList.remove("luz","apaga"))}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("csheet").hidden)$("cClose").click()});
 $("yoAv").onclick=()=>abrirPerfil(false);$("perfBtn").onclick=()=>abrirPerfil(false);
-aplicaPerfil();if(YOP&&!(window.LFDB&&!LFDB.activo())){perfilOk();mostrarInicio(false)}else abrirPerfil(true);
+aplicaPerfil();if(YOP&&!(window.LFDB&&!LFDB.activo())){perfilOk()}else abrirPerfil(true);
 const pregunta=(t,x,si)=>new Promise(ok=>{const C=$("conf");$("cfT").textContent=t;$("cfX").textContent=x;$("cfSi").textContent=si;C.hidden=false;const fin=v=>{C.hidden=true;ok(v)};$("cfSi").onclick=()=>fin(true);$("cfNo").onclick=()=>fin(false);C.onclick=e=>{if(e.target===C)fin(false)}});
 const borrarTodo=async()=>{if(!await pregunta("¿Estás seguro?","Se borra en este celular tu nombre, tu personaje, los hijos, la llave de la casa y las marcas. La app empieza de cero.","Sí, continuar"))return;
   if(!await pregunta("¿De verdad quieres borrar todo?","Esto no se puede deshacer. Si no tienen anotada la llave de la casa, no podrán volver a esta misma casa.","Sí, borrar todo"))return;
