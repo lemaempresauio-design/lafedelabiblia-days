@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>lafedelabiblia days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE sereno y fresco, de casa: una lectura al día, sin presión
+   IDEA una app nativa de iPhone: título grande, tarjetas agrupadas, barra de pestañas
+   PICTURE anillos de progreso arriba; el estudio del día como cinco pasos unidos por una línea
+   COLOUR blanco puro, tinta casi negra, azul fresco para ti, coral para tu pareja, gris de sistema para grupos
+   TYPE Plus Jakarta Sans en todo: moderna, redonda, clara
+   LAYOUT una columna centrada de 560px; pestañas Hoy, Plan, Nosotros fijas abajo */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1d1f;--mute:#86868b;--grp:#f5f5f7;--sep:#e5e5ea;--blue:#0a84ff;--coral:#ff6b57;--green:#30c76b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:17px/1.47 "Plus Jakarta Sans",-apple-system,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.app{max-width:560px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px)) 0 max(18px,env(safe-area-inset-right,0px))}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;font-size:15px;color:var(--mute)}
+.bar b{color:var(--ink);font-weight:700}
+.sync{font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.sync.on i{background:var(--green)}
+.date{margin:18px 0 0;color:var(--mute);font-size:15px;font-weight:600}
+h1{font:800 34px/1.1 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.03em;margin:2px 0 16px}
+h2{font:700 22px/1.2 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:28px 0 10px}
+.card{background:var(--grp);border-radius:20px;padding:18px}
+.card+.card{margin-top:12px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.rings{width:118px;height:118px;position:relative}
+.rings svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rings circle{fill:none;stroke-linecap:round}
+.rings .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rings .c b{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.rings .c span{font-size:12px;color:var(--mute);font-weight:600}
+@media(prefers-reduced-motion:no-preference){.rings circle.p{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}}
+.leg div{display:flex;align-items:center;gap:8px;font-size:15px;margin:3px 0}
+.leg i{width:10px;height:10px;border-radius:50%;flex:none}
+.leg small{color:var(--mute);font-size:14px;margin-left:auto;white-space:nowrap}
+.hint{font-size:14px;color:var(--mute);margin-top:8px}
+.read .lab{font-size:13px;color:var(--mute);font-weight:600}
+.pas{font:800 30px/1.1 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:4px 0 2px}
+.sorbo{color:var(--blue);font-weight:600;font-size:16px}
+.nav{display:flex;gap:8px;float:right}
+.nav button{width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:18px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.intro{margin-top:14px;padding-top:14px;border-top:1px solid var(--sep);font-size:16px}
+.intro b{display:block;font-weight:700}
+.intro p{margin:2px 0 0;color:#3a3a3c}
+.intro .busca{color:var(--mute);margin-top:8px}
+.list{background:var(--grp);border-radius:20px;overflow:hidden;margin-top:12px}
+.row{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:0 16px;border:0;background:transparent;color:var(--ink);font:500 17px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;text-decoration:none;text-align:left;cursor:pointer;position:relative}
+.row+.row:before{content:"";position:absolute;top:0;left:60px;right:0;border-top:1px solid var(--sep)}
+.row .ic{width:30px;height:30px;border-radius:8px;display:grid;place-content:center;flex:none;color:#fff}
+.row .ic svg{width:18px;height:18px}
+.row .tx{flex:1}
+.row .ch{color:#c7c7cc;font-size:20px}
+.row[hidden]{display:none}
+.row:active{background:#ebebf0}
+.exp{background:#fff;border:1px solid var(--sep);border-radius:16px;padding:14px 16px;margin-top:12px;white-space:pre-wrap;font-size:16px}
+.exp:empty{display:none}
+.marks{margin-top:18px}
+.mkt{font-weight:800;font-size:17px;margin:0 2px 8px}
+.mkr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mk{min-height:56px;border-radius:16px;border:2px solid var(--blue);background:#fff;color:var(--blue);font:700 16px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
+.mk.lu{border-color:var(--coral);color:var(--coral)}
+.mk.on{background:var(--blue);color:#fff}
+.mk.lu.on{background:var(--coral);color:#fff}
+.big{display:block;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--blue);color:#fff;font:700 17px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;margin-top:16px;cursor:pointer}
+.big.ok{background:#e8f2ff;color:var(--blue)}
+.q{font:600 19px/1.4 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;margin:4px 0 0}
+textarea{width:100%;min-height:96px;border:0;border-radius:14px;padding:12px 14px;font:16px/1.45 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;background:#fff;color:var(--ink);resize:vertical;margin-top:8px}
+.otra{background:#fff;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:16px}
+.otra b{color:var(--coral);font-weight:700}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #9cc9ff;outline-offset:2px}
+.view[hidden]{display:none}
+.steps{position:relative}
+.step{position:relative;padding:0 0 22px 50px}
+.step:before{content:"";position:absolute;left:16px;top:36px;bottom:0;width:2px;background:var(--sep)}
+.step:last-child:before{display:none}
+.step .ic{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:10px;display:grid;place-content:center;color:#fff}
+.step .ic svg{width:19px;height:19px}
+.step h3{font:800 18px/34px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.step p{margin:4px 0 0;color:#3a3a3c}
+.step ul,.step ol{margin:8px 0 0;padding-left:20px;color:#3a3a3c}
+.step li{margin:6px 0}
+.step li::marker{color:var(--mute);font-weight:700}
+.step[hidden]{display:none}
+.mn{font-size:13px;font-weight:700;color:var(--mute);background:#f0f0f3;border-radius:999px;padding:2px 8px;vertical-align:2px;margin-left:4px}
+.conf{margin-top:10px;background:#eef6ff;border-radius:14px;padding:10px 14px;font-size:15px;color:#1d3b5c}
+.conf:empty{display:none}
+.conf b{display:block;font-size:13px;color:#0a5ccc;margin-bottom:2px}
+.step strong,.lab strong{font-weight:800;color:var(--ink);background:linear-gradient(transparent 58%,#fff1a8 58%,#fff1a8 92%,transparent 92%);padding:0 1px}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:40px;padding:0 16px;border-radius:999px;background:#e8f2ff;color:var(--blue);font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.pill[hidden]{display:none}
+.pill.alt{background:var(--grp);color:var(--ink)}
+.timer{margin-top:12px;background:#f7f0fd;border-radius:18px;padding:14px 16px}
+.tring{width:76px;height:76px;position:relative;flex:none}
+.tring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.tring b{position:absolute;inset:0;display:grid;place-content:center;font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ttit{font-weight:800;font-size:17px}
+.trow{display:flex;align-items:center;gap:16px;margin-top:14px}
+.timer .tx{flex:1}
+.timer .tx div{font-weight:700}
+.timer .tx small{color:var(--mute);font-size:14px;display:block}
+.timer button{margin-top:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#af52de;color:#fff;font:700 15px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
+.timer button.sec{background:transparent;color:#af52de;padding:0 8px}
+.timer.fin{background:#eafaf0}
+.mins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.mins button{margin:0;min-height:38px;padding:0 4px;white-space:nowrap;background:#fff;color:#af52de;border:1.5px solid #e3cdf5;font-size:14px}
+.mins button[aria-pressed=true]{background:#af52de;color:#fff;border-color:#af52de}
+.mins button:disabled{opacity:.45;cursor:default}
+.sheet{position:fixed;inset:0;z-index:9;background:#fff;display:flex;flex-direction:column}
+.sheet[hidden]{display:none}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:1px solid var(--sep);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.shead .done{border:0;background:transparent;color:var(--blue);font:700 17px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;min-height:44px;padding:0 4px;cursor:pointer}
+.steps.one .step{padding-bottom:6px}.steps.one .step:before{display:none}
+.pnav{display:flex;align-items:center;gap:10px;margin:14px 0 6px}
+.pb{min-height:46px;padding:0 18px;border-radius:14px;border:0;background:var(--grp);color:var(--ink);font:700 16px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
+.pb.go{background:var(--blue);color:#fff;margin-left:auto}.pb[disabled]{opacity:.35}
+.pdots{display:flex;gap:6px;flex:1;justify-content:center}.pdots i{width:8px;height:8px;border-radius:50%;background:var(--sep)}.pdots i.on{background:var(--blue);width:20px;border-radius:4px}.pdots i.ok{background:#9cc9ff}
+.reto{margin-top:12px}.rnum{display:flex;align-items:center;gap:12px}.rnum button{width:46px;height:46px;border-radius:50%;border:0;background:var(--grp);font:700 22px system-ui;color:var(--ink);cursor:pointer}.rnum b{font:800 34px "Plus Jakarta Sans",system-ui;min-width:44px;text-align:center}
+.ropt{display:grid;gap:8px}.ropt button{text-align:left;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--sep);background:#fff;font:600 16px "Plus Jakarta Sans",system-ui;color:var(--ink);cursor:pointer}
+.ropt button[aria-pressed=true]{border-color:#00b8a9;background:#e6faf8}.ropt button.bien{border-color:var(--green);background:#eafaf0}.ropt button.mal{border-color:#ff3b30;background:#fff0ef}
+.rpal{display:flex;flex-wrap:wrap;gap:6px;background:#fff;border:1px solid var(--sep);border-radius:16px;padding:12px}.rpal button{border:0;background:transparent;border-radius:8px;padding:4px 6px;font:500 18px/1.3 "Plus Jakarta Sans",system-ui;color:var(--ink);cursor:pointer}.rpal button[aria-pressed=true]{background:#c9f2ee}.rpal button.bien{background:#30c76b;color:#fff}.rpal button.mal{background:#ffd9d6}
+.rver{margin-top:12px}.why{margin-top:12px;background:#e6faf8;border-radius:16px;padding:14px 16px;font-size:16px}.why b{display:block;color:#008a7e;font-size:14px;margin-bottom:4px}
+.why strong{font-weight:800;background:linear-gradient(transparent 58%,#fff1a8 58%,#fff1a8 92%,transparent 92%)}
+.txt.marcable>span{cursor:pointer;border-radius:4px}.txt .mkv{background:#c9f2ee;box-shadow:0 0 0 3px #c9f2ee}
+.mbar{position:sticky;top:0;z-index:2;background:#e6faf8;color:#006b62;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:600;margin-bottom:8px}
+.shtit{font-weight:700;font-size:17px;flex:1}
+.choy1{border-left:5px solid var(--cc,var(--blue))}
+.choy1 .lab{font-size:13px;color:var(--mute);font-weight:700;text-transform:none}
+.choy1 .ct{font:800 24px/1.15 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:4px 0 6px}
+.choy1 .c4{margin:6px 0 0;padding-left:22px}.choy1 .c4 li{margin:0 0 10px;font-size:16px;padding:6px 8px;border-radius:12px}.choy1 .c4 li::marker{color:var(--cc);font-weight:800}.choy1 .c4 li.hoy{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.choy1 strong,.cin strong{font-weight:800;color:var(--ink);background:linear-gradient(transparent 58%,#fff1a8 58%,#fff1a8 92%,transparent 92%);padding:0 1px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;text-align:left;border:0;background:var(--grp);border-radius:18px;padding:16px 14px 14px;min-height:96px;cursor:pointer;color:var(--ink);font-family:inherit;display:flex;flex-direction:column;gap:4px}
+.tile:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cc);margin-bottom:6px}
+.tile b{font-size:16px;font-weight:800;line-height:1.2}
+.tile span{font-size:13px;color:var(--mute);line-height:1.3}
+.cin .csub{color:var(--mute);font-weight:600;margin-top:-4px}
+.cvers{margin:18px 0 6px;padding:16px;border-radius:16px;background:var(--grp);border-left:5px solid var(--cc);font-size:17px}
+.cvers b{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+.cl{padding-left:22px;margin:18px 0}.cl li{margin:0 0 14px;font-size:17px}.cl li::marker{color:var(--cc);font-weight:800}
+.choy{background:#e8f2ff;border-radius:16px;padding:14px 16px}.choy b{display:block;color:var(--blue);font-size:13px;margin-bottom:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#eeeef0;border-radius:10px;padding:2px;flex:1;max-width:300px}
+.seg button{border:0;background:transparent;border-radius:8px;min-height:34px;font:600 14px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sin{max-width:620px;margin:0 auto;padding:18px 22px 60px}
+.sin h3{font:800 28px/1.15 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:22px 0 10px}
+.sin h3:first-child{margin-top:4px}
+.txt{font-size:19px;line-height:1.7;color:#1d1d1f}
+.txt sup{font-size:11px;font-weight:800;color:var(--blue);margin:0 3px 0 2px;vertical-align:5px}
+.txt .vk{background:#fff1a8;border-radius:4px;box-shadow:0 0 0 3px #fff1a8}
+.txt strong{font-weight:800}
+.prep{display:flex;align-items:center;gap:10px;background:#e8f2ff;color:#0a5ccc;border-radius:14px;padding:12px 14px;font-size:15px;margin:6px 0 4px}
+.prep i{width:16px;height:16px;border-radius:50%;border:2.5px solid #9cc9ff;border-top-color:var(--blue);flex:none;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.vnote{font-size:13px;color:var(--mute);margin-top:28px;border-top:1px solid var(--sep);padding-top:12px}
+.keyv{background:#fffbe6;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:16px}
+.keyv b{display:block;font-size:13px;color:#a07800;margin-bottom:2px}
+.gen.gen-in{margin:8px 0 6px}
+.gen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 4px 50px}
+.gen small{color:var(--mute);font-size:13px;width:100%}
+.who .top{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.who .top span{font-weight:500;color:var(--mute);font-size:15px;white-space:nowrap}
+.meter{height:8px;border-radius:6px;background:#e5e5ea;margin:10px 0 8px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:6px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stat{background:#fff;border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em}
+.stat span{font-size:13px;color:var(--mute)}
+.verse{font:600 19px/1.45 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;margin:22px 4px 2px}
+.ref{color:var(--mute);font-size:14px;margin:0 4px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:6px}
+.cell{aspect-ratio:1;border-radius:50%;border:0;background:#e5e5ea;cursor:pointer;padding:0;position:relative;font:600 10px "Plus Jakarta Sans",sans-serif;color:var(--mute)}
+.cell.me{background:var(--blue);color:#fff}
+.cell.ot{box-shadow:inset 0 0 0 3px var(--coral)}
+.cell.lock{opacity:.35;cursor:default}
+.nav button[disabled]{opacity:.3;cursor:default}
+.cell.now{outline:2px solid var(--ink);outline-offset:2px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:12px 2px 0}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.field{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:0 16px}
+.field+.field{border-top:1px solid var(--sep)}
+.field label{font-weight:500}
+select,input[type=date]{font:16px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;border:0;background:transparent;color:var(--blue);text-align:right;min-height:44px;max-width:62%}
+.foot{font-size:13px;color:var(--mute);margin:8px 16px 0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--sep);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabs button{border:0;background:transparent;display:grid;justify-items:center;gap:2px;min-height:50px;font:600 11px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;color:var(--mute);cursor:pointer}
+.tabs button svg{width:26px;height:26px}
+.tabs button[aria-current=page]{color:var(--blue)}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icono-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="lafedelabiblia"><meta name="theme-color" content="#ffffff">
+</head>
+<body>
+<div class="app">
+  <div class="bar"><span>lafedelabiblia <b>days</b></span><span class="sync" id="sync"><i></i><span id="syncT">Abriendo…</span></span></div>
+
+  <section class="view" id="v-hoy">
+    <div class="date" id="fecha"></div>
+    <h1>Hoy</h1>
+
+    <div class="card hero">
+      <div class="rings" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#dbeafe" stroke-width="12"/><circle class="p" id="rMe" cx="60" cy="60" r="52" stroke="#0a84ff" stroke-width="12"/><circle cx="60" cy="60" r="37" stroke="#ffe1dc" stroke-width="12"/><circle class="p" id="rOt" cx="60" cy="60" r="37" stroke="#ff6b57" stroke-width="12"/></svg>
+        <div class="c"><b id="ringN">1</b><span>día</span></div>
+      </div>
+      <div class="leg">
+        <div><i style="background:var(--blue)"></i><span id="lgMe">José María</span><small id="lgMeN">0 / 260</small></div>
+        <div><i style="background:var(--coral)"></i><span id="lgOt">Lourdes</span><small id="lgOtN">0 / 260</small></div>
+        <div class="hint" id="hint">Un tema a la vez.</div>
+      </div>
+    </div>
+
+    <div class="card read">
+      <div class="nav"><button id="prev" aria-label="Día anterior">‹</button><button id="next" aria-label="Día siguiente">›</button></div>
+      <div class="lab" id="dayLbl">Estudio del día 1</div>
+      <div class="pas" id="pas">Mateo 1</div>
+      <div class="sorbo" id="sorbo"></div>
+    </div>
+
+    <h2>Estudio <span style="font-weight:600;color:var(--mute);font-size:16px">· 10 minutos</span></h2>
+    <div class="steps" id="steps0">
+      <div class="step"><span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><h3>Lee <span class="mn">5 min</span></h3><p id="sLee"></p><div id="keyv"></div><button class="pill" id="leer">Leer aquí</button> </div>
+      <div class="step"><span class="ic" style="background:#00b8a9"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>Busca <span class="mn">1 min</span></h3><p id="sReto"></p><div id="retoUI"></div><div id="retoWhy"></div></div>
+      <div class="step"><span class="ic" style="background:#30c76b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><h3>Entiende <span class="mn">2 min</span></h3><div class="gen gen-in"><button class="pill" id="gen" hidden>Preparar el estudio completo</button><button class="pill alt" id="listen" hidden>▶ Escuchar el estudio</button><small id="genNote"></small></div><p id="sEnt"></p><ul id="sIdeas"></ul><div class="conf" id="sConf"></div></div>
+      <div class="step"><span class="ic" style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg></span><h3>Piensa y vive <span class="mn">1 min</span></h3><ol id="sPien"></ol><p id="sVive"></p></div>
+      <div class="step"><span class="ic" style="background:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg></span><h3>Ora <span class="mn">2 min</span></h3><p id="sOra"></p>
+        <div class="timer" id="timer"><div class="ttop"><div class="ttit" id="tTit">Oren 2 minutos juntos</div><div class="mins" id="mins" role="group" aria-label="Minutos de oración"><button data-m="1" aria-pressed="false">1 min</button><button data-m="2" aria-pressed="true">2 min</button><button data-m="5" aria-pressed="false">5 min</button><button data-m="10" aria-pressed="false">10 min</button></div></div>
+          <div class="trow"><div class="tring" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" stroke="#e9d8f7"/><circle id="tArc" cx="40" cy="40" r="34" stroke="#af52de"/></svg><b id="tNum">2:00</b></div>
+          <div class="tx"><small id="tSub">Con piano suave de fondo. En silencio o en voz alta.</small><button id="tGo">Empezar</button><button class="sec" id="tReset" hidden>Reiniciar</button></div></div></div></div>
+    </div>
+    <div class="pnav" id="pnav"><button class="pb" id="pAnt">Atrás</button><div class="pdots" id="pdots"></div><button class="pb go" id="pSig">Siguiente</button></div>
+
+    <div class="marks"><div class="mkt">¿Quién terminó hoy?</div><div class="mkr"><button class="mk" data-k="jm">José María</button><button class="mk lu" data-k="lu">Lourdes</button></div></div>
+
+    <h2>Lo que me habló hoy</h2>
+    <div class="card">
+      <label for="nota" style="font-size:14px;color:var(--mute)">Una frase basta: un versículo, una idea, una oración.</label>
+      <textarea id="nota"></textarea>
+      <div id="otraNota"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-plan" hidden>
+    <div class="date">Todos los días</div>
+    <h1>Plan</h1>
+    <div class="card"><div class="cells" id="cells"></div>
+      <div class="key"><span><i style="background:var(--blue)"></i>José María</span><span><i style="box-shadow:inset 0 0 0 3px var(--coral)"></i>Lourdes</span><span><i style="outline:2px solid var(--ink);outline-offset:1px"></i>Lectura actual</span></div>
+    </div>
+    <p class="foot">Cada mañana se abre un día nuevo; los siguientes quedan cerrados. Si se atrasan, toquen un día anterior y sigan.</p>
+    <h2>Ajustes</h2>
+    <div class="list">
+      <div class="field"><label for="plan">Plan</label><select id="plan"><option value="temas">Un tema al día · 4 pasajes cortos</option></select></div>
+      <div class="field"><label for="ini">Empezamos el</label><input type="date" id="ini"></div>
+    </div>
+    <p class="foot">El plan y la fecha son de la casa: cambian para los dos. Cada uno marca su propia lectura y sus notas. Todo el estudio está pensado para 10 minutos al día: 5 de lectura, 2 para entender, 1 para pensar y 2 para orar.</p>
+  </section>
+
+  <section class="view" id="v-nos" hidden>
+    <div class="date">José María y Lourdes</div>
+    <h1>Nosotros</h1>
+    <div class="card choy1" id="consHoy"></div>
+    <h2>Consejos para el matrimonio</h2>
+    <div class="cgrid" id="consGrid"></div>
+    <h2>Nuestro avance</h2>
+    <div id="people"></div>
+    <p class="verse">«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.»</p>
+    <p class="ref">Salmo 119:105</p>
+  </section>
+</div>
+
+<div class="sheet" id="csheet" hidden role="dialog" aria-label="Consejo"><div class="shead"><div class="shtit">Para nosotros</div><button class="done" id="cClose">Listo</button></div><div class="sbody" id="cbody"><div class="sin cin" id="cin"></div></div></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="Lectura"><div class="shead"><div class="shtit">lafedelabiblia</div><button class="done" id="shClose">Listo</button></div><div class="sbody" id="sbody"><div class="sin" id="sin"></div></div></div>
+
+<nav class="tabs" aria-label="Secciones"><div class="in">
+  <button data-v="hoy" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H2zM22 6h-7a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h8z"/></svg>Hoy</button>
+  <button data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Plan</button>
+  <button data-v="nos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.2a5 5 0 0 1 6.5 4.8"/></svg>Nosotros</button>
+</div></nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column;justify-content:center;padding:32px 26px;font-family:"Plus Jakarta Sans",-apple-system,system-ui,sans-serif}
+#gate[hidden]{display:none}#gate h1{font:800 32px/1.1 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 6px}#gate p{color:#86868b;margin:0 0 22px;font-size:16px}
+#gate .who{display:grid;gap:12px}#gate .who button{min-height:58px;border-radius:16px;border:2px solid #0a84ff;background:#fff;color:#0a84ff;font:700 18px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
+#gate .who button.lu{border-color:#ff6b57;color:#ff6b57}#gate .who button[aria-pressed=true]{background:#0a84ff;color:#fff}#gate .who button.lu[aria-pressed=true]{background:#ff6b57;color:#fff}
+#gate label{display:block;margin:22px 0 6px;font-weight:700;font-size:15px}#gate input{width:100%;min-height:52px;border-radius:14px;border:0;background:#f5f5f7;padding:0 16px;font:600 20px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:.2em}
+#gate .go{margin-top:18px;min-height:54px;border:0;border-radius:16px;background:#0a84ff;color:#fff;font:700 17px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;width:100%;cursor:pointer}#gate .go[disabled]{opacity:.4}
+#gate small{display:block;color:#86868b;margin-top:12px;font-size:13px}
+</style>
+<div id="gate" hidden><h1>lafedelabiblia days</h1><p>¿Quién está usando este celular?</p>
+<div class="who"><button data-q="jm">José María</button><button class="lu" data-q="lu">Lourdes</button></div>
+<div id="pinBox"><label for="pin">PIN de la casa</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••"></div>
+<button class="go" id="gateGo" disabled>Entrar</button><small>Se pide una sola vez en este celular.</small></div>
+<script>
+(()=>{
+const K="lfdb-web",cfg=window.FIREBASE_CONFIG||null;let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+let listo;const lista=new Promise(r=>listo=r);
+const hex=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("lfdb:"+t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+function gate(){const g=document.getElementById("gate");g.hidden=false;if(!cfg)document.getElementById("pinBox").hidden=true;
+  let q=null;const go=document.getElementById("gateGo"),pin=document.getElementById("pin");const chk=()=>go.disabled=!q||(cfg&&pin.value.trim().length<4);
+  g.querySelectorAll(".who button").forEach(b=>b.onclick=()=>{q=b.dataset.q;g.querySelectorAll(".who button").forEach(x=>x.setAttribute("aria-pressed",x===b));chk()});pin.oninput=chk;
+  go.onclick=async()=>{st={q,casa:cfg?await hex(pin.value.trim()):""};try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}g.hidden=true;listo()}}
+const arr=()=>{if(st.q&&(st.casa||!cfg))listo();else gate()};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arr);else arr();
+let fs=null;
+const db=async()=>{await lista;if(!cfg||!st.casa)return null;if(!fs){firebase.initializeApp(cfg);fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}}
+  const R="casas/"+st.casa+"/";return{doc:p=>fs.doc(R+p),collection:p=>fs.collection(R+p)}};
+const user={isOwner:async()=>{await lista;return st.q==="jm"},id:async()=>{await lista;return st.q},profiles:async()=>({jm:{name:"José María"},lu:{name:"Lourdes"}})};
+let cb=()=>{};
+const voz=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));return vs.find(v=>/paulina|m[oó]nica|marisol|sof[ií]a|ang[eé]lica|isabela|female|mujer/i.test(v.name))||vs.find(v=>/es-(MX|US|419|EC|CO)/i.test(v.lang))||vs[0]||null};
+const tts="speechSynthesis" in window?{onState:f=>cb=f,stop:()=>{speechSynthesis.cancel();cb({state:"idle"})},
+  speak:(t,o)=>new Promise(res=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voz();if(v)u.voice=v;u.lang=v?v.lang:"es-ES";u.rate=(o&&o.rate)||1;
+    u.onstart=()=>cb({state:"speaking"});u.onend=u.onerror=()=>{cb({state:"idle"});res()};speechSynthesis.speak(u)})}:null;
+window.claude={use:async n=>{if(n==="user")return user;if(n==="db")return db();if(n==="tts")return tts;return null}};
+window.cambiarUsuario=()=>{localStorage.removeItem(K);location.reload()};
+})();
+</script>
+<script>
+{
+const B=[
+["Génesis","Genesis",50,"El principio de todo: la creación, la caída y la promesa de Dios a Abraham y su familia.","Cómo Dios cumple lo que promete aunque las personas fallen."],
+["Éxodo","Exodus",40,"Dios saca a Israel de la esclavitud en Egipto y le da su ley en el Sinaí.","Las veces que Dios dice «yo soy» y «conmigo»."],
+["Levítico","Leviticus",27,"Cómo un pueblo imperfecto puede acercarse a un Dios santo: sacrificios, fiestas y pureza.","La palabra «santo» y lo que anuncia de Cristo."],
+["Números","Numbers",36,"Cuarenta años en el desierto: quejas, rebeldía y un Dios que no abandona.","La paciencia de Dios con su pueblo."],
+["Deuteronomio","Deuteronomy",34,"Los últimos discursos de Moisés antes de entrar a la tierra prometida.","La invitación a «acordarse» y a amar a Dios de corazón."],
+["Josué","Joshua",24,"Israel entra en la tierra que Dios prometió, paso a paso y por fe.","«Esfuérzate y sé valiente»: de dónde sale esa valentía."],
+["Jueces","Judges",21,"Un ciclo que se repite: el pueblo se aparta, sufre, clama y Dios levanta un libertador.","El patrón que se repite y lo que dice del corazón humano."],
+["Rut","Ruth",4,"Una historia corta de lealtad, amor y redención en tiempos difíciles.","Cómo Booz redime a Rut, y en quién nos hace pensar."],
+["1 Samuel","1 Samuel",31,"De los jueces a los reyes: Samuel, Saúl y el joven David.","La diferencia entre lo que ve el hombre y lo que ve Dios."],
+["2 Samuel","2 Samuel",24,"El reinado de David: victorias, caídas y la promesa de un reino eterno.","Cómo responde David cuando es confrontado por su pecado."],
+["1 Reyes","1 Kings",22,"Salomón, el templo y la división del reino; Elías frente a los ídolos.","Lo que pasa cuando el corazón del rey se divide."],
+["2 Reyes","2 Kings",25,"Reyes buenos y malos hasta el exilio; los milagros de Eliseo.","La fidelidad de Dios aun en el juicio."],
+["1 Crónicas","1 Chronicles",29,"La historia de David contada otra vez, con el foco en la adoración.","El lugar central de la alabanza en la vida del pueblo."],
+["2 Crónicas","2 Chronicles",36,"Del templo de Salomón al exilio, mirando a los reyes que buscaron a Dios.","Qué pasa cuando un rey «busca a Dios» y cuando deja de hacerlo."],
+["Esdras","Ezra",10,"El regreso del exilio y la reconstrucción del templo.","Cómo la Palabra de Dios vuelve a ocupar el centro."],
+["Nehemías","Nehemiah",13,"La reconstrucción de los muros de Jerusalén con oración y trabajo.","Las oraciones cortas de Nehemías en medio del trabajo."],
+["Ester","Esther",10,"Dios nunca se nombra, pero su mano protege a su pueblo en Persia.","Las «casualidades» que en realidad son providencia."],
+["Job","Job",42,"Un hombre justo sufre y lucha con preguntas; Dios responde con su grandeza.","Lo que Job aprende de Dios, más que de su sufrimiento."],
+["Salmos","Psalms",150,"El libro de oraciones y canciones de la Biblia: alegría, llanto, confianza.","Una frase para hacerla tu oración del día."],
+["Proverbios","Proverbs",31,"Sabiduría práctica para la vida diaria: palabras, trabajo, dinero, familia.","Un consejo concreto para aplicar hoy en casa."],
+["Eclesiastés","Ecclesiastes",12,"La búsqueda de sentido «debajo del sol» y su conclusión: teme a Dios.","Qué cosas se vuelven «vanidad» sin Dios."],
+["Cantares","Song of Solomon",8,"Un poema sobre el amor entre esposo y esposa, regalo de Dios.","Cómo se hablan y se valoran los dos."],
+["Isaías","Isaiah",66,"Juicio y esperanza: el profeta que más anuncia al Mesías.","Las promesas sobre el Siervo que sufre y el Rey que viene."],
+["Jeremías","Jeremiah",52,"El profeta que llora: advierte a Judá antes de la caída de Jerusalén.","La promesa del nuevo pacto en medio del dolor."],
+["Lamentaciones","Lamentations",5,"Cinco poemas de duelo por Jerusalén destruida.","La esperanza en medio del lamento (capítulo 3)."],
+["Ezequiel","Ezekiel",48,"Visiones de la gloria de Dios y la promesa de un corazón nuevo.","Dónde está la gloria de Dios y adónde va."],
+["Daniel","Daniel",12,"Fieles en Babilonia: el foso de los leones y visiones del reino de Dios.","Cómo se vive fiel en una cultura que no conoce a Dios."],
+["Oseas","Hosea",14,"Un matrimonio herido muestra el amor fiel de Dios a un pueblo infiel.","El amor que persigue y restaura."],
+["Joel","Joel",3,"Una plaga de langostas lleva a llamar al arrepentimiento y a prometer el Espíritu.","La promesa del Espíritu que se cumple en Hechos 2."],
+["Amós","Amos",9,"Un pastor denuncia la injusticia y la religión vacía.","Qué piensa Dios de la justicia con el pobre."],
+["Abdías","Obadiah",1,"El libro más corto del Antiguo Testamento: juicio sobre el orgullo de Edom.","El peligro del orgullo."],
+["Jonás","Jonah",4,"Un profeta que huye y un Dios que tiene compasión hasta de sus enemigos.","Quién cambia más en la historia: Nínive o Jonás."],
+["Miqueas","Micah",7,"Juicio y esperanza; anuncia que el Mesías nacerá en Belén.","«Hacer justicia, amar misericordia, humillarte» (6:8)."],
+["Nahúm","Nahum",3,"El fin de Nínive: Dios es lento para la ira, pero justo.","El consuelo de que Dios hará justicia."],
+["Habacuc","Habakkuk",3,"Un profeta le pregunta a Dios «¿hasta cuándo?» y aprende a confiar.","«El justo por su fe vivirá» (2:4)."],
+["Sofonías","Zephaniah",3,"El día del Señor: juicio, y un Dios que se goza con cánticos sobre su pueblo.","El versículo 3:17 y cómo nos mira Dios."],
+["Hageo","Haggai",2,"Una llamada a poner primero la casa de Dios.","Qué cosas hemos puesto antes que Dios."],
+["Zacarías","Zechariah",14,"Visiones de esperanza y anuncios del Rey humilde montado en un asno.","Las profecías que se cumplen en Jesús."],
+["Malaquías","Malachi",4,"El último profeta del Antiguo Testamento: corazones fríos y la promesa de un mensajero.","El anuncio de quien preparará el camino."],
+["Mateo","Matthew",28,"Jesús es el Rey prometido: sus enseñanzas, milagros, muerte y resurrección.","Las veces que dice «para que se cumpliese»."],
+["Marcos","Mark",16,"El evangelio más corto y rápido: Jesús, el Siervo que vino a servir.","La palabra «luego»: todo pasa con urgencia."],
+["Lucas","Luke",24,"Un médico investiga y cuenta la vida de Jesús, amigo de los olvidados.","Cómo trata Jesús a las mujeres, los pobres y los pecadores."],
+["Juan","John",21,"Escrito «para que creáis que Jesús es el Cristo»: señales y los «Yo soy».","Los siete «Yo soy» de Jesús."],
+["Hechos","Acts",28,"El Espíritu Santo llega y la iglesia lleva el evangelio de Jerusalén al mundo.","Lo que hace el Espíritu Santo en cada capítulo."],
+["Romanos","Romans",16,"La explicación más completa del evangelio: pecado, gracia, fe y vida nueva.","Las palabras «justificados», «gracia» y «fe»."],
+["1 Corintios","1 Corinthians",16,"Pablo corrige una iglesia dividida y habla del amor y la resurrección.","El capítulo 13 y cómo se aplica en casa."],
+["2 Corintios","2 Corinthians",13,"El ministerio en la debilidad: el poder de Dios se perfecciona ahí.","La fuerza en la debilidad."],
+["Gálatas","Galatians",6,"Libertad en Cristo: no somos salvos por cumplir la ley sino por gracia.","El fruto del Espíritu (capítulo 5)."],
+["Efesios","Ephesians",6,"Lo que somos en Cristo y cómo vivirlo, también en el matrimonio.","«En Cristo» y lo que nos da."],
+["Filipenses","Philippians",4,"Una carta de gozo escrita desde la cárcel.","Las razones de Pablo para alegrarse."],
+["Colosenses","Colossians",4,"Cristo es suficiente y está por encima de todo.","Todo lo que dice Pablo de quién es Cristo."],
+["1 Tesalonicenses","1 Thessalonians",5,"Ánimo a una iglesia nueva y esperanza en el regreso de Jesús.","Cómo la esperanza cambia el día a día."],
+["2 Tesalonicenses","2 Thessalonians",3,"Aclara dudas sobre el regreso de Cristo y llama a seguir trabajando.","La firmeza en medio de la confusión."],
+["1 Timoteo","1 Timothy",6,"Consejos de Pablo a un joven pastor sobre la iglesia y la vida piadosa.","Lo que dice del contentamiento y del dinero."],
+["2 Timoteo","2 Timothy",4,"La última carta de Pablo: mantente firme en la Palabra.","Lo que dice de la Escritura (3:16-17)."],
+["Tito","Titus",3,"Sana doctrina y buenas obras en la iglesia de Creta.","Cómo la gracia nos enseña a vivir (2:11-14)."],
+["Filemón","Philemon",1,"Una carta personal: Pablo pide perdón y acogida para un esclavo fugitivo.","El perdón entre hermanos."],
+["Hebreos","Hebrews",13,"Jesús es mejor: mejor sacerdote, mejor sacrificio, mejor pacto.","La palabra «mejor» y la lista de la fe (capítulo 11)."],
+["Santiago","James",5,"Fe que se nota en obras, palabras y trato a los demás.","Un punto concreto para practicar esta semana."],
+["1 Pedro","1 Peter",5,"Esperanza viva para cristianos que sufren, también en el hogar.","Lo que dice a esposos y esposas (capítulo 3)."],
+["2 Pedro","2 Peter",3,"Crecer en la fe y cuidarse de los falsos maestros.","La lista de virtudes del capítulo 1."],
+["1 Juan","1 John",5,"Cómo saber que tenemos vida eterna: amor, verdad y obediencia.","Las veces que dice «sabemos»."],
+["2 Juan","2 John",1,"Una carta breve: andar en verdad y en amor.","Cómo van juntos la verdad y el amor."],
+["3 Juan","3 John",1,"Una carta breve sobre la hospitalidad y el buen ejemplo.","Quién es buen ejemplo y quién no."],
+["Judas","Jude",1,"Contender por la fe y guardarse en el amor de Dios.","La bendición final (versículos 24-25)."],
+["Apocalipsis","Revelation",22,"Jesús vence: visiones del fin, el juicio y la nueva creación.","Lo que se ve de Jesús en cada visión."]];
+const PREG=["¿Qué nos enseña este capítulo sobre cómo es Dios?","¿Hay algo aquí que debamos obedecer esta semana?","¿Qué frase nos gustaría recordar juntos hoy?","¿Hay una promesa en este pasaje para nosotros?","¿Qué personaje se parece a nosotros, y en qué?","¿Cómo nos muestra este pasaje a Jesús?","¿Por qué podemos dar gracias hoy, después de leer esto?","¿Hay algo que pedirle perdón a Dios, o el uno al otro?","¿Cómo podemos orar el uno por el otro con lo que leímos?","¿Qué nos sorprendió o nos costó entender?","¿Qué cambiaría en casa si viviéramos esto?","¿A quién le podría servir lo que leímos hoy?"];
+const CH=[];B.forEach((b,i)=>{for(let c=1;c<=b[2];c++)CH.push([i,c])});
+const NT0=CH.findIndex(x=>x[0]===39),PS=CH.filter(x=>x[0]===18||x[0]===19);
+const PT=/*PLAN*/[{"t":"La buena noticia","k":"fundamento","conf":20,"p":[[45,15,1,8],[44,5,6,11],[22,53,4,6],[42,3,14,18]]},{"t":"Dichoso el que medita","k":"salmos","conf":1,"p":[[18,1,1,6],[5,1,7,9],[23,17,5,8],[58,1,22,25]]},{"t":"Dejar las obras muertas","k":"fundamento","conf":15,"p":[[57,6,1,3],[57,9,11,14],[41,15,17,24],[43,3,19,21]]},{"t":"Jesús nos llama","k":"jesus","conf":10,"p":[[40,1,14,20],[41,5,27,32],[42,10,27,30],[39,11,28,30]]},{"t":"Fe en Dios","k":"fundamento","conf":14,"p":[[57,11,1,6],[0,15,1,6],[44,4,18,25],[48,2,8,10]]},{"t":"El principio de la sabiduría","k":"sabiduria","conf":1,"p":[[19,1,7,9],[19,3,5,8],[58,1,5,8],[50,2,1,3]]},{"t":"Bautismos: lavados por dentro","k":"fundamento","conf":29,"p":[[43,2,37,41],[44,6,1,4],[43,8,35,38],[55,3,4,7]]},{"t":"El cordero en lugar del hijo","k":"joya","conf":8,"p":[[0,22,6,8],[0,22,11,14],[42,1,29,31],[44,8,31,34]]},{"t":"La imposición de manos","k":"fundamento","conf":26,"p":[[43,6,3,7],[43,13,1,3],[53,4,12,16],[43,8,14,17]]},{"t":"Perdonar como fuimos perdonados","k":"vida","conf":16,"p":[[39,18,21,27],[48,4,30,32],[50,3,12,14],[41,23,32,34]]},{"t":"La resurrección de los muertos","k":"fundamento","conf":31,"p":[[45,15,20,26],[42,11,21,27],[17,19,25,27],[51,4,13,18]]},{"t":"El Señor es mi pastor","k":"salmos","conf":8,"p":[[18,23,1,6],[25,34,11,16],[42,10,11,15],[59,2,21,25]]},{"t":"El juicio eterno","k":"fundamento","conf":32,"p":[[57,9,24,28],[39,25,31,36],[44,2,5,11],[42,5,24,29]]},{"t":"Jesús calma la tormenta","k":"jesus","conf":5,"p":[[40,4,35,41],[18,107,23,30],[22,43,1,3],[39,14,28,33]]},{"t":"Adelante, hacia la madurez","k":"fundamento","conf":13,"p":[[57,5,12,14],[57,6,9,12],[49,3,12,14],[60,1,5,8]]},{"t":"Dios, nuestro refugio","k":"salmos","conf":5,"p":[[18,46,1,7],[22,26,1,4],[44,8,35,39],[42,16,31,33]]},{"t":"Dios es santo","k":"doctrina","conf":2,"p":[[22,6,1,7],[65,4,8,11],[59,1,13,16],[57,12,26,29]]},{"t":"La lengua que da vida","k":"vida","conf":16,"p":[[58,3,3,10],[19,15,1,4],[59,3,8,12],[39,12,33,37]]},{"t":"Yo soy el pan de vida","k":"jesus","conf":8,"p":[[42,6,32,40],[1,16,13,15],[4,8,1,3],[39,4,1,4]]},{"t":"La serpiente levantada","k":"joya","conf":11,"p":[[3,21,4,9],[42,12,31,33],[46,5,19,21],[47,3,10,14]]},{"t":"Mirad las aves","k":"jesus","conf":5,"p":[[39,6,25,34],[18,104,10,15],[18,147,7,11],[17,39,1,3]]},{"t":"Los cielos cuentan su gloria","k":"salmos","conf":1,"p":[[18,19,1,6],[18,19,7,11],[18,19,12,14],[44,10,16,18]]},{"t":"Dios en el sufrimiento","k":"vida","conf":5,"p":[[46,4,16,18],[46,12,7,10],[18,34,15,22],[59,4,12,16]]},{"t":"Dios habló por su Hijo","k":"doctrina","conf":1,"p":[[57,1,1,4],[42,1,15,18],[41,24,25,27],[42,12,44,50]]},{"t":"Si el Señor quiere","k":"sabiduria","conf":5,"p":[[58,4,13,17],[18,90,10,12],[41,12,16,21],[19,16,7,9]]},{"t":"La primera promesa","k":"joya","conf":6,"p":[[0,3,14,19],[44,16,17,20],[61,3,7,10],[65,12,7,11]]},{"t":"Nacido de mujer","k":"jesus","conf":8,"p":[[39,1,18,23],[32,5,2,5],[41,2,25,32],[41,2,1,7]]},{"t":"Arrepentíos y creed","k":"fundamento","conf":20,"p":[[43,17,30,34],[25,33,10,16],[42,3,31,36],[46,6,1,4]]},{"t":"Besad al Hijo","k":"salmos","conf":8,"p":[[18,2,1,6],[18,2,10,12],[65,2,26,28],[65,11,15,18]]},{"t":"Enséñanos a orar","k":"vida","conf":22,"p":[[39,6,5,8],[39,6,9,13],[41,11,5,10],[18,5,1,3]]},{"t":"Inspirada por el Espíritu","k":"doctrina","conf":1,"p":[[60,1,16,21],[23,1,4,9],[45,2,9,13],[43,1,15,17]]},{"t":"Tentado como nosotros","k":"jesus","conf":8,"p":[[39,4,5,11],[57,2,14,18],[4,6,13,16],[18,91,9,13]]},{"t":"Dormir en paz","k":"salmos","conf":5,"p":[[18,3,1,8],[9,15,24,26],[39,26,36,39],[19,3,24,26]]},{"t":"Trabajar para el Señor","k":"vida","conf":16,"p":[[50,3,22,25],[48,6,5,9],[52,3,6,12],[19,12,9,11]]},{"t":"Toda la Escritura habla de Cristo","k":"doctrina","conf":1,"p":[[41,24,44,48],[42,5,39,47],[41,4,16,21],[59,1,10,12]]},{"t":"Malas compañías","k":"sabiduria","conf":13,"p":[[19,1,10,19],[19,13,20,22],[45,15,32,34],[19,4,14,19]]},{"t":"La escalera de Jacob","k":"joya","conf":8,"p":[[0,28,10,15],[0,28,16,19],[42,1,47,51],[48,2,13,18]]},{"t":"La samaritana","k":"jesus","conf":8,"p":[[42,4,7,14],[42,4,15,18],[42,4,39,42],[18,36,7,9]]},{"t":"Dios guarda a los suyos","k":"salmos","conf":5,"p":[[18,121,1,8],[18,91,1,6],[11,6,15,17],[43,27,21,26]]},{"t":"Un solo Dios vivo","k":"doctrina","conf":2,"p":[[4,4,35,39],[22,45,5,7],[23,10,6,10],[45,8,4,6]]},{"t":"Una sola carne","k":"vida","conf":25,"p":[[39,19,3,9],[38,2,13,16],[57,13,4,6],[45,7,1,5]]},{"t":"Señor del sábado","k":"jesus","conf":22,"p":[[39,12,1,8],[39,12,9,14],[8,21,1,6],[27,6,4,6]]},{"t":"Dios es espíritu","k":"doctrina","conf":2,"p":[[4,4,15,19],[43,17,24,29],[53,6,13,16],[22,40,18,22]]},{"t":"Volved a mí","k":"fundamento","conf":15,"p":[[28,2,12,17],[27,14,1,4],[41,13,1,5],[23,3,12,14]]},{"t":"¿Qué es el hombre?","k":"salmos","conf":4,"p":[[18,8,1,9],[57,2,5,9],[0,1,26,28],[18,144,1,4]]},{"t":"Nada se le oculta","k":"doctrina","conf":2,"p":[[18,139,1,6],[57,4,11,13],[22,40,25,31],[17,42,1,6]]},{"t":"Ama a tu prójimo","k":"vida","conf":13,"p":[[41,10,29,37],[61,4,19,21],[44,13,8,10],[2,19,32,34]]},{"t":"El orgullo precede a la caída","k":"sabiduria","conf":13,"p":[[19,16,16,20],[19,11,1,3],[30,1,1,4],[26,4,28,33]]},{"t":"El mal que Dios usó para bien","k":"joya","conf":3,"p":[[0,50,15,21],[0,45,4,8],[43,2,22,24],[43,4,23,28]]},{"t":"Las bienaventuranzas","k":"jesus","conf":13,"p":[[39,5,1,6],[39,5,7,12],[18,37,9,11],[41,6,20,23]]},{"t":"Justo y misericordioso","k":"doctrina","conf":2,"p":[[1,34,5,9],[18,103,8,14],[32,7,18,20],[41,6,32,36]]},{"t":"Mi buena herencia","k":"salmos","conf":12,"p":[[18,16,1,4],[18,16,5,7],[50,1,12,14],[18,142,5,7]]},{"t":"Nicodemo de noche","k":"jesus","conf":10,"p":[[42,3,9,13],[42,7,45,52],[42,19,38,42],[19,30,2,4]]},{"t":"Grande es su fidelidad","k":"doctrina","conf":2,"p":[[4,7,7,9],[24,3,21,26],[54,2,11,13],[18,89,1,4]]},{"t":"Generosidad alegre","k":"vida","conf":16,"p":[[46,9,6,11],[46,8,1,5],[40,12,41,44],[19,11,24,26]]},{"t":"El Señor es mi roca","k":"salmos","conf":5,"p":[[18,18,1,6],[18,18,16,19],[18,18,28,33],[44,15,8,10]]},{"t":"Padre, Hijo y Espíritu","k":"doctrina","conf":2,"p":[[39,3,13,17],[46,13,11,13],[22,48,12,16],[42,14,23,26]]},{"t":"Agua hecha vino","k":"jesus","conf":8,"p":[[42,2,1,5],[42,2,6,11],[22,25,6,9],[29,9,13,15]]},{"t":"Palabras a tiempo","k":"sabiduria","conf":13,"p":[[19,25,11,15],[19,12,17,22],[19,10,19,21],[50,4,2,6]]},{"t":"Nuestra Pascua","k":"joya","conf":8,"p":[[1,12,3,7],[1,12,12,14],[59,1,17,21],[42,19,31,37]]},{"t":"Fe que descansa en Dios","k":"fundamento","conf":14,"p":[[44,10,8,12],[42,6,26,29],[22,7,7,9],[18,78,19,22]]},{"t":"El Hijo es Dios","k":"doctrina","conf":2,"p":[[42,1,1,5],[22,9,2,7],[57,1,8,12],[44,9,1,5]]},{"t":"Enseñar a los hijos","k":"vida","conf":25,"p":[[4,6,20,25],[18,78,1,7],[54,1,3,5],[48,6,1,4]]},{"t":"Del dolor a la alabanza","k":"salmos","conf":8,"p":[[18,22,19,24],[18,22,25,31],[57,2,10,13],[39,27,45,49]]},{"t":"Dios tiene un plan","k":"doctrina","conf":3,"p":[[22,46,8,11],[48,1,7,10],[18,33,10,15],[19,19,20,23]]},{"t":"La casa sobre la roca","k":"jesus","conf":14,"p":[[39,7,21,23],[39,7,24,29],[22,28,14,17],[45,3,10,15]]},{"t":"Escogidos en Cristo","k":"doctrina","conf":3,"p":[[48,1,3,6],[52,2,13,15],[4,10,12,15],[44,11,33,36]]},{"t":"Gozo en el Señor","k":"vida","conf":13,"p":[[49,4,4,7],[34,3,17,19],[15,8,9,12],[42,15,9,11]]},{"t":"Alzad las puertas","k":"salmos","conf":8,"p":[[18,24,1,6],[18,24,7,10],[48,4,7,10],[43,1,9,11]]},{"t":"Elegidos por pura gracia","k":"doctrina","conf":3,"p":[[44,9,10,16],[38,1,1,3],[44,11,1,6],[42,13,18,20]]},{"t":"Mucho perdón, mucho amor","k":"jesus","conf":11,"p":[[41,7,36,39],[41,7,40,43],[41,7,44,50],[22,38,15,17]]},{"t":"Fe viva, no muerta","k":"sabiduria","conf":11,"p":[[58,2,14,19],[58,2,20,26],[41,6,43,45],[55,3,8,11]]},{"t":"Dentro del arca","k":"joya","conf":17,"p":[[0,7,1,5],[0,7,17,23],[60,2,4,9],[41,17,26,30]]},{"t":"En el principio, Dios","k":"doctrina","conf":4,"p":[[0,1,1,3],[18,33,6,9],[50,1,15,17],[22,44,24,26]]},{"t":"Reconciliarse con el hermano","k":"vida","conf":15,"p":[[39,5,21,26],[44,12,17,21],[8,24,8,12],[56,1,10,18]]},{"t":"El Señor es mi luz","k":"salmos","conf":5,"p":[[18,27,1,3],[18,27,7,14],[18,56,1,4],[39,10,24,27]]},{"t":"Creyeron y fueron bautizados","k":"fundamento","conf":29,"p":[[43,8,9,13],[43,18,5,8],[43,16,32,34],[43,9,17,19]]},{"t":"Ni un pajarito cae","k":"doctrina","conf":5,"p":[[39,10,28,31],[19,16,31,33],[7,2,1,3],[16,4,12,16]]},{"t":"Una sola cosa necesaria","k":"jesus","conf":22,"p":[[41,10,38,42],[42,12,1,8],[18,27,4,6],[23,15,15,18]]},{"t":"Todo ayuda a bien","k":"doctrina","conf":5,"p":[[44,8,28,30],[17,1,20,22],[17,2,7,10],[23,29,10,14]]},{"t":"Orar sin desmayar","k":"vida","conf":22,"p":[[41,18,1,8],[51,5,16,18],[58,5,13,18],[26,6,10,13]]},{"t":"La primera desobediencia","k":"doctrina","conf":6,"p":[[0,3,1,7],[44,5,12,14],[53,2,13,15],[20,7,27,29]]},{"t":"Gustad y ved","k":"salmos","conf":5,"p":[[18,34,1,7],[18,34,8,14],[59,2,1,3],[43,10,36,38]]},{"t":"Dejad a los niños","k":"jesus","conf":25,"p":[[40,10,13,16],[39,18,1,6],[39,21,14,16],[4,31,11,13]]},{"t":"Muertos en delitos","k":"doctrina","conf":6,"p":[[48,2,1,5],[44,3,9,18],[18,14,1,3],[0,6,5,8]]},{"t":"El dinero y el corazón","k":"sabiduria","conf":16,"p":[[19,23,1,5],[19,22,1,4],[58,5,1,6],[41,12,13,15]]},{"t":"La roca que los seguía","k":"joya","conf":8,"p":[[1,17,1,7],[3,20,7,12],[45,10,1,4],[18,78,12,16]]},{"t":"La paga del pecado","k":"doctrina","conf":6,"p":[[0,2,15,17],[25,18,1,4],[58,1,13,15],[44,6,20,23]]},{"t":"El joven rico","k":"jesus","conf":16,"p":[[40,10,17,22],[40,10,28,31],[20,5,10,15],[18,49,16,20]]},{"t":"Esperé con paciencia","k":"salmos","conf":17,"p":[[18,40,1,5],[18,40,11,17],[58,5,7,11],[44,8,22,25]]},{"t":"Contentos con lo que hay","k":"vida","conf":13,"p":[[49,4,10,13],[53,6,6,10],[19,30,7,9],[18,37,16,19]]},{"t":"Adán y Cristo","k":"doctrina","conf":6,"p":[[44,5,15,19],[45,15,45,49],[27,6,7,10],[0,3,20,24]]},{"t":"Manos que bendicen y envían","k":"fundamento","conf":26,"p":[[0,48,13,16],[3,27,18,23],[54,1,6,9],[53,5,21,25]]},{"t":"Dios hace pacto","k":"doctrina","conf":7,"p":[[0,9,8,13],[18,105,7,11],[22,54,7,10],[41,1,72,75]]},{"t":"Panes para cinco mil","k":"jesus","conf":5,"p":[[40,6,34,44],[18,145,13,16],[11,4,42,44],[42,6,12,14]]},{"t":"Mi alma tiene sed","k":"salmos","conf":22,"p":[[18,42,1,4],[18,42,5,11],[18,43,1,5],[42,7,37,39]]},{"t":"Dios cumple su promesa","k":"doctrina","conf":7,"p":[[0,12,1,3],[47,3,6,9],[44,4,13,16],[41,1,68,71]]},{"t":"Maridos que aman","k":"vida","conf":25,"p":[[48,5,25,33],[21,8,5,7],[50,3,18,21],[0,24,63,67]]},{"t":"Dos pactos, dos montes","k":"doctrina","conf":7,"p":[[47,4,21,28],[57,12,18,24],[1,19,16,20],[22,54,1,5]]},{"t":"Todo tiene su tiempo","k":"sabiduria","conf":5,"p":[[20,3,1,8],[20,3,10,14],[48,5,15,17],[18,31,14,16]]},{"t":"Yo soy","k":"joya","conf":2,"p":[[1,3,13,15],[42,8,56,59],[42,18,4,8],[22,43,10,13]]},{"t":"Bartimeo ve","k":"jesus","conf":8,"p":[[40,10,46,52],[22,42,16,18],[18,146,7,9],[42,9,35,41]]},{"t":"El nuevo pacto","k":"doctrina","conf":7,"p":[[23,31,31,34],[57,8,6,13],[46,3,4,9],[25,36,25,28]]},{"t":"Quedaos quietos","k":"salmos","conf":5,"p":[[18,46,8,11],[22,33,20,22],[46,4,7,9],[28,3,16,18]]},{"t":"Limpios de corazón","k":"vida","conf":13,"p":[[39,5,27,30],[17,31,1,4],[45,6,15,20],[19,5,15,20]]},{"t":"Pacto con David","k":"doctrina","conf":7,"p":[[9,7,12,16],[18,89,20,29],[41,1,30,33],[43,13,32,37]]},{"t":"Hijos de la promesa","k":"doctrina","conf":7,"p":[[44,2,25,29],[44,9,6,8],[42,8,37,40],[0,21,8,12]]},{"t":"Limpio por su toque","k":"jesus","conf":8,"p":[[40,1,40,45],[2,13,44,46],[11,5,9,14],[41,17,11,19]]},{"t":"Esperanza ante la tumba","k":"fundamento","conf":31,"p":[[42,14,1,3],[9,12,19,23],[45,15,54,58],[18,49,12,15]]},{"t":"Un corazón quebrantado","k":"salmos","conf":15,"p":[[18,51,1,6],[18,51,7,12],[18,51,13,17],[9,12,7,13]]},{"t":"El Verbo hecho carne","k":"doctrina","conf":8,"p":[[42,1,9,14],[22,7,10,14],[44,1,1,4],[61,4,1,3]]},{"t":"Abrir la casa","k":"vida","conf":16,"p":[[0,18,1,8],[57,13,1,3],[44,12,9,13],[41,14,12,14]]},{"t":"El Profeta prometido","k":"doctrina","conf":8,"p":[[4,18,15,19],[43,3,22,26],[39,17,1,5],[42,6,66,69]]},{"t":"Todo es vanidad sin Dios","k":"sabiduria","conf":13,"p":[[20,1,1,4],[20,1,12,14],[20,2,4,11],[40,8,34,38]]},{"t":"Melquisedec","k":"joya","conf":8,"p":[[0,14,17,20],[0,14,21,24],[57,7,1,3],[57,7,4,10]]},{"t":"El sembrador","k":"jesus","conf":10,"p":[[40,4,1,9],[40,4,13,20],[27,10,11,13],[18,126,4,6]]},{"t":"Sacerdote para siempre","k":"doctrina","conf":8,"p":[[57,5,1,6],[18,110,1,4],[37,6,11,13],[57,7,11,17]]},{"t":"Solo en Dios reposa","k":"salmos","conf":18,"p":[[18,62,1,4],[18,62,5,8],[18,62,9,12],[40,6,30,32]]},{"t":"El Rey de reyes","k":"doctrina","conf":8,"p":[[18,2,7,9],[37,9,9,12],[39,21,1,9],[65,19,11,16]]},{"t":"Honra a tus padres","k":"vida","conf":19,"p":[[41,2,48,52],[40,7,9,13],[19,23,22,25],[19,6,20,23]]},{"t":"El Siervo que sufre","k":"doctrina","conf":8,"p":[[22,52,13,15],[22,53,1,3],[40,10,42,45],[42,12,37,41]]},{"t":"La luz del mundo","k":"jesus","conf":8,"p":[[42,8,12,14],[42,9,1,7],[22,42,5,9],[46,4,3,6]]},{"t":"Una sola ofrenda","k":"doctrina","conf":8,"p":[[2,16,20,22],[61,2,1,6],[57,13,10,14],[2,17,10,12]]},{"t":"Mejor que la vida","k":"salmos","conf":22,"p":[[18,63,1,8],[18,84,1,4],[18,84,10,12],[22,26,7,9]]},{"t":"Rescate por muchos","k":"doctrina","conf":8,"p":[[53,2,5,7],[18,49,6,9],[65,5,6,10],[39,20,25,28]]},{"t":"El Juez justo","k":"fundamento","conf":32,"p":[[18,96,10,13],[52,1,5,10],[65,22,12,15],[18,98,7,9]]},{"t":"Amigo de pecadores","k":"jesus","conf":8,"p":[[41,15,1,7],[41,19,1,10],[39,9,9,13],[53,1,12,15]]},{"t":"Planear con Dios","k":"sabiduria","conf":5,"p":[[19,16,1,3],[19,24,3,6],[41,14,28,33],[19,21,29,31]]},{"t":"Humildes ante Dios","k":"vida","conf":13,"p":[[59,5,5,7],[58,4,6,10],[41,14,7,11],[18,131,1,3]]},{"t":"Dios jura por sí mismo","k":"joya","conf":7,"p":[[0,15,12,18],[0,22,15,18],[57,6,13,18],[18,89,30,35]]},{"t":"Sentado a la diestra","k":"doctrina","conf":8,"p":[[43,7,55,60],[65,5,11,14],[26,7,9,14],[18,47,5,9]]},{"t":"Cuando el malo prospera","k":"salmos","conf":5,"p":[[18,73,1,9],[18,73,10,17],[18,73,21,28],[23,12,1,3]]},{"t":"Siempre intercede","k":"doctrina","conf":8,"p":[[57,7,23,27],[17,16,19,21],[65,8,1,4],[41,22,31,34]]},{"t":"Esclavos del pecado","k":"doctrina","conf":9,"p":[[42,8,31,36],[23,13,23,25],[44,8,5,8],[19,5,21,23]]},{"t":"Fe que no suelta","k":"jesus","conf":14,"p":[[39,15,21,28],[0,32,24,30],[41,7,1,10],[40,5,25,29]]},{"t":"Orando unos por otros","k":"vida","conf":22,"p":[[48,1,15,18],[0,18,23,28],[50,1,9,11],[49,1,9,11]]},{"t":"Nacer de nuevo","k":"doctrina","conf":10,"p":[[25,37,4,10],[42,3,3,8],[58,1,16,18],[18,87,4,6]]},{"t":"Cuando dudo","k":"salmos","conf":18,"p":[[18,77,1,9],[18,77,10,15],[39,11,2,6],[41,24,36,43]]},{"t":"Mis ovejas oyen mi voz","k":"doctrina","conf":10,"p":[[42,10,1,6],[42,10,22,26],[22,43,4,7],[51,1,2,6]]},{"t":"Trigo y cizaña","k":"jesus","conf":32,"p":[[39,13,24,30],[39,13,36,43],[39,13,47,50],[35,3,11,13]]},{"t":"El banquete del Rey","k":"doctrina","conf":10,"p":[[39,22,8,14],[45,1,22,25],[41,14,16,24],[22,55,6,11]]},{"t":"Corramos la carrera","k":"fundamento","conf":17,"p":[[57,12,1,3],[45,9,24,27],[54,4,6,8],[47,5,7,10]]},{"t":"No juzguéis","k":"sabiduria","conf":13,"p":[[39,7,1,5],[44,14,10,12],[45,4,3,5],[41,6,37,42]]},{"t":"El cordón de grana","k":"joya","conf":11,"p":[[5,2,8,14],[5,2,17,21],[5,6,22,25],[57,11,29,31]]},{"t":"Esposas que honran","k":"vida","conf":25,"p":[[48,5,22,24],[59,3,1,6],[19,31,10,17],[19,31,25,31]]},{"t":"Justificados por la fe","k":"doctrina","conf":11,"p":[[44,3,21,26],[44,5,1,5],[47,2,15,21],[34,2,2,4]]},{"t":"Contar nuestros días","k":"salmos","conf":31,"p":[[18,90,1,4],[18,90,5,9],[18,90,13,17],[22,40,6,8]]},{"t":"Creyó Abraham a Dios","k":"doctrina","conf":11,"p":[[44,4,1,5],[44,4,6,8],[18,32,1,5],[22,51,1,3]]},{"t":"El reino vale todo","k":"jesus","conf":14,"p":[[39,13,44,46],[19,2,1,5],[19,3,13,18],[39,13,31,33]]},{"t":"No por obras","k":"doctrina","conf":11,"p":[[49,3,7,11],[22,64,4,7],[44,9,30,33],[44,10,5,7]]},{"t":"Vestidos de su justicia","k":"doctrina","conf":11,"p":[[37,3,1,5],[22,61,8,11],[65,19,6,8],[65,3,1,5]]},{"t":"Diligentes, no perezosos","k":"vida","conf":16,"p":[[19,6,6,11],[19,24,30,34],[51,4,9,12],[39,25,19,23]]},{"t":"Venid, adoremos","k":"salmos","conf":22,"p":[[18,95,1,7],[57,3,7,11],[57,4,1,3],[57,4,6,10]]},{"t":"Bajo maldición, librados","k":"doctrina","conf":11,"p":[[4,21,21,23],[4,27,24,26],[47,3,1,5],[41,23,39,43]]},{"t":"Las señales del Mesías","k":"jesus","conf":8,"p":[[39,8,14,17],[22,35,3,6],[41,7,18,23],[40,2,1,12]]},{"t":"Pecados borrados","k":"doctrina","conf":11,"p":[[18,103,1,5],[22,1,16,18],[22,43,22,25],[43,13,38,41]]},{"t":"El necio y el sabio","k":"sabiduria","conf":13,"p":[[19,26,1,5],[19,26,11,16],[19,9,7,12],[45,3,18,20]]},{"t":"Confesar el pecado","k":"fundamento","conf":15,"p":[[61,1,8,10],[18,32,6,11],[15,9,1,3],[26,9,3,9]]},{"t":"Dios viene a habitar","k":"joya","conf":8,"p":[[1,40,33,38],[10,8,10,13],[46,6,16,18],[25,37,26,28]]},{"t":"Él cumplió la ley","k":"doctrina","conf":11,"p":[[39,5,17,20],[57,10,5,10],[18,40,6,10],[42,8,28,30]]},{"t":"Llevad las cargas","k":"vida","conf":27,"p":[[47,6,6,10],[1,17,8,13],[51,5,11,15],[20,4,9,12]]},{"t":"Cantad con alegría","k":"salmos","conf":22,"p":[[18,100,1,5],[18,98,4,6],[18,150,1,6],[48,5,18,21]]},{"t":"Gratis, por pura gracia","k":"doctrina","conf":11,"p":[[22,55,1,5],[39,20,8,16],[23,31,1,3],[22,52,1,3]]},{"t":"El Padre que espera","k":"jesus","conf":12,"p":[[41,15,11,16],[41,15,25,32],[23,31,18,20],[27,11,7,9]]},{"t":"Hijos de Dios","k":"doctrina","conf":12,"p":[[61,3,1,3],[47,4,1,7],[27,1,8,11],[38,3,16,18]]},{"t":"Abba, Padre","k":"doctrina","conf":12,"p":[[40,14,32,36],[39,7,7,11],[18,68,4,6],[22,64,8,12]]},{"t":"Guarda tu corazón","k":"vida","conf":13,"p":[[19,4,20,27],[39,6,19,24],[18,139,17,24],[40,7,20,23]]},{"t":"Bendice, alma mía","k":"salmos","conf":2,"p":[[18,103,15,18],[18,103,19,22],[41,1,46,50],[41,1,51,55]]},{"t":"Lázaro, ven fuera","k":"jesus","conf":8,"p":[[42,11,17,20],[42,11,38,44],[40,5,35,43],[27,13,12,14]]},{"t":"Corregidos por amor","k":"doctrina","conf":12,"p":[[57,12,5,11],[19,3,9,12],[4,8,4,6],[17,5,17,19]]},{"t":"Santificados en la verdad","k":"doctrina","conf":13,"p":[[42,17,14,19],[51,4,1,8],[57,12,14,17],[2,19,1,4]]},{"t":"Sobrios y despiertos","k":"sabiduria","conf":13,"p":[[19,23,29,35],[19,20,1,3],[44,13,12,14],[22,5,11,13]]},{"t":"Mayor que Moisés","k":"joya","conf":8,"p":[[57,3,1,6],[3,12,6,8],[46,3,12,18],[43,7,35,38]]},{"t":"Muertos al pecado","k":"doctrina","conf":13,"p":[[44,6,5,7],[44,6,8,14],[50,3,1,4],[59,4,1,3]]},{"t":"Auméntanos la fe","k":"fundamento","conf":14,"p":[[41,17,5,10],[40,9,20,27],[22,41,10,13],[40,11,20,24]]},{"t":"El camino al Padre","k":"jesus","conf":8,"p":[[42,14,4,11],[43,4,8,12],[42,10,7,10],[57,10,19,22]]},{"t":"La lucha interior","k":"doctrina","conf":13,"p":[[44,7,14,20],[44,7,21,25],[47,5,16,18],[18,119,25,32]]},{"t":"Cuán grandes tus obras","k":"salmos","conf":4,"p":[[18,104,1,9],[18,104,16,23],[18,104,31,35],[15,9,5,8]]},{"t":"Una casa que Dios edifica","k":"vida","conf":25,"p":[[18,127,1,5],[18,128,1,6],[5,24,14,18],[43,10,1,6]]},{"t":"El fruto del Espíritu","k":"doctrina","conf":13,"p":[[47,5,22,26],[42,15,1,8],[39,7,15,20],[18,92,12,15]]},{"t":"Fe que obedece","k":"doctrina","conf":14,"p":[[0,6,17,22],[42,4,46,53],[5,6,15,20],[44,16,25,27]]},{"t":"Celo por la casa de Dios","k":"jesus","conf":22,"p":[[42,2,13,17],[38,3,1,3],[18,69,7,9],[40,11,15,18]]},{"t":"Fe que vence al mundo","k":"doctrina","conf":14,"p":[[61,5,1,5],[61,4,4,6],[48,6,13,17],[26,6,19,23]]},{"t":"Amo al Señor","k":"salmos","conf":22,"p":[[18,116,1,7],[18,116,8,14],[46,4,13,15],[31,2,1,6]]},{"t":"Lo hicisteis a mí","k":"vida","conf":16,"p":[[39,25,37,40],[58,2,1,5],[22,58,6,10],[4,24,17,22]]},{"t":"Tristeza que lleva a la vida","k":"doctrina","conf":15,"p":[[46,7,8,11],[39,26,69,75],[42,21,15,19],[39,27,3,5]]},{"t":"Lentos para la ira","k":"sabiduria","conf":13,"p":[[19,14,29,32],[19,15,16,18],[58,1,19,21],[48,4,26,28]]},{"t":"Booz, el redentor","k":"joya","conf":8,"p":[[7,3,7,13],[7,4,1,6],[2,25,23,25],[22,41,14,16]]},{"t":"Creados para buenas obras","k":"doctrina","conf":16,"p":[[39,5,13,16],[32,6,6,8],[53,2,8,10],[54,2,20,22]]},{"t":"Jesús llora por la ciudad","k":"jesus","conf":8,"p":[[41,19,41,44],[39,23,37,39],[23,9,1,3],[24,1,1,4]]},{"t":"Muertos en el Señor","k":"fundamento","conf":31,"p":[[65,7,13,17],[18,116,15,19],[41,16,19,26],[22,57,1,3]]},{"t":"Nadie las arrebatará","k":"doctrina","conf":17,"p":[[22,49,14,16],[54,4,16,18],[23,32,38,41],[42,17,11,13]]},{"t":"Dichosos los íntegros","k":"salmos","conf":1,"p":[[18,119,1,8],[18,119,57,64],[18,119,129,136],[41,8,19,21]]},{"t":"Guardados por su poder","k":"doctrina","conf":17,"p":[[59,1,3,5],[64,1,20,25],[18,125,1,3],[51,5,21,24]]},{"t":"Echad vuestra carga","k":"vida","conf":22,"p":[[61,5,14,17],[18,55,16,22],[8,1,10,18],[57,4,14,16]]},{"t":"Advertencias que guardan","k":"doctrina","conf":17,"p":[[57,3,12,15],[57,6,4,8],[18,95,8,11],[45,10,6,13]]},{"t":"Las diez vírgenes","k":"jesus","conf":32,"p":[[39,25,1,7],[39,25,8,13],[41,12,35,40],[39,24,45,51]]},{"t":"Saber que tenemos vida","k":"doctrina","conf":18,"p":[[61,5,10,13],[61,3,19,24],[54,1,11,14],[61,2,24,28]]},{"t":"Subiendo a Sion","k":"salmos","conf":26,"p":[[18,122,1,9],[18,124,1,8],[18,126,1,3],[22,35,8,10]]},{"t":"El Espíritu testifica","k":"doctrina","conf":18,"p":[[44,8,14,17],[61,4,13,16],[28,2,28,32],[43,2,14,18]]},{"t":"Diez palabras de vida","k":"doctrina","conf":19,"p":[[1,20,1,6],[1,20,7,11],[1,20,12,17],[39,22,34,40]]},{"t":"Dominio propio","k":"vida","conf":13,"p":[[19,25,26,28],[55,2,1,8],[26,1,8,12],[59,5,8,11]]},{"t":"El veneno de la envidia","k":"sabiduria","conf":13,"p":[[19,23,17,21],[19,24,17,20],[58,3,13,18],[0,4,3,8]]},{"t":"El velo rasgado","k":"joya","conf":8,"p":[[1,26,31,33],[2,16,1,4],[39,27,50,54],[57,9,6,10]]},{"t":"Vino a servir","k":"jesus","conf":8,"p":[[42,13,3,9],[42,13,12,17],[49,2,1,8],[22,42,1,4]]},{"t":"La ley en el corazón","k":"doctrina","conf":19,"p":[[44,2,12,16],[18,37,30,34],[4,6,4,9],[57,10,15,18]]},{"t":"Velad, porque viene","k":"fundamento","conf":32,"p":[[51,5,1,6],[35,1,14,18],[39,24,36,44],[28,2,1,3]]},{"t":"Ley y gracia juntas","k":"doctrina","conf":19,"p":[[44,6,15,18],[44,3,27,31],[18,119,33,40],[58,2,8,13]]},{"t":"Grande es el Señor","k":"salmos","conf":2,"p":[[18,145,1,7],[18,145,8,12],[18,145,17,21],[65,15,2,4]]},{"t":"Buenas nuevas de gran gozo","k":"doctrina","conf":20,"p":[[22,52,7,10],[41,2,8,14],[43,13,26,31],[43,5,40,42]]},{"t":"Corregir con amor","k":"vida","conf":25,"p":[[19,22,6,8],[19,29,15,17],[8,3,11,14],[51,2,7,12]]},{"t":"Id y haced discípulos","k":"doctrina","conf":20,"p":[[39,28,16,20],[46,5,11,15],[31,3,1,4],[39,9,35,38]]},{"t":"Jesús oraba","k":"jesus","conf":22,"p":[[40,1,35,39],[41,6,12,16],[42,17,1,5],[41,22,39,46]]},{"t":"Libres en Cristo","k":"doctrina","conf":21,"p":[[47,5,1,6],[47,5,13,15],[22,61,1,3],[47,4,8,11]]},{"t":"No confiéis en príncipes","k":"salmos","conf":5,"p":[[18,146,1,6],[18,147,1,6],[18,147,12,20],[53,6,17,19]]},{"t":"El débil y el fuerte","k":"doctrina","conf":21,"p":[[44,14,1,6],[44,14,13,19],[45,8,7,13],[44,15,1,3]]},{"t":"En espíritu y en verdad","k":"doctrina","conf":22,"p":[[42,4,19,24],[2,10,1,3],[18,96,1,9],[18,99,1,5]]},{"t":"El buen Pastor da su vida","k":"jesus","conf":8,"p":[[42,10,16,18],[25,34,23,26],[22,40,9,11],[42,17,6,10]]},{"t":"Trabajo y descanso","k":"sabiduria","conf":16,"p":[[20,2,18,23],[20,2,24,26],[20,4,4,8],[20,5,18,20]]},{"t":"Sombra y realidad","k":"joya","conf":7,"p":[[50,2,16,19],[57,10,1,4],[57,8,1,5],[42,2,18,22]]},{"t":"Animaos unos a otros","k":"vida","conf":27,"p":[[46,1,3,7],[43,15,30,35],[44,1,8,12],[49,2,25,30]]},{"t":"El día del Señor","k":"doctrina","conf":22,"p":[[0,2,1,3],[22,58,11,14],[42,20,19,23],[65,1,9,11]]},{"t":"Fe probada como oro","k":"fundamento","conf":14,"p":[[59,1,6,9],[58,1,2,4],[17,23,8,12],[18,66,8,12]]},{"t":"Autoridad puesta por Dios","k":"doctrina","conf":24,"p":[[44,13,1,7],[19,8,12,16],[42,19,8,11],[23,29,4,7]]},{"t":"¿Quién habitará contigo?","k":"salmos","conf":13,"p":[[18,15,1,5],[22,33,14,17],[65,21,22,27],[18,101,1,4]]},{"t":"Edificaré mi iglesia","k":"doctrina","conf":26,"p":[[39,16,13,19],[48,2,19,22],[59,2,4,10],[18,118,19,24]]},{"t":"Jesús ante Pilato","k":"jesus","conf":24,"p":[[42,18,33,38],[42,19,1,6],[22,50,4,6],[42,19,12,16]]},{"t":"Cristo, cabeza de la iglesia","k":"doctrina","conf":26,"p":[[48,1,19,23],[50,1,18,20],[48,4,11,16],[39,23,8,12]]},{"t":"Cuidar a los nuestros","k":"vida","conf":25,"p":[[53,5,3,8],[7,1,14,18],[42,19,25,27],[18,71,17,21]]},{"t":"Un cuerpo, muchos miembros","k":"doctrina","conf":26,"p":[[45,12,12,20],[45,12,21,27],[44,12,3,8],[45,12,4,11]]},{"t":"Del polvo levanta","k":"salmos","conf":5,"p":[[18,113,1,9],[8,2,1,5],[8,2,6,10],[45,1,26,31]]},{"t":"Pastores del rebaño","k":"doctrina","conf":26,"p":[[59,5,1,4],[43,20,28,31],[55,1,5,9],[23,23,1,4]]},{"t":"Crucificado por nosotros","k":"jesus","conf":8,"p":[[41,23,44,49],[18,31,1,5],[18,22,16,18],[42,19,17,22]]},{"t":"Disciplina que restaura","k":"doctrina","conf":26,"p":[[39,18,15,20],[45,5,1,5],[46,2,5,11],[47,6,1,5]]},{"t":"Manos limpias","k":"sabiduria","conf":16,"p":[[19,10,6,9],[19,20,7,11],[2,19,35,37],[41,16,10,13]]},{"t":"Mayor que Jonás y Salomón","k":"joya","conf":8,"p":[[39,12,38,42],[31,2,7,10],[10,10,4,9],[22,11,1,3]]},{"t":"Columna de la verdad","k":"doctrina","conf":26,"p":[[53,3,14,16],[64,1,1,4],[54,2,1,7],[22,59,19,21]]},{"t":"Amaos unos a otros","k":"vida","conf":27,"p":[[42,13,31,35],[59,1,22,25],[61,3,11,15],[51,3,11,13]]},{"t":"Bautizados en su nombre","k":"doctrina","conf":29,"p":[[39,3,1,6],[59,3,18,22],[43,19,1,7],[42,3,22,24]]},{"t":"Certeza que da descanso","k":"fundamento","conf":18,"p":[[60,1,9,11],[57,10,35,39],[18,4,3,8],[22,12,1,6]]},{"t":"¿Adónde huiré?","k":"salmos","conf":2,"p":[[18,139,7,12],[18,139,13,16],[31,1,1,3],[23,23,23,26]]},{"t":"Sepultados con él","k":"doctrina","conf":29,"p":[[50,2,11,14],[47,3,26,29],[41,12,49,53],[43,22,12,16]]},{"t":"Consumado es","k":"jesus","conf":8,"p":[[42,19,28,30],[40,15,33,39],[18,22,1,8],[57,10,11,14]]},{"t":"Hijos de Abraham por la fe","k":"doctrina","conf":29,"p":[[43,10,44,48],[45,1,13,16],[39,3,7,12],[42,4,1,3]]},{"t":"La mesa del Señor","k":"doctrina","conf":30,"p":[[45,11,23,26],[39,26,26,30],[41,22,14,20],[1,24,5,8]]},{"t":"Llorar con los que lloran","k":"vida","conf":27,"p":[[44,12,14,16],[42,11,32,36],[17,2,11,13],[46,7,5,7]]},{"t":"Toda la creación alaba","k":"salmos","conf":4,"p":[[18,148,1,6],[18,148,7,14],[49,2,9,11],[41,19,37,40]]},{"t":"Examinaos y comed","k":"doctrina","conf":30,"p":[[45,11,27,32],[45,10,14,17],[46,13,5,8],[18,26,1,7]]},{"t":"Camino a Emaús","k":"jesus","conf":8,"p":[[41,24,13,17],[41,24,18,24],[41,24,28,35],[42,20,11,14]]},{"t":"Partir y estar con Cristo","k":"doctrina","conf":31,"p":[[49,1,19,26],[46,5,1,8],[20,12,5,7],[65,6,9,11]]},{"t":"Acuérdate en tu juventud","k":"sabiduria","conf":13,"p":[[20,11,7,10],[20,12,1,4],[19,20,27,29],[61,2,12,14]]},{"t":"Hijo y Señor de David","k":"joya","conf":8,"p":[[39,22,41,46],[43,2,34,36],[22,11,10,12],[23,33,14,17]]},{"t":"Él volverá","k":"doctrina","conf":32,"p":[[39,24,29,31],[60,3,8,13],[55,2,11,14],[38,4,1,3]]},{"t":"Todos compareceremos","k":"doctrina","conf":32,"p":[[39,25,41,46],[65,20,11,15],[20,12,11,14],[64,1,14,16]]},{"t":"Amigos que afilan","k":"vida","conf":27,"p":[[19,27,5,10],[8,18,1,4],[8,23,15,18],[42,15,12,17]]},{"t":"Confía en el Señor","k":"fundamento","conf":14,"p":[[19,3,1,4],[18,37,1,7],[22,30,15,18],[46,1,8,11]]},{"t":"Para siempre es su misericordia","k":"salmos","conf":2,"p":[[18,136,1,9],[18,136,10,16],[18,136,23,26],[23,33,9,11]]},{"t":"Desayuno en la playa","k":"jesus","conf":8,"p":[[42,21,1,6],[42,21,7,14],[41,5,4,8],[18,104,27,30]]},{"t":"Todo hecho nuevo","k":"doctrina","conf":32,"p":[[65,21,1,4],[22,65,17,25],[44,8,18,21],[65,22,1,5]]},{"t":"Ven, Señor Jesús","k":"doctrina","conf":32,"p":[[65,22,16,21],[45,16,21,24],[49,3,17,21],[22,40,1,5]]}]/*FIN*/;
+const PLANS={temas:{n:PT.length,day:i=>PT[i]}};
+const grp=list=>{const g=[];list.forEach(([b,c])=>{const l=g[g.length-1];if(l&&l.b===b)l.e=c;else g.push({b,s:c,e:c})});return g};
+const lbl=list=>grp(list).map(x=>(x.b===18&&x.e===x.s?"Salmo":B[x.b][0])+" "+x.s+(x.e>x.s?"–"+x.e:"")).join(", ");
+const q=list=>grp(list).map(x=>B[x.b][1]+" "+x.s+(x.e>x.s?"-"+x.e:"")).join("; ");
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const today=()=>ymd(new Date());
+const $=id=>document.getElementById(id);
+const fecha=new Date().toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
+$("fecha").textContent=fecha.charAt(0).toUpperCase()+fecha.slice(1);
+
+let YO="José María",OTRO="Lourdes";
+let casa={plan:"temas",inicio:today()},mine={done:{},notas:{}},others={},meId=null,names={},cur=null,db=null,user=null,tts=null,sample=null;
+const LS="lfdb-days";
+try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){casa=s.casa||casa;mine=s.mine||mine}}catch(e){}
+if(casa.plan!=="temas")casa.plan="temas";
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({casa,mine}))}catch(e){}};
+const P=()=>PLANS.temas;
+const ref=x=>(x[0]===18?"Salmo":B[x[0]][0])+" "+x[1]+":"+x[2]+(x[3]>x[2]?"–"+x[3]:"");
+const refs=d=>d.p.map(ref).join(" · ");
+let marcas={jm:{},lu:{}};try{const m=JSON.parse(localStorage.getItem("lfdb-marcas")||"null");if(m&&m.jm&&m.lu)marcas=m}catch(e){}
+const YOK=()=>YO==="Lourdes"?"lu":"jm";
+const md=k=>(marcas[k]&&marcas[k][casa.plan])||{};
+const myDone=()=>md(YOK());
+let diaVisto=null;setInterval(()=>{if(diaVisto&&today()!==diaVisto){cur=null;render()}},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&diaVisto&&today()!==diaVisto){cur=null;render()}});
+const calDay=()=>Math.max(0,Math.min(P().n-1,Math.round((parse(today())-parse(casa.inicio))/864e5)));
+const nextDay=done=>{for(let i=0;i<P().n;i++)if(!done[i])return i;return P().n-1};
+const streak=done=>{const set=new Set(Object.values(done));let d=new Date();if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n};
+const setRing=(el,r,p)=>{const L=2*Math.PI*r;el.style.strokeDasharray=L;el.style.strokeDashoffset=L*(1-Math.max(p,0.001))};
+const setSync=(t,on)=>{$("syncT").textContent=t;$("sync").classList.toggle("on",!!on)};
+
+function render(){
+  const pl=P(),done=myDone(),hoyN=calDay();if(cur===null||cur>hoyN)cur=hoyN;
+  const d=pl.day(cur),cnt=Object.keys(done).length;
+  const ok=Object.entries(others),dJ=md("jm"),dL=md("lu"),od=dL;const jcnt=Object.keys(dJ).length,ocnt=Object.keys(dL).length;
+  diaVisto=today();if(typeof drawCons==="function")try{drawCons()}catch(e){}
+  $("ringN").textContent=cur+1;
+  setRing($("rMe"),52,jcnt/pl.n);setRing($("rOt"),37,ocnt/pl.n);
+  $("lgMeN").textContent=jcnt+" / "+pl.n;
+  $("lgOtN").textContent=ocnt+" / "+pl.n;
+  const k=streak(done);
+  $("hint").textContent=(k?"Racha de "+k+(k===1?" día":" días")+" · ":"")+(hoyN<pl.n-1?"mañana se abre el día "+(hoyN+2)+".":"último estudio por ahora.");
+  $("next").disabled=cur>=hoyN;
+  $("dayLbl").textContent="Estudio del día "+(cur+1)+" de "+pl.n;
+  $("pas").textContent=d.t;
+  $("sorbo").textContent=refs(d);
+  renderStudy(d);keyVerse();
+  document.querySelectorAll(".mk").forEach(b=>{const on=!!md(b.dataset.k)[cur];b.classList.toggle("on",on);b.textContent=(on?"✓ ":"")+(b.dataset.k==="jm"?"José María":"Lourdes")});
+  if(document.activeElement!==$("nota"))$("nota").value=((mine.notas||{})[casa.plan]||{})[cur]||"";
+  const on=$("otraNota");on.innerHTML="";
+  ok.forEach(([id,o])=>{const t=((o.notas||{})[casa.plan]||{})[cur];if(t){const dv=document.createElement("div");dv.className="otra";const b=document.createElement("b");b.textContent=OTRO+": ";dv.append(b,document.createTextNode(t));on.append(dv)}});
+  const ppl=$("people");ppl.innerHTML="";
+  const card=(nm,dn,col)=>{const c=Object.keys(dn).length,w=document.createElement("div");w.className="card who";
+    const t=document.createElement("div");t.className="top";t.textContent=nm;const s=document.createElement("span");s.textContent=Math.round(c/pl.n*100)+" %";t.append(s);
+    const m=document.createElement("div");m.className="meter";m.innerHTML='<i style="width:'+(c/pl.n*100).toFixed(1)+'%;background:'+col+'"></i>';
+    const st=document.createElement("div");st.className="stats";const kk=streak(dn);
+    st.innerHTML='<div class="stat"><b>'+kk+'</b><span>'+(kk===1?"día de racha":"días de racha")+'</span></div><div class="stat"><b>'+c+'</b><span>lecturas de '+pl.n+'</span></div>';
+    w.append(t,m,st);ppl.append(w)};
+  card("José María",dJ,"var(--blue)");card("Lourdes",dL,"var(--coral)");
+  $("cells").innerHTML=Array.from({length:pl.n},(_,i)=>'<button class="cell'+(dJ[i]?" me":"")+(od[i]?" ot":"")+(i===cur?" now":"")+(i>hoyN?" lock":"")+'" data-i="'+i+'"'+(i>hoyN?" disabled":"")+' aria-label="Día '+(i+1)+(i>hoyN?", aún cerrado":"")+'">'+(i+1)+'</button>').join("");
+  $("plan").value=casa.plan;$("ini").value=casa.inicio;
+}
+
+const show=v=>{document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);document.querySelectorAll(".tabs button").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));window.scrollTo(0,0)};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+let wq=Promise.resolve();
+const saveMine=()=>{saveLocal();if(db&&meId){const body=JSON.parse(JSON.stringify(mine));wq=wq.then(()=>db.doc("lecturas/"+meId).set(body)).catch(()=>setSync("Guardado solo en este equipo",false))}};
+const saveCasa=()=>{saveLocal();if(db){const body={plan:casa.plan,inicio:casa.inicio};wq=wq.then(()=>db.doc("casa/ajustes").set(body)).catch(()=>{})}};
+
+$("prev").onclick=()=>{cur=Math.max(0,cur-1);render()};
+$("next").onclick=()=>{cur=Math.min(calDay(),cur+1);render()};
+$("cells").onclick=e=>{const b=e.target.closest(".cell");if(b&&!b.disabled){cur=+b.dataset.i;render();show("hoy")}};
+let mq=Promise.resolve();
+const saveMarcas=()=>{try{localStorage.setItem("lfdb-marcas",JSON.stringify(marcas))}catch(e){}if(db){const body=JSON.parse(JSON.stringify(marcas));mq=mq.then(()=>db.doc("casa/marcas").set(body)).catch(()=>setSync("Guardado solo en este equipo",false))}};
+document.querySelectorAll(".mk").forEach(b=>b.onclick=()=>{const k=b.dataset.k;marcas[k]=marcas[k]||{};const d=marcas[k][casa.plan]=marcas[k][casa.plan]||{};if(d[cur])delete d[cur];else d[cur]=today();saveMarcas();render()});
+for(const p in mine.done||{})for(const i in mine.done[p]){marcas.jm[p]=marcas.jm[p]||{};if(!marcas.jm[p][i])marcas.jm[p][i]=mine.done[p][i]}
+let nt=null;
+$("nota").oninput=()=>{clearTimeout(nt);nt=setTimeout(()=>{mine.notas=mine.notas||{};const n=mine.notas[casa.plan]=mine.notas[casa.plan]||{};const v=$("nota").value.trim();if(v)n[cur]=v.slice(0,2000);else delete n[cur];saveMine()},900)};
+$("plan").onchange=()=>{casa.plan=$("plan").value;cur=null;saveCasa();render()};
+$("ini").onchange=()=>{if($("ini").value){casa.inicio=$("ini").value;saveCasa();render()}};
+document.addEventListener("keydown",e=>{if(e.target.matches("textarea,input,select"))return;if(e.key==="ArrowLeft")$("prev").click();if(e.key==="ArrowRight")$("next").click()});
+
+const EST={};try{Object.assign(EST,JSON.parse(localStorage.getItem("lfdb-est2")||"{}"))}catch(e){}
+const FIJO={};let fijoOK=false,LFP={};
+const estOf=k=>FIJO[k]||EST[k];
+Promise.all([fetch("estudios.json").then(r=>r.ok?r.json():{}).catch(()=>({})),fetch("lf/pasajes.json").then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([a,b])=>{Object.assign(FIJO,a||{});LFP=b||{};fijoOK=true;try{render()}catch(e){}});
+const keyOf=()=>casa.plan+"-"+cur;
+const clean=v=>{if(!v||typeof v!=="object")return null;const S=x=>typeof x==="string"?x.slice(0,600):"";const A=x=>Array.isArray(x)?x.map(S).filter(Boolean).slice(0,4):[];const cfv=v.conf&&typeof v.conf==="object"?{cap:Number.isInteger(v.conf.cap)&&v.conf.cap>=1&&v.conf.cap<=32?v.conf.cap:0,nota:S(v.conf.nota)}:null;const rt=v.reto&&typeof v.reto==="object"&&["contar","elegir","vf","palabra"].includes(v.reto.tipo)?{tipo:v.reto.tipo,pide:S(v.reto.pide),frase:S(v.reto.frase).slice(0,220),correctas:Array.isArray(v.reto.correctas)?v.reto.correctas.map(x=>String(x).toLowerCase().replace(/[^a-záéíóúüñ]/g,"")).filter(Boolean).slice(0,3):[],busca:S(v.reto.busca).slice(0,60),opciones:A(v.reto.opciones).slice(0,3),respuesta:v.reto.tipo==="vf"?!!v.reto.respuesta:(Number.isInteger(v.reto.respuesta)?v.reto.respuesta:-1),porque:S(v.reto.porque)}:null;
+const o={reto:rt&&rt.pide&&rt.porque&&(rt.tipo!=="elegir"||rt.opciones.length>=2)&&(rt.tipo!=="palabra"||(rt.frase&&rt.correctas.length))?rt:null,conf:cfv,clave:Number.isInteger(v.clave)&&v.clave>0&&v.clave<200?v.clave:0,entiende:S(v.entiende),ideas:A(v.ideas),preguntas:A(v.preguntas),vive:S(v.vive),ora:S(v.ora)};return o.entiende&&o.preguntas.length?o:null};
+let curStudy=null,genBusy=false,autoTried={};
+const rich=(el,t)=>{el.textContent="";String(t||"").split("**").forEach((p,i)=>{if(!p)return;if(i%2){const b=document.createElement("strong");b.textContent=p;el.append(b)}else el.append(document.createTextNode(p))})};
+const plain=t=>String(t||"").replace(/\*\*/g,"");
+const RT=(()=>{try{return JSON.parse(localStorage.getItem("lfdb-retos")||"{}")}catch(e){return{}}})();
+const saveRT=()=>{try{localStorage.setItem("lfdb-retos",JSON.stringify(RT))}catch(e){}};
+const MV={};let paso=0,pasoDia=null;
+function pasos(){const st=[...document.querySelectorAll(".steps .step")];$("steps0").classList.add("one");
+  if(pasoDia!==keyOf()){pasoDia=keyOf();paso=0}
+  st.forEach((x,i)=>x.hidden=i!==paso);
+  $("pdots").innerHTML=st.map((_,i)=>'<i class="'+(i===paso?"on":i<paso?"ok":"")+'"></i>').join("");
+  $("pAnt").disabled=paso===0;$("pSig").textContent=paso===st.length-1?"Listo":"Siguiente";$("pSig").disabled=paso===st.length-1}
+$("pAnt").onclick=()=>{if(paso>0){paso--;pasos();$("pnav").scrollIntoView({block:"nearest"})}};
+$("pSig").onclick=()=>{const n=document.querySelectorAll(".steps .step").length;if(paso<n-1){paso++;pasos();document.querySelector(".steps").scrollIntoView({behavior:"smooth",block:"start"})}};
+function drawReto(){
+  const e=curStudy,r=e&&e.reto,ui=$("retoUI"),wy=$("retoWhy");ui.textContent="";wy.textContent="";
+  if(!r){rich($("sReto"),e?"Relee los pasajes y busca **la palabra que más se repite**. ¿Qué te dice?":"El reto de hoy aparece cuando el estudio esté listo.");return}
+  rich($("sReto"),r.pide);const k=keyOf(),a=RT[k]||(RT[k]={});const w=document.createElement("div");w.className="reto";ui.append(w);
+  if(r.tipo==="contar"){if(a.r===undefined)a.r=0;
+    const mk=Object.keys(MV[k]||{}).length;if(mk&&!a.vis)a.r=mk;
+    const row=document.createElement("div");row.className="rnum";const m=document.createElement("button");m.textContent="−";m.setAttribute("aria-label","Menos");const b=document.createElement("b");b.textContent=a.r;const pl=document.createElement("button");pl.textContent="+";pl.setAttribute("aria-label","Más");
+    m.onclick=()=>{if(a.vis)return;a.r=Math.max(0,a.r-1);saveRT();drawReto()};pl.onclick=()=>{if(a.vis)return;a.r++;saveRT();drawReto()};
+    const h=document.createElement("small");h.className="hint";h.textContent="Puedes marcarlos tocando los versículos en «Leer aquí».";
+    row.append(m,b,pl);w.append(row,h)}
+  else if(r.tipo==="palabra"){if(!Array.isArray(a.r))a.r=[];const g=document.createElement("div");g.className="rpal";
+    const nz=x=>x.toLowerCase().replace(/[^a-záéíóúüñ]/g,"");
+    r.frase.split(/\s+/).forEach((wd,i)=>{const b=document.createElement("button");b.textContent=wd;const sel=a.r.includes(i),ok=r.correctas.includes(nz(wd));b.setAttribute("aria-pressed",sel);if(a.vis)b.className=ok?"bien":(sel?"mal":"");b.onclick=()=>{if(a.vis)return;a.r=sel?a.r.filter(x=>x!==i):a.r.concat(i);saveRT();drawReto()};g.append(b)});w.append(g)}
+  else{const ops=r.tipo==="vf"?["Verdadero","Falso"]:r.opciones,ok=r.tipo==="vf"?(r.respuesta?0:1):r.respuesta;
+    const g=document.createElement("div");g.className="ropt";ops.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-pressed",a.r===i);if(a.vis)b.className=i===ok?"bien":(a.r===i?"mal":"");b.onclick=()=>{if(a.vis)return;a.r=i;saveRT();drawReto()};g.append(b)});w.append(g)}
+  if(!a.vis){const v=document.createElement("button");v.className="pill rver";v.textContent="Ver la respuesta y el porqué";v.disabled=r.tipo!=="contar"&&(a.r===undefined||(Array.isArray(a.r)&&!a.r.length));v.onclick=()=>{a.vis=1;saveRT();drawReto()};w.append(v);return}
+  const box=document.createElement("div");box.className="why";const hb=document.createElement("b");
+  if(r.tipo==="contar")hb.textContent=(a.r===r.respuesta?"¡Exacto! ":"")+"Son "+r.respuesta+" veces"+(a.r!==r.respuesta?" (marcaste "+a.r+")":"");
+  else if(r.tipo==="palabra"){const ws=r.frase.split(/\s+/),hit=a.r.some(i=>r.correctas.includes(ws[i].toLowerCase().replace(/[^a-záéíóúüñ]/g,"")));hb.textContent=(hit?"¡Bien visto! ":"")+"La clave: «"+ws.filter(x=>r.correctas.includes(x.toLowerCase().replace(/[^a-záéíóúüñ]/g,""))).join(" ")+"»"}
+  else{const ok=r.tipo==="vf"?(r.respuesta?0:1):r.respuesta;hb.textContent=a.r===ok?"¡Bien!":"La respuesta: "+(r.tipo==="vf"?(r.respuesta?"Verdadero":"Falso"):r.opciones[ok])}
+  const sp=document.createElement("span");rich(sp,r.porque);box.append(hb,sp);wy.append(box)}
+
+function renderStudy(d){
+  const e=clean(estOf(keyOf()));curStudy=e;
+  rich($("sLee"),"Lee los **4 pasajes cortos** con calma. Mientras lees, busca qué dicen juntos sobre **"+d.t.toLowerCase()+"**.");
+  rich($("sEnt"),e?e.entiende:"Tema del día: **"+d.t+"**.");
+  const ul=$("sIdeas");ul.innerHTML="";(e?e.ideas:[]).forEach(t=>{const li=document.createElement("li");rich(li,t);ul.append(li)});
+  const ol=$("sPien");ol.innerHTML="";(e?e.preguntas:[PREG[cur%PREG.length],PREG[(cur+5)%PREG.length]]).forEach(t=>{const li=document.createElement("li");rich(li,t);ol.append(li)});
+  rich($("sVive"),e&&e.vive?"Esta semana: "+e.vive:"");const cf=$("sConf");cf.textContent="";cf.hidden=true;if(false){const h=document.createElement("b");h.textContent="Confesión de Fe Bautista de Londres de 1689 · Cap. "+e.conf.cap+(CONF[e.conf.cap]?": "+CONF[e.conf.cap]:"");const t=document.createElement("span");rich(t,e.conf.nota);cf.append(h,t)}
+  rich($("sOra"),e&&e.ora?e.ora:"Señor, abre nuestros ojos para ver **las maravillas de tu Palabra**, y ayúdanos a vivirla juntos en casa. Amén.");
+  $("gen").hidden=!sample||!!e||genBusy;$("listen").hidden=!(tts&&e);
+  $("genNote").textContent=genBusy?"Preparando el estudio…":(e?"":(sample?"El estudio completo se prepara una vez y lo ven los dos.":""));
+  if(sample&&fijoOK&&!e&&!genBusy&&cur===calDay()&&!autoTried[keyOf()]){autoTried[keyOf()]=1;setTimeout(gen,50)}
+  if(typeof drawReto==="function"){drawReto();pasos()}
+}
+async function gen(){
+  if(!sample||genBusy)return;const d=P().day(cur),k=keyOf(),pas="el tema «"+d.t+"» en 4 pasajes cortos que se leen juntos: "+refs(d);
+  genBusy=true;render();
+  const prompt="Eres un maestro bíblico Bautista Reformado (Confesión de Fe Bautista de Londres de 1689): doctrinas de la gracia y soberanía de Dios en la salvación, teología del pacto de 1689 (los pactos del AT son sombras que apuntan a Cristo; el Nuevo Pacto es superior), el NT interpreta al AT y Cristo es el centro de toda la Escritura, exégesis primero (contexto histórico, gramatical, literario y canónico), amilenialismo, bautismo solo de creyentes. Nada de arminianismo, dispensacionalismo ni teología de «reclama tu milagro». Prepara un estudio bíblico MUY BREVE de "+pas+" para un matrimonio, en español claro y cálido. Haz exégesis de cada pasaje en su contexto y muestra cómo los 4 enseñan lo mismo, sin forzarlos. Todo debe leerse en 3 minutos: fácil, práctico y fresco; enfócate solo en lo más importante que hay que aprender del texto. Responde SOLO con JSON con estas claves: \"reto\" (una dinámica breve para DESCUBRIR algo del texto antes de la explicación; que sea interesante, no siempre contar; tipo sugerido para hoy: "+["palabra","elegir","vf","palabra","elegir","contar"][cur%6]+", pero usa otro si encaja mejor. Tipos: {\"tipo\":\"palabra\", \"pide\": p. ej. «Toca la palabra que más llama la atención» o una observación de gramática (un verbo, un tiempo, un «porque», un «para que», un contraste «pero»), \"frase\": una frase corta copiada de uno de los pasajes (máx. 25 palabras), \"correctas\": 1 o 2 palabras de esa frase} · {\"tipo\":\"elegir\", \"pide\": p. ej. «¿A qué crees que se refiere este pasaje?», \"opciones\": 3 respuestas cortas plausibles (p. ej. prosperidad terrenal / promesa eterna / premio por méritos), \"respuesta\": índice 0-2 de la correcta} · {\"tipo\":\"vf\", \"pide\": afirmación sobre el texto, \"respuesta\": true o false} · {\"tipo\":\"contar\", \"pide\":\"Cuenta cuántas veces aparece «…»\", \"busca\": palabra o frase exacta, \"respuesta\": número exacto, solo si estás seguro}; siempre con \"porque\": 2 o 3 frases que enseñan POR QUÉ, con exégesis y gramática del texto), \"entiende\" (2 o 3 frases: la verdad central que une los 4 pasajes, con su contexto, mostrando a Cristo), \"ideas\" (2 ideas clave, una frase cada una, con su referencia de versículo), \"preguntas\" (1 pregunta corta para conversar juntos), \"vive\" (1 aplicación concreta para esta semana en casa, una frase), \"ora\" (oración de 2 frases, en plural, que responda al texto), \"conf\" (objeto {\"cap\": número del capítulo de la Confesión de 1689 que mejor se relaciona, \"nota\": 1 frase que conecte el pasaje con ese capítulo}), \"clave\" (número entero del versículo clave, que debe estar dentro del PRIMER pasaje). Capítulos de la Confesión de 1689: "+Object.entries(CONF).map(([k,v])=>k+" "+v).join("; ")+". Resalta lo importante: en cada texto marca entre **doble asterisco** 1 o 2 palabras o frases cortas clave. No inventes citas textuales; si mencionas un versículo, da solo la referencia.";
+  try{let v;if(typeof sample.json==="function")v=await sample.json(prompt);else{const r=await sample(prompt);v=JSON.parse(r.text.slice(r.text.indexOf("{"),r.text.lastIndexOf("}")+1))}
+    const c=clean(v);if(!c)throw{code:"bad"};EST[k]=c;try{localStorage.setItem("lfdb-est2",JSON.stringify(EST))}catch(e){}
+    if(db){try{await db.doc("estudios2/"+k).set(c)}catch(e){}}}
+  catch(e){if(e&&e.code==="not_granted")sample=null;else $("genNote").textContent="No se pudo preparar ahora. Prueba otra vez en un momento."}
+  genBusy=false;render();
+}
+$("gen").onclick=()=>{autoTried[keyOf()]=1;gen()};
+{let T=120;const L=2*Math.PI*34,arc=$("tArc");let left=T,run=null,endAt=0;
+arc.style.strokeDasharray=L;
+const draw=()=>{const sec=Math.ceil(left);$("tNum").textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");arc.style.strokeDashoffset=L*(left/T)};
+const chime=()=>{try{const A=new (window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type="sine";o.frequency.value=f;const t=A.currentTime+i*.18;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(g).connect(A.destination);o.start(t);o.stop(t+1.7)})}catch(e){}};
+const titulo=()=>"Oren "+(T/60)+(T===60?" minuto":" minutos")+" juntos";
+const lock=v=>document.querySelectorAll("#mins button").forEach(b=>b.disabled=v);
+const mus=new Audio("musica/oracion-piano.mp3");mus.loop=true;mus.preload="none";let fadeT=null;
+const fade=(to,ms,then)=>{clearInterval(fadeT);const from=mus.volume,t0=Date.now();fadeT=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);mus.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);then&&then()}},50)};
+const musOn=()=>{try{mus.volume=0;const p=mus.play();p&&p.catch(()=>{});fade(.55,2500)}catch(e){}};
+const musOff=(reset)=>{fade(0,1800,()=>{mus.pause();if(reset)mus.currentTime=0})};
+const stop=()=>{clearInterval(run);run=null};
+document.getElementById("mins").onclick=e=>{const b=e.target.closest("button");if(!b||run)return;T=+b.dataset.m*60;left=T;document.querySelectorAll("#mins button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("timer").classList.remove("fin");$("tTit").textContent=titulo();$("tGo").textContent="Empezar";$("tReset").hidden=true;draw();try{localStorage.setItem("lfdb-min",b.dataset.m)}catch(e){}};
+const tick=()=>{left=Math.max(0,(endAt-Date.now())/1000);draw();if(left<=0){stop();musOff(true);$("timer").classList.add("fin");$("tTit").textContent=T===60?"Amén. Un minuto con Dios.":"Amén. "+(T/60)+" minutos con Dios.";lock(false);$("tSub").textContent="Gracias por orar juntos hoy.";$("tGo").textContent="Orar otra vez";$("tReset").hidden=true;chime()}};
+$("tGo").onclick=()=>{if(run){stop();lock(false);musOff(false);$("tGo").textContent="Seguir";return}if(left<=0){left=T;$("timer").classList.remove("fin");$("tTit").textContent=titulo();$("tSub").textContent="En silencio o en voz alta."}
+  endAt=Date.now()+left*1000;run=setInterval(tick,200);lock(true);musOn();$("tGo").textContent="Pausar";$("tReset").hidden=false;$("tSub").textContent="En silencio o en voz alta.";try{new (window.AudioContext||window.webkitAudioContext)().resume()}catch(e){}};
+$("tReset").onclick=()=>{stop();lock(false);musOff(true);left=T;draw();$("timer").classList.remove("fin");$("tTit").textContent=titulo();$("tSub").textContent="Con piano suave de fondo. En silencio o en voz alta.";$("tGo").textContent="Empezar";$("tReset").hidden=true};
+try{const m=localStorage.getItem("lfdb-min");const b=m&&document.querySelector('#mins button[data-m="'+m+'"]');if(b)b.click()}catch(e){}
+draw();}
+const CONF={1:"De las Santas Escrituras",2:"De Dios y de la Santa Trinidad",3:"Del decreto de Dios",4:"De la creación",5:"De la divina providencia",6:"De la caída del hombre, del pecado y de su castigo",7:"Del pacto de Dios",8:"De Cristo el Mediador",9:"Del libre albedrío",10:"Del llamamiento eficaz",11:"De la justificación",12:"De la adopción",13:"De la santificación",14:"De la fe salvadora",15:"Del arrepentimiento para vida y salvación",16:"De las buenas obras",17:"De la perseverancia de los santos",18:"De la seguridad de la gracia y de la salvación",19:"De la ley de Dios",20:"Del evangelio y del alcance de su gracia",21:"De la libertad cristiana y de la libertad de conciencia",22:"De la adoración religiosa y del día de reposo",23:"De los juramentos y votos lícitos",24:"Del magistrado civil",25:"Del matrimonio",26:"De la iglesia",27:"De la comunión de los santos",28:"Del bautismo y la cena del Señor",29:"Del bautismo",30:"De la cena del Señor",31:"Del estado del hombre después de la muerte y de la resurrección de los muertos",32:"Del juicio final"};
+const BK={},LF={};const ver="lf";
+const libro=async b=>{if(BK[b])return BK[b];const r=await fetch("rv1909/"+b+".json");if(!r.ok)throw new Error("x");const j=await r.json();j.forEach(ch=>{if(ch[0])ch[0]=ch[0].replace(/^([A-ZÁÉÍÓÚÑ])([A-ZÁÉÍÓÚÑ]+)\b/,(m,a,z)=>a+z.toLowerCase())});return BK[b]=j};
+const lfBusy={};
+const LFB={};const lfBook=b=>LFB[b]||(LFB[b]=fetch("lf/"+b+".json").then(r=>r.ok?r.json():null).catch(()=>null));
+async function lfGet(b,c){const k=b+"-"+c;if(LF[k])return LF[k];const fb=await lfBook(b);if(fb&&Array.isArray(fb[c-1])&&fb[c-1].length){LF[k]=fb[c-1];return LF[k]}if(db){try{const d=await db.doc("biblia/"+k).get();if(d.exists){const v=d.data().v;if(Array.isArray(v)){LF[k]=v.map(x=>String(x));return LF[k]}}}catch(e){}}return null}
+async function lfMake(b,c,base,onProg){
+  const k=b+"-"+c;if(lfBusy[k])return lfBusy[k];
+  return lfBusy[k]=(async()=>{const out=[];for(let i=0;i<base.length;i+=35){const part=base.slice(i,i+35);
+    const prompt="Eres traductor bíblico. Revisa este pasaje de la Reina-Valera 1909 (dominio público), "+B[b][0]+" "+c+", versículos "+(i+1)+" a "+(i+part.length)+", para la versión «lafedelabiblia»: español actual, claro, digerible y digno, que se entienda a la primera; fiel al significado, con el mismo sentido que tienen la LBLA y la RVR1960 (sin paráfrasis libre, sin añadir ni quitar ideas), con el tono familiar de la tradición Reina-Valera. Ortografía moderna (fue, a, vio), vocabulario actual en lugar de arcaísmos, conserva «vosotros» y el nombre «Jehová». No copies el texto de ninguna otra traducción con derechos de autor: haz tu propia revisión desde este texto. En todo el pasaje puedes marcar entre **doble asterisco** como máximo 1 o 2 frases clave. Responde SOLO con JSON {\"v\":[...]} con exactamente "+part.length+" cadenas, una por versículo y en el mismo orden, sin números.\n\n"+part.map((t,j)=>(i+j+1)+" "+t).join("\n");
+    let v;if(typeof sample.json==="function")v=await sample.json(prompt);else{const r=await sample(prompt);v=JSON.parse(r.text.slice(r.text.indexOf("{"),r.text.lastIndexOf("}")+1))}
+    const arr=v&&Array.isArray(v.v)?v.v.map(x=>String(x).slice(0,1500)):[];
+    if(arr.length!==part.length)throw new Error("len");out.push(...arr);onProg&&onProg(out.length,base.length)}
+    LF[k]=out;if(db){try{await db.doc("biblia/"+k).set({v:out,base:"rv1909"})}catch(e){}}return out})().finally(()=>{delete lfBusy[k]})}
+let sheetGen=0;
+async function drawSheet(){
+  const my=++sheetGen,d=P().day(cur),caps=d.p||d.main.concat(d.extra?[d.extra]:[]).map(([b,c])=>[b,c,1,999]),box=$("sin");
+  box.textContent="";const st=clean(estOf(keyOf()));
+  if(st&&st.reto&&st.reto.tipo==="contar"){const mb=document.createElement("div");mb.className="mbar";mb.id="mbar";box.append(mb);mbar()}
+  for(const [b,c,v1,v2] of caps){
+    const h=document.createElement("h3");h.textContent=v2===999?(b===18?"Salmo":B[b][0])+" "+c:ref([b,c,v1,v2]);box.append(h);
+    const p=document.createElement("div");p.className="txt";box.append(p);
+    let base;try{base=(await libro(b))[c-1]||[]}catch(e){p.textContent="No se pudo cargar el texto. Revisa la conexión.";continue}
+    if(my!==sheetGen)return;
+    let txt=base,pr=null;const fx=LFP[b+"-"+c];
+    if(fx&&v2!==999&&Array.from({length:v2-v1+1},(_,j)=>fx[v1+j]).every(Boolean))txt=base.map((t,i)=>fx[i+1]||t);
+    else if(ver==="lf"){const got=await lfGet(b,c);if(my!==sheetGen)return;
+      if(got&&got.length===base.length)txt=got;
+      else if(sample){pr=document.createElement("div");pr.className="prep";pr.innerHTML="<i></i><span>Preparando la versión lafedelabiblia de este pasaje. Tarda un momento.</span>";box.insertBefore(pr,p);
+        lfMake(b,c,base,(n,t)=>{pr.querySelector("span").textContent="Preparando la versión lafedelabiblia… "+n+" de "+t+" versículos."}).then(()=>{if(my===sheetGen)drawSheet()}).catch(()=>{pr.querySelector("span").textContent="No se pudo preparar ahora. Cierra y vuelve a abrir en un momento.";pr.querySelector("i").remove()})}
+      else{pr=document.createElement("div");pr.className="prep";pr.textContent="La versión lafedelabiblia se prepara con Claude; aquí no está disponible.";box.insertBefore(pr,p)}
+      if(txt===base){p.remove();continue}}
+    const rto=st&&st.reto&&st.reto.tipo==="contar",kk=keyOf();if(rto)p.classList.add("marcable");
+    txt.forEach((t,i)=>{if(i+1<v1||i+1>v2)return;const sp=document.createElement("span");const vid=b+"-"+c+"-"+(i+1);if(rto){if((MV[kk]||{})[vid])sp.classList.add("mkv");sp.onclick=()=>{const m=MV[kk]||(MV[kk]={});if(m[vid])delete m[vid];else m[vid]=1;sp.classList.toggle("mkv",!!m[vid]);mbar()}}if(st&&st.clave===i+1&&b===caps[0][0]&&c===caps[0][1])sp.className="vk";const n=document.createElement("sup");n.textContent=i+1;const tx=document.createElement("span");rich(tx,t);sp.append(n,tx,document.createTextNode(" "));p.append(sp)});
+  }
+  const n=document.createElement("p");n.className="vnote";n.textContent="Versión lafedelabiblia: español actual y fácil de entender, fiel al sentido del texto. Hecha con IA; compárala con tu Biblia.";box.append(n);
+}
+$("leer").onclick=()=>{$("sheet").hidden=false;document.body.style.overflow="hidden";$("sbody").scrollTop=0;drawSheet()};
+function mbar(){const m=$("mbar"),st=clean(estOf(keyOf()));if(!m||!st||!st.reto)return;const n=Object.keys(MV[keyOf()]||{}).length;m.textContent="Toca cada versículo donde aparece «"+st.reto.busca+"» · marcados: "+n}
+$("shClose").onclick=()=>{if(typeof drawReto==="function")drawReto();$("sheet").hidden=true;document.body.style.overflow="";sheetGen++};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)$("shClose").click()});
+let kvTok=0;async function keyVerse(){const tok=++kvTok,e=clean(estOf(keyOf())),el=$("keyv");el.textContent="";if(!e||!e.clave)return;const dd=P().day(cur),[b,c]=dd.p?dd.p[0]:dd.main[0];
+  try{const base=(await libro(b))[c-1]||[];const fx=LFP[b+"-"+c];const lf=fx&&fx[e.clave]?null:(LF[b+"-"+c]||await lfGet(b,c));const t=fx&&fx[e.clave]?fx[e.clave]:(lf&&lf.length===base.length&&lf[e.clave-1]);if(!t||tok!==kvTok)return;el.textContent="";
+    const w=document.createElement("div");w.className="keyv";const h=document.createElement("b");h.textContent="Versículo clave · "+(b===18?"Salmo":B[b][0])+" "+c+":"+e.clave;const s2=document.createElement("span");rich(s2,t);w.append(h,s2);el.append(w)}catch(x){}}
+const studyText=()=>{const e=curStudy;if(!e)return"";return plain([e.entiende, ...e.ideas, "Piensa. "+e.preguntas.join(" "), e.vive?"Vive. "+e.vive:"", "Ora. "+e.ora].filter(Boolean).join("\n\n"))};
+let speaking=false;
+$("listen").onclick=async()=>{if(!tts)return;if(speaking){tts.stop();return}const t=studyText();if(!t)return;try{await tts.speak(t.slice(0,2000),{language:"es",rate:1.25,voice:"airy"})}catch(e){if(e&&e.code==="not_granted")$("listen").hidden=true}};
+
+render();
+setSync("En este equipo",false);
+
+(async()=>{
+  try{sample=await window.claude?.use("sample")}catch(e){}
+  if(sample)render();
+  try{tts=await window.claude?.use("tts")}catch(e){}
+  if(tts)tts.onState(({state})=>{speaking=state==="speaking";$("listen").textContent=speaking?"Detener":"▶ Escuchar el estudio"});
+  try{user=await window.claude?.use("user");db=await window.claude?.use("db")}catch(e){}
+  if(!db||!user){render();return}
+  try{if((await user.isOwner())===false){YO="Lourdes";OTRO="José María"}}catch(e){}
+  meId=await user.id();if(!meId){db=null;render();return}
+  setSync("Conectando…",false);
+  const tm=setTimeout(()=>setSync("Sin conexión · en este equipo",false),10000);
+  let first=true;
+  const resolveNames=async()=>{try{const ids=[meId,...Object.keys(others)];const ps=await user.profiles(ids);ids.forEach(id=>{const n=ps[id]&&ps[id].name;if(n)names[id]=n.split(" ")[0]})}catch(e){}render()};
+  db.doc("casa/ajustes").onSnapshot(s=>{if(s.exists){const v=s.data();if(v.plan&&PLANS[v.plan])casa.plan=v.plan;if(typeof v.inicio==="string"&&/^\d{4}-\d\d-\d\d$/.test(v.inicio))casa.inicio=v.inicio;saveLocal();render()}else if(!s.metadata.fromCache){saveCasa()}},()=>{});
+  let mFirst=true;db.doc("casa/marcas").onSnapshot(s=>{if(s.metadata.fromCache&&!s.exists)return;const v=s.exists?s.data():{};const nm={jm:{},lu:{}};let changed=false;
+    for(const k of ["jm","lu"]){const r=v[k]&&typeof v[k]==="object"?v[k]:{};for(const p in r){if(!PLANS[p]||typeof r[p]!=="object")continue;nm[k][p]={};for(const i in r[p])if(/^\d+$/.test(i)&&typeof r[p][i]==="string")nm[k][p][i]=r[p][i]}
+      if(mFirst)for(const p in marcas[k]||{})for(const i in marcas[k][p]){nm[k][p]=nm[k][p]||{};if(!nm[k][p][i]){nm[k][p][i]=marcas[k][p][i];changed=true}}}
+    marcas=nm;try{localStorage.setItem("lfdb-marcas",JSON.stringify(marcas))}catch(e){}
+    if(mFirst&&!s.metadata.fromCache){mFirst=false;if(changed||!s.exists)saveMarcas()}render()},()=>{});
+  db.collection("estudios2").onSnapshot(s=>{s.docs.forEach(d=>{const c=clean(d.data());if(c)EST[d.id]=c});render()},()=>{});
+  db.collection("lecturas").onSnapshot(s=>{
+    others={};let mineFound=false;
+    s.docs.forEach(d=>{const v=d.data()||{};if(d.id===meId){mineFound=true;if(first){const loc=mine;mine={done:Object.assign({},v.done||{}),notas:Object.assign({},v.notas||{})};for(const k in loc.done||{})mine.done[k]=Object.assign({},mine.done[k]||{},loc.done[k]);for(const k in loc.notas||{})mine.notas[k]=Object.assign({},mine.notas[k]||{},loc.notas[k])}}else others[d.id]=v});
+    if(!s.metadata.fromCache){clearTimeout(tm);setSync("Sincronizado",true);if(first){first=false;if(!mineFound&&Object.keys(mine.done||{}).length)saveMine();cur=null;resolveNames()}}
+    render();
+  },()=>{clearTimeout(tm);setSync("En este equipo",false)});
+})();
+const CONS=[{"t": "Al despertar","s": "El primer abrazo del día","c": "#ff9f0a","ref": "Lamentaciones 3:22-23","vers": "Por la misericordia de Jehová no hemos sido consumidos; **nuevas son cada mañana**; grande es tu fidelidad.","p": ["Que lo primero que vea el otro sea **tu sonrisa**, no tu celular.","Un beso y su nombre: **«buenos días, mi amor»**. Así empieza bien todo.","Pregúntale qué le espera hoy, y **dile que estarás pensando en él/ella**."],"hoy": "Antes de levantarse, tómense de la mano y digan: **«Gracias, Señor, por despertar a su lado»**."},{"t": "El amor que Dios pide","s": "Amar como Cristo nos amó","c": "#ff375f","ref": "1 Juan 4:19","vers": "Nosotros le amamos a él, **porque él nos amó primero**.","p": ["Amar es **elegirse cada día**, también los días difíciles.","Cristo te amó primero; **tu amor nace del suyo**.","Los detalles pequeños dicen «te elijo» mejor que las palabras grandes."],"hoy": "Díganse algo que aman del otro y nunca le han dicho. Por ejemplo: **«Me encanta cómo cuidas a los que quieres»**."},{"t": "En el enojo","s": "Cuando se calienta","c": "#ff3b30","ref": "Efesios 4:26","vers": "Airaos, pero **no pequéis; no se ponga el sol sobre vuestro enojo**.","p": ["**Escucha primero**, habla después, despacio.","Están **del mismo lado**: el problema es el rival, no tu esposo o tu esposa.","Baja la voz: **la respuesta suave calma** (Proverbios 15:1)."],"hoy": "Acuerden una frase para pausar sin herir. Por ejemplo: **«Amor, te amo; necesito 10 minutos y volvemos a hablar»**. Y luego vuelvan de verdad."},{"t": "Cómo perdonar","s": "Como Dios nos perdonó","c": "#30c76b","ref": "Efesios 4:32","vers": "**Perdonándoos unos a otros**, como también Dios os perdonó en Cristo.","p": ["Pedir perdón es corto y claro, **sin «pero»**.","Perdonar es **no volver a sacar** esa falta.","Dios te perdonó todo; **perdonar es devolver un poco de ese regalo**."],"hoy": "Si quedó algo pendiente, díganlo así: **«Me equivoqué en esto. Te lastimé. ¿Me perdonas?»**, y respondan: **«Te perdono»**."},{"t": "Hablarse bonito","s": "Palabras que abrazan","c": "#0a84ff","ref": "Efesios 4:29","vers": "Ninguna palabra mala salga de vuestra boca, sino **la que sea buena para edificar**.","p": ["El tono importa tanto como las palabras: **háblale con cariño**.","Elógiale delante de otros; **corrige en privado** y con ternura.","Cuando no entiendas, pregunta: **«¿Quieres decir que…?»**."],"hoy": "Mándale un mensaje a media mañana. Por ejemplo: **«Estaba pensando en ti. Qué bendición tenerte»**."},{"t": "Servirse uno al otro","s": "Tú primero","c": "#5e5ce6","ref": "Filipenses 2:3-4","vers": "Con humildad, **estimad cada uno a los demás como superiores a vosotros mismos**.","p": ["Jesús **vino a servir**; en casa, ese es el modelo.","No lleven la cuenta de quién hizo más: **el amor no guarda registro**.","Un servicio sin que te lo pidan **vale doble**."],"hoy": "Haz algo que normalmente hace el otro, sin avisar. Por ejemplo: **prepara el café o lava los platos**, y deja una notita: «Con amor»."},{"t": "Esposo y esposa en Cristo","s": "El diseño de Dios","c": "#af52de","ref": "Génesis 2:24","vers": "Se unirá a su mujer, y **serán una sola carne**.","p": ["Son **una sola carne**: un equipo para toda la vida.","Esposo: **ama como Cristo**, que se entregó por su iglesia.","Esposa: **respeta y acompaña**; juntos muestran el amor de Cristo."],"hoy": "Díganse esta frase mirándose a los ojos: **«Te elijo otra vez, hoy y siempre»**."},{"t": "En el cansancio","s": "Cuando cuesta","c": "#64d2ff","ref": "Eclesiastés 4:9-12","vers": "Si uno cae, el otro levanta a su compañero; **cordón de tres dobleces no se rompe pronto**.","p": ["Son **un equipo**: «¿cómo lo enfrentamos juntos?».","Oren aunque sea **una frase**, tomados de la mano.","A veces amar es **dejarle descansar**."],"hoy": "Pregúntale: **«¿Qué te pesa más esta semana?»**, y solo escucha, sin dar soluciones."},{"t": "El dinero en casa","s": "Contentos y en paz","c": "#34c759","ref": "Hebreos 13:5","vers": "**Contentos con lo que tenéis ahora**; porque él dijo: No te desampararé, ni te dejaré.","p": ["**Primero Dios**, luego lo demás.","Decidan juntos lo grande: **nada de secretos**.","Agradezcan lo que hay **antes de soñar con lo que falta**."],"hoy": "Siéntense 10 minutos con un café y digan: **«Gracias, Señor, porque nunca nos ha faltado lo necesario»**."},{"t": "Intimidad y ternura","s": "Cercanía que cuida","c": "#ff6b57","ref": "Proverbios 5:18","vers": "**Alégrate con la esposa de tu juventud.**","p": ["La intimidad es **un regalo de Dios** para ustedes dos.","Se cultiva todo el día: **un abrazo, una caricia, una mirada**.","Piensa primero **en lo que le hace sentir amado/a**."],"hoy": "Abrácense 20 segundos sin decir nada. Parece poco, pero **calma y une**."},{"t": "Tiempo juntos","s": "Disfrutarse","c": "#ffcc00","ref": "Eclesiastés 9:9","vers": "**Goza de la vida con la mujer que amas**, todos los días de tu vida.","p": ["El matrimonio también **se disfruta**: rían juntos.","Una cita a la semana, aunque sea en casa, **sin celulares**.","Recuerden **cómo se enamoraron**."],"hoy": "Esta noche cuéntense **un recuerdo bonito de cuando eran novios**. Por ejemplo, la primera vez que se tomaron de la mano."},{"t": "Antes de dormir","s": "Cerrar el día en paz","c": "#5856d6","ref": "Salmo 4:8","vers": "**En paz me acostaré, y asimismo dormiré**; porque solo tú, Jehová, me haces vivir confiado.","p": ["Cuéntense **lo mejor del día**, aunque sea una cosa.","Nada pendiente: **arreglen antes de dormir**.","Entreguen a Dios lo que les preocupa y **descansen juntos**."],"hoy": "Antes de apagar la luz, cada uno diga: **«Hoy te agradezco por…»** y complétalo."}];
+const consHoy=()=>Math.floor(calDay()/7)%CONS.length;
+function drawCons(){
+  const i=consHoy(),k=CONS[i],h=$("consHoy");h.textContent="";const dn=calDay()%7,hoyI=Math.min(3,Math.floor(dn*4/7));
+  const lab=document.createElement("div");lab.className="lab";lab.textContent="Esta semana para nosotros · cambia en "+(7-dn)+(7-dn===1?" día":" días");
+  const t=document.createElement("div");t.className="ct";t.textContent=k.t;
+  const ol=document.createElement("ol");ol.className="c4";k.p.concat(["**Hoy pueden:** "+k.hoy]).forEach((x,j)=>{const li=document.createElement("li");if(j===hoyI)li.className="hoy";rich(li,x);ol.append(li)});
+  const a=document.createElement("button");a.className="pill";a.textContent="Ver el versículo y más ›";a.onclick=()=>openCons(i);
+  h.style.setProperty("--cc",k.c);h.append(lab,t,ol,a);
+  const g=$("consGrid");g.textContent="";
+  CONS.forEach((c,j)=>{const b=document.createElement("button");b.className="tile";b.style.setProperty("--cc",c.c);
+    const x=document.createElement("b");x.textContent=c.t;const y=document.createElement("span");y.textContent=c.s;b.append(x,y);b.onclick=()=>openCons(j);g.append(b)});
+}
+function openCons(i){
+  const k=CONS[i],box=$("cin");box.textContent="";box.style.setProperty("--cc",k.c);
+  const t=document.createElement("h3");t.textContent=k.t;const s=document.createElement("div");s.className="csub";s.textContent=k.s;
+  const v=document.createElement("div");v.className="cvers";const vs=document.createElement("span");rich(vs,"«"+k.vers+"»");const r=document.createElement("b");r.textContent=k.ref;v.append(vs,r);
+  const ol=document.createElement("ol");ol.className="cl";k.p.forEach(x=>{const li=document.createElement("li");rich(li,x);ol.append(li)});
+  const hy=document.createElement("div");hy.className="choy";const hb=document.createElement("b");hb.textContent="Hoy pueden";const hs=document.createElement("span");rich(hs,k.hoy);hy.append(hb,hs);
+  box.append(t,s,v,ol,hy);$("csheet").hidden=false;document.body.style.overflow="hidden";$("cbody").scrollTop=0;
+}
+$("cClose").onclick=()=>{$("csheet").hidden=true;document.body.style.overflow=""};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("csheet").hidden)$("cClose").click()});
+drawCons();
+}
+</script>
+</body>
+</html>
