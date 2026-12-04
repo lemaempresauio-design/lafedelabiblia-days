@@ -269,7 +269,7 @@ body.enf .steps{display:block;margin-top:18px}body.enf .enftop{display:flex}
 body.enf .bar,body.enf .tabs,body.enf #v-hoy>.date,body.enf #v-hoy>h1,body.enf .read,body.enf .mos{display:none}
 .enftop{position:sticky;top:0;z-index:4;align-items:center;gap:12px;margin:0 -18px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 10px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #enfX{width:38px;height:38px;border-radius:50%;border:0;background:var(--grp);color:var(--ink);font-size:16px;cursor:pointer;flex:none}
-.segs{flex:1;display:flex;gap:5px}.segs i{flex:1;height:6px;border-radius:3px;background:var(--sep)}.segs i.on{background:var(--blue)}
+.segs{flex:1;display:flex;gap:5px}.segs i{flex:1;height:6px;border-radius:3px;background:var(--sep)}.segs i.on{background:var(--sc,var(--blue))}
 #segN{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
 body.enf .pnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0;gap:10px;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--sep)}
 body.enf .pnav .pdots{display:none}body.enf .pnav .pb{min-height:54px;font-size:17px;border-radius:16px}body.enf .pnav .pb.go{flex:1;margin:0}
@@ -299,6 +299,30 @@ button,.pill,summary{-webkit-user-select:none;user-select:none;touch-action:mani
 button{transition:transform .12s ease,opacity .12s ease}
 button:active:not(:disabled){transform:scale(.97);opacity:.82}
 .tabs button:active{transform:scale(.92)}
+.steps.one .step .cab{position:relative;overflow:hidden;border-radius:24px;padding:16px 18px 18px;min-height:150px;color:#fff;background:linear-gradient(150deg,var(--c1),var(--c2) 72%);box-shadow:0 12px 24px -14px var(--c2);margin-bottom:14px}
+.cab .o1,.cab .o2{position:absolute;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none}.cab .o1{width:190px;height:190px;left:-80px;bottom:-120px}.cab .o2{width:120px;height:120px;right:90px;top:-80px}
+.cab .cil{position:absolute;right:-6px;bottom:-1px;width:178px;pointer-events:none}.cab .cil svg{display:block;width:100%;height:auto}
+.cab .chip{position:relative}
+.steps.one .step .cab h3{position:relative;font:700 26px/1.1 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.022em;padding:0;margin:12px 0 5px;color:#fff;max-width:calc(100% - 150px)}
+.steps.one .step .cab .cabs{position:relative;font-size:14.5px;line-height:1.42;margin:0;color:rgba(255,255,255,.93);max-width:calc(100% - 150px)}
+.cab .cabs strong,.cab .cabs b{background:none;color:#fff;font-weight:700;padding:0}
+.steps.one .step>p{font-size:16px;line-height:1.5}
+.pasg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pasg button{display:grid;gap:7px;align-content:start;border:0;text-align:left;font:inherit;color:var(--ink);background:#eef5ff;border-radius:18px;padding:12px 13px;cursor:pointer}
+.pasg i{font-style:normal;width:24px;height:24px;border-radius:8px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-content:center}
+.pasg b{font:700 14.5px/1.25 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.005em}.pasg small{font-size:12px;font-weight:600;color:var(--blue)}
+.step .keyv{background:#fff8e6;border-radius:18px;padding:13px 14px;margin-top:10px;font-size:15px;line-height:1.45}.step .keyv b{font-size:12px;font-weight:600;color:#b98300;margin-bottom:3px}
+#leer{min-height:48px;margin-top:12px;border-radius:14px;font-size:15.5px;font-weight:600}
+#sReto{font-size:17px!important;font-weight:600;color:var(--ink)!important;line-height:1.4!important}
+.step .parr p{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:#2c2c2e;background:var(--grp);border-radius:16px;padding:12px 14px}.step .parr p:first-child{margin-top:0;background:#ecf9f1}
+.gen.gen-in{margin:0 0 10px}
+#sPien li{font-size:17px;line-height:1.4;background:#fff6e5;border-radius:18px;padding:14px 16px;margin:0 0 8px}
+#hVive{margin-top:16px;font-size:13px!important;font-weight:700!important}#sVive{font-size:15.5px!important;background:var(--grp);border-radius:18px}
+#sOra{font-size:16px!important;line-height:1.5;background:#f6f0fd;border-radius:18px;padding:14px 16px;margin:0!important;color:#2c2c2e}
+.lbl{font-size:15.5px;margin-top:4px}.lbl small{font-size:13px}
+.mkhz{background:var(--grp);border-radius:20px;padding:16px 0 12px;margin-bottom:10px}.mkhz svg{display:block;width:104px;margin:0 auto;filter:drop-shadow(0 8px 12px rgba(80,90,140,.14))}
+.step .marks{margin-top:20px}.step .mkt{font-size:17px;font-weight:700;margin-bottom:8px}.step .mk{min-height:54px;font-size:16px;font-weight:600}
+body.enf .pnav .pb{min-height:50px;font-size:16px;font-weight:600;border-radius:14px}
 .view:not([hidden]){animation:vIn .24s ease}
 .steps.one .step:not([hidden]){animation:pIn .26s cubic-bezier(.2,.8,.2,1) both}
 .sheet:not([hidden]){animation:sUp .32s cubic-bezier(.2,.8,.2,1) both}
@@ -365,18 +389,18 @@ body.enf .instala{display:none}
 
 
     <div class="steps" id="steps0">
-      <div class="step"><span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><h3>Lee <span class="mn">5 min</span></h3><p id="sLee"></p><div class="sorbo" id="sorbo"></div><div id="keyv"></div><button class="pill" id="leer">Leer aquí</button> </div>
-      <div class="step"><span class="ic" style="background:#00b8a9"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>Busca <span class="mn">1 min</span></h3><p id="sReto"></p><div id="retoUI"></div><div id="retoWhy"></div></div>
-      <div class="step"><span class="ic" style="background:#30c76b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><h3>Entiende <span class="mn">2 min</span></h3><div class="gen gen-in"><button class="pill" id="gen" hidden>Preparar el estudio completo</button><button class="pill alt" id="listen" hidden>▶ Escuchar el estudio</button><small id="genNote"></small></div><div id="sEnt" class="parr"></div><details class="mas" id="masIdeas"><summary>Ver 2 ideas más</summary><ul id="sIdeas"></ul></details><div class="conf" id="sConf"></div></div>
-      <div class="step"><span class="ic" style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg></span><h3>Piensa y vive <span class="mn">1 min</span></h3><ol id="sPien"></ol><h4 class="sub" id="hVive">Vive</h4><p id="sVive"></p></div>
-      <div class="step"><span class="ic" style="background:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg></span><h3>Ora</h3><p id="sOra"></p>
+      <div class="step"><div class="cab" style="--c1:#46a2ff;--c2:#0a6cff"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="biblia" aria-hidden="true"></div><span class="chip">Paso 1 de 6 · 5 min</span><h3>Lee</h3><p class="cabs" id="sLee"></p></div><div class="sorbo" id="sorbo" hidden></div><div class="pasg" id="pasG"></div><div id="keyv"></div><button class="pill" id="leer">Leer los pasajes</button> </div>
+      <div class="step"><div class="cab" style="--c1:#35d6c6;--c2:#00a596"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="mirada_ella" aria-hidden="true"></div><span class="chip">Paso 2 de 6 · 1 min</span><h3>Busca</h3><p class="cabs">Un reto rápido para fijarse en el texto.</p></div><p id="sReto"></p><div id="retoUI"></div><div id="retoWhy"></div></div>
+      <div class="step"><div class="cab" style="--c1:#52d98a;--c2:#1fae5a"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="escuchar_el" aria-hidden="true"></div><span class="chip">Paso 3 de 6 · 2 min</span><h3>Entiende</h3><p class="cabs">Lo más importante, en pocas frases.</p></div><div class="gen gen-in"><button class="pill" id="gen" hidden>Preparar el estudio completo</button><button class="pill alt" id="listen" hidden>▶ Escuchar el estudio</button><small id="genNote"></small></div><div id="sEnt" class="parr"></div><details class="mas" id="masIdeas"><summary>Ver 2 ideas más</summary><ul id="sIdeas"></ul></details><div class="conf" id="sConf"></div></div>
+      <div class="step"><div class="cab" style="--c1:#ffb648;--c2:#ff8a00"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="manos" aria-hidden="true"></div><span class="chip">Paso 4 de 6 · 1 min</span><h3>Piensa y vive</h3><p class="cabs">Una pregunta para conversar y un paso para hoy.</p></div><ol id="sPien"></ol><h4 class="sub" id="hVive">Vive</h4><p id="sVive"></p></div>
+      <div class="step"><div class="cab" style="--c1:#c57bf0;--c2:#9a3fd0"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="orar" aria-hidden="true"></div><span class="chip">Paso 5 de 6 · 2 min</span><h3>Ora</h3><p class="cabs">Hagan suya esta oración y luego oren con el reloj.</p></div><p id="sOra"></p>
         <div class="timer" id="timer"><div class="ttop"><div class="modo" id="oraModo" role="group" aria-label="Cómo van a orar"><button data-o="juntos" aria-pressed="true">Juntos</button><button data-o="solo" aria-pressed="false">Solo</button></div><div class="ttit" id="tTit">Qué orar en 2 minutos</div><div class="mins" id="mins" role="group" aria-label="Minutos de oración"><button data-m="1" aria-pressed="false">1 min</button><button data-m="2" aria-pressed="true">2 min</button><button data-m="5" aria-pressed="false">5 min</button><button data-m="10" aria-pressed="false">10 min</button></div></div>
           <ol class="guia" id="oraGuia"></ol>
           <div class="trow"><div class="tring" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" stroke="#e9d8f7"/><circle id="tArc" cx="40" cy="40" r="34" stroke="#af52de"/></svg><b id="tNum">2:00</b></div>
           <div class="tx"><small id="tSub">Con piano suave de fondo. En silencio o en voz alta.</small><button id="tGo">Empezar</button><button class="sec" id="tReset" hidden>Reiniciar</button></div></div></div></div>
-      <div class="step"><span class="ic" style="background:#ff6b57"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>Para terminar</h3>
+      <div class="step"><div class="cab" style="--c1:#ff9479;--c2:#ff5a4e"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="abrazo" aria-hidden="true"></div><span class="chip">Paso 6 de 6</span><h3>Para terminar</h3><p class="cabs">Guarden una frase y llenen el corazón de hoy.</p></div>
         <label for="nota" class="lbl">Una frase que te llevas hoy <small>(si quieres)</small></label><textarea id="nota"></textarea><div id="otraNota"></div>
-        <div class="marks"><div class="mkt">¿Quién terminó hoy?</div><div class="mkr"><button class="mk" data-k="jm">José María</button><button class="mk lu" data-k="lu">Lourdes</button></div><div class="toca">Toca tu nombre para llenar el corazón de hoy.</div></div></div>
+        <div class="marks"><div class="mkt">¿Quién terminó hoy?</div><div class="mkhz" id="mkHz" aria-hidden="true"></div><div class="mkr"><button class="mk" data-k="jm">José María</button><button class="mk lu" data-k="lu">Lourdes</button></div><div class="toca">Toca tu nombre para llenar el corazón de hoy.</div></div></div>
     </div>
     <div class="pnav" id="pnav"><button class="pb" id="pAnt">Atrás</button><div class="pdots" id="pdots"></div><button class="pb go" id="pSig">Siguiente</button></div>
 
@@ -611,7 +635,9 @@ function render(){
    try{drawHoyReto()}catch(e){}}
   $("pas").textContent=d.t;
   $("sorbo").textContent=refs(d);
+  {const g=$("pasG");g.textContent="";(d.p||[]).forEach((x,i)=>{const b=document.createElement("button"),n=document.createElement("i"),t=document.createElement("b"),m=document.createElement("small");n.textContent=i+1;t.textContent=ref(x);m.textContent="Leer ›";b.append(n,t,m);b.onclick=()=>{irPas=i;$("leer").click()};g.append(b)})}
   renderStudy(d);keyVerse();
+  $("mkHz").innerHTML=hzc(!!dJ[cur],!!dL[cur]);
   document.querySelectorAll(".mk[data-k]").forEach(b=>{const on=!!md(b.dataset.k)[cur];b.classList.toggle("on",on);b.textContent=(on?"✓ ":"")+(b.dataset.k==="jm"?"José María":"Lourdes")});
   if(document.activeElement!==$("nota"))$("nota").value=((mine.notas||{})[casa.plan]||{})[cur]||"";
   const on=$("otraNota");on.innerHTML="";
@@ -686,7 +712,7 @@ function pasos(){const st=[...document.querySelectorAll(".steps .step")];$("step
   if(pasoDia!==keyOf()){pasoDia=keyOf();paso=0}
   st.forEach((x,i)=>x.hidden=i!==paso);
   $("pdots").innerHTML="";$("segs").innerHTML=st.map((_,i)=>'<i class="'+(i<=paso?"on":"")+'"></i>').join("");$("segN").textContent=(paso+1)+" de "+st.length;
-  $("pAnt").disabled=paso===0;const ult=paso===st.length-1;$("pSig").textContent=ult?"Listo":"Siguiente";$("pSig").disabled=false;$("pSig").classList.toggle("ok",ult)}
+  $("segs").style.setProperty("--sc",["#0a84ff","#00b8a9","#30c76b","#ff9f0a","#af52de","#ff6b57"][paso]||"#0a84ff");$("pAnt").disabled=paso===0;const ult=paso===st.length-1;$("pSig").textContent=ult?"Listo":"Siguiente";$("pSig").disabled=false;$("pSig").classList.toggle("ok",ult)}
 $("pAnt").onclick=()=>{if(paso>0){paso--;pasos();window.scrollTo(0,0)}};
 $("pSig").onclick=()=>{const n=document.querySelectorAll(".steps .step").length;if(paso===n-1){const mk=document.querySelector(".step .marks");if(!md("jm")[cur]&&!md("lu")[cur]&&!mk.classList.contains("pide")){mk.classList.add("pide");mk.scrollIntoView({block:"center"});return}mk.classList.remove("pide");paso=0;setEnf(false);render();return}if(paso<n-1){paso++;pasos();window.scrollTo(0,0)}};
 $("enfX").onclick=()=>setEnf(false);
@@ -705,6 +731,7 @@ $("semT").onclick=()=>show("plan");
 $("hoyReto").onclick=()=>openPara(YOK());
 function drawHoyReto(){const {s}=ciclo();$("hoyRetoS").textContent=hice(YOK(),calDay())?"Hecho hoy ✓":"Día "+(s+1)+" de 3"}
 try{$("sello").innerHTML=document.querySelector(".marca .logo").outerHTML}catch(e){}
+function drawCab(){document.querySelectorAll(".cil").forEach(x=>{x.innerHTML=ILU(x.dataset.ilu,"rgba(255,255,255,.22)")})}
 $("unMin").onclick=()=>{const e=curStudy,d=P().day(cur),box=$("cin");box.textContent="";box.className="sin cin uno1";box.style.setProperty("--cc","#0a84ff");
   const [b,c]=d.p[0],fx=LFP[b+"-"+c];
   if(e&&e.clave&&fx&&fx[e.clave]){const v=document.createElement("div");v.className="vv";rich(v,"«"+fx[e.clave]+"»");const r=document.createElement("div");r.className="vr";r.textContent=(b===18?"Salmo":B[b][0])+" "+c+":"+e.clave;box.append(v,r)}
@@ -743,7 +770,7 @@ function drawReto(){
 
 function renderStudy(d){
   const e=clean(estOf(keyOf()));curStudy=e;
-  rich($("sLee"),"Son **4 pasajes cortos**. Mientras lees, busca qué dicen juntos sobre **"+d.t.toLowerCase()+"**.");
+  rich($("sLee"),"Mientras lees, busca qué dicen juntos sobre **"+d.t.toLowerCase()+"**.");
   parr($("sEnt"),e?e.entiende:"Tema del día: **"+d.t+"**.");rich($("frase"),e?String(e.entiende).split(/\n\s*\n/)[0]:"");if($("masIdeas"))$("masIdeas").open=false;
   const ul=$("sIdeas");ul.innerHTML="";(e?e.ideas:[]).forEach(t=>{const li=document.createElement("li");rich(li,t);ul.append(li)});
   const ol=$("sPien");ol.innerHTML="";(e?e.preguntas:[PREG[cur%PREG.length],PREG[(cur+5)%PREG.length]]).forEach(t=>{const li=document.createElement("li");rich(li,t);ol.append(li)});
@@ -815,6 +842,7 @@ async function lfMake(b,c,base,onProg){
     if(arr.length!==part.length)throw new Error("len");out.push(...arr);onProg&&onProg(out.length,base.length)}
     LF[k]=out;if(db){try{await db.doc("biblia/"+k).set({v:out,base:"rv1909"})}catch(e){}}return out})().finally(()=>{delete lfBusy[k]})}
 let sheetGen=0;
+let irPas=0;
 async function drawSheet(){
   const my=++sheetGen,d=P().day(cur),caps=d.p||d.main.concat(d.extra?[d.extra]:[]).map(([b,c])=>[b,c,1,999]),box=$("sin");
   box.textContent="";const st=clean(estOf(keyOf()));
@@ -836,6 +864,7 @@ async function drawSheet(){
     txt.forEach((t,i)=>{if(i+1<v1||i+1>v2)return;const sp=document.createElement("span");const vid=b+"-"+c+"-"+(i+1);if(rto){if((MV[kk]||{})[vid])sp.classList.add("mkv");sp.onclick=()=>{const m=MV[kk]||(MV[kk]={});if(m[vid])delete m[vid];else m[vid]=1;sp.classList.toggle("mkv",!!m[vid]);mbar()}}if(st&&st.clave===i+1&&b===caps[0][0]&&c===caps[0][1])sp.className="vk";const n=document.createElement("sup");n.textContent=i+1;const tx=document.createElement("span");rich(tx,t);sp.append(n,tx,document.createTextNode(" "));p.append(sp)});
   }
   const n=document.createElement("p");n.className="vnote";n.textContent="Versión lafedelabiblia: español actual y fácil de entender, fiel al sentido del texto. Hecha con IA; compárala con tu Biblia.";box.append(n);
+  if(irPas){const hs=box.querySelectorAll("h3");if(hs[irPas])hs[irPas].scrollIntoView({block:"start"})}irPas=0;
 }
 $("leer").onclick=()=>{$("sheet").hidden=false;document.body.style.overflow="hidden";$("sbody").scrollTop=0;drawSheet()};
 function mbar(){const m=$("mbar"),st=clean(estOf(keyOf()));if(!m||!st||!st.reto)return;const n=Object.keys(MV[keyOf()]||{}).length;m.textContent="Toca cada versículo donde aparece «"+st.reto.busca+"» · marcados: "+n}
@@ -1028,7 +1057,7 @@ function drawCorazon(){
 }
 $("cClose").onclick=()=>{$("csheet").hidden=true;$("cin").className="sin cin";document.body.style.overflow="";const c=$("corazon");if(c){c.classList.remove("eligiendo");c.querySelectorAll(".mitad").forEach(o=>o.classList.remove("luz","apaga"))}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("csheet").hidden)$("cClose").click()});
-drawCons();try{drawHoyReto()}catch(e){}
+drawCons();try{drawHoyReto()}catch(e){}try{drawCab()}catch(e){}
 
 }
 </script>
