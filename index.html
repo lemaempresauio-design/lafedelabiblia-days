@@ -83,7 +83,7 @@ h2{font:700 22px/1.2 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;lett
 .hint{font-size:14px;color:var(--mute);margin-top:8px}
 .read .lab{font-size:13px;color:var(--mute);font-weight:600}
 .pas{font:800 30px/1.1 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:4px 0 2px}
-.sorbo{color:var(--blue);font-weight:600;font-size:16px}
+.sorbo{color:var(--blue);font-weight:600;font-size:16px}.frase{font-size:19px;line-height:1.45;margin:14px 0 0;color:#1c1c1e}.frase:empty{display:none}.arranque{display:flex;gap:10px;margin-top:16px}.arranque .pb{flex:1;margin:0;white-space:nowrap}.field[hidden]{display:none}.pb.uno{background:#fff;border:2px solid var(--blue);color:var(--blue)}.mas{margin-top:14px}.mas summary{list-style:none;cursor:pointer;color:var(--blue);font-weight:700;font-size:16px;padding:6px 0}.mas summary::-webkit-details-marker{display:none}.mas summary:after{content:" ›";}.mas[open] summary{display:none}.parr p:first-child{font-size:20px;font-weight:600;color:#1c1c1e}.recbtn{display:block;width:100%;margin:12px 0 0}.festejo{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;text-align:center;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fIn .25s ease}.festejo svg{width:150px;height:135px;animation:latir 1s ease 2}.festejo b{font:800 30px/1.1 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;margin-top:18px;letter-spacing:-.02em}.festejo span{color:var(--mute);font-size:17px;margin-top:8px}@keyframes fIn{from{opacity:0}}.uno1 .vv{font-size:22px;line-height:1.45;font-weight:600;margin:6px 0 4px}.uno1 .vr{color:var(--mute);font-weight:700}.uno1 .pp{font-size:18px;line-height:1.5;margin:22px 0}.uno1 .oo{background:#f6f0fb;border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.5}.uno1 .oo b{display:block;color:#af52de;margin-bottom:4px}.uno1 .mkr{margin-top:22px}
 .nav{display:flex;gap:8px;float:right}
 .nav button{width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:18px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .intro{margin-top:14px;padding-top:14px;border-top:1px solid var(--sep);font-size:16px}
@@ -277,13 +277,15 @@ select,input[type=date]{font:16px "Plus Jakarta Sans",-apple-system,system-ui,sa
       <div class="lab" id="dayLbl">Estudio del día 1</div>
       <div class="pas" id="pas">Mateo 1</div>
       <div class="sorbo" id="sorbo"></div>
+      <p class="frase" id="frase"></p>
+      <div class="arranque"><button class="pb go" id="empezar">Empezar</button><button class="pb uno" id="unMin">Solo 1 minuto</button></div>
     </div>
 
     <h2>Estudio <span style="font-weight:600;color:var(--mute);font-size:16px">· 10 minutos</span></h2>
     <div class="steps" id="steps0">
       <div class="step"><span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><h3>Lee <span class="mn">5 min</span></h3><p id="sLee"></p><div id="keyv"></div><button class="pill" id="leer">Leer aquí</button> </div>
       <div class="step"><span class="ic" style="background:#00b8a9"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>Busca <span class="mn">1 min</span></h3><p id="sReto"></p><div id="retoUI"></div><div id="retoWhy"></div></div>
-      <div class="step"><span class="ic" style="background:#30c76b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><h3>Entiende <span class="mn">2 min</span></h3><div class="gen gen-in"><button class="pill" id="gen" hidden>Preparar el estudio completo</button><button class="pill alt" id="listen" hidden>▶ Escuchar el estudio</button><small id="genNote"></small></div><div id="sEnt" class="parr"></div><ul id="sIdeas"></ul><div class="conf" id="sConf"></div></div>
+      <div class="step"><span class="ic" style="background:#30c76b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><h3>Entiende <span class="mn">2 min</span></h3><div class="gen gen-in"><button class="pill" id="gen" hidden>Preparar el estudio completo</button><button class="pill alt" id="listen" hidden>▶ Escuchar el estudio</button><small id="genNote"></small></div><div id="sEnt" class="parr"></div><details class="mas" id="masIdeas"><summary>Ver 2 ideas más</summary><ul id="sIdeas"></ul></details><div class="conf" id="sConf"></div></div>
       <div class="step"><span class="ic" style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg></span><h3>Piensa y vive <span class="mn">1 min</span></h3><ol id="sPien"></ol><h4 class="sub" id="hVive">Vive</h4><p id="sVive"></p></div>
       <div class="step"><span class="ic" style="background:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg></span><h3>Ora <span class="mn">2 min</span></h3><p id="sOra"></p>
         <div class="timer" id="timer"><div class="ttop"><div class="ttit" id="tTit">Oren 2 minutos juntos</div><div class="mins" id="mins" role="group" aria-label="Minutos de oración"><button data-m="1" aria-pressed="false">1 min</button><button data-m="2" aria-pressed="true">2 min</button><button data-m="5" aria-pressed="false">5 min</button><button data-m="10" aria-pressed="false">10 min</button></div></div>
@@ -314,6 +316,13 @@ select,input[type=date]{font:16px "Plus Jakarta Sans",-apple-system,system-ui,sa
       <div class="field"><label for="plan">Plan</label><select id="plan"><option value="temas">Un tema al día · 4 pasajes cortos</option></select></div>
       <div class="field"><label for="ini">Empezamos el</label><input type="date" id="ini"></div>
     </div>
+    <h2>Recordatorio</h2>
+    <div class="list">
+      <div class="field"><label for="momento">Leemos</label><select id="momento"><option value="06:45">con el café de la mañana</option><option value="13:30">en la siesta de Salvador</option><option value="20:30" selected>cuando los niños se duermen</option><option value="otra">a otra hora</option></select></div>
+      <div class="field" id="horaF" hidden><label for="hora">Hora</label><input type="time" id="hora" value="20:30"></div>
+    </div>
+    <button class="pb go recbtn" id="recBtn">Agregar recordatorio al iPhone</button>
+    <p class="foot">Se guarda en el calendario del iPhone y avisa cada día a esa hora. Mejor atarlo a algo que ya hacen.</p>
     <p class="foot">El plan y la fecha son de la casa: cambian para los dos. Cada uno marca su propia lectura y sus notas. Todo el estudio está pensado para 10 minutos al día: 5 de lectura, 2 para entender, 1 para pensar y 2 para orar.</p>
   </section>
 
@@ -506,7 +515,7 @@ function render(){
   $("lgMeN").textContent=jcnt+" / "+pl.n;
   $("lgOtN").textContent=ocnt+" / "+pl.n;
   const k=streak(done);
-  $("hint").textContent=(k?"Racha de "+k+(k===1?" día":" días")+" · ":"")+(hoyN<pl.n-1?"mañana se abre el día "+(hoyN+2)+".":"último estudio por ahora.");
+  $("hint").textContent=(hoyN<pl.n-1?"Un tema a la vez · mañana se abre el día "+(hoyN+2)+".":"Último estudio por ahora.");
   $("next").disabled=cur>=hoyN;
   $("dayLbl").textContent="Estudio del día "+(cur+1)+" de "+pl.n;
   $("pas").textContent=d.t;
@@ -560,7 +569,7 @@ function openDia(i){
 }
 let mq=Promise.resolve();
 const saveMarcas=()=>{try{localStorage.setItem("lfdb-marcas",JSON.stringify(marcas))}catch(e){}if(db){const body=JSON.parse(JSON.stringify(marcas));mq=mq.then(()=>db.doc("casa/marcas").set(body)).catch(()=>setSync("Guardado solo en este equipo",false))}};
-document.querySelectorAll(".mk").forEach(b=>b.onclick=()=>{const k=b.dataset.k;marcas[k]=marcas[k]||{};const d=marcas[k][casa.plan]=marcas[k][casa.plan]||{};if(d[cur])delete d[cur];else d[cur]=today();saveMarcas();render()});
+document.querySelectorAll(".mk").forEach(b=>b.onclick=()=>{const k=b.dataset.k;marcas[k]=marcas[k]||{};const d=marcas[k][casa.plan]=marcas[k][casa.plan]||{};if(d[cur])delete d[cur];else{d[cur]=today();celebrar(k)}saveMarcas();render()});
 for(const p in mine.done||{})for(const i in mine.done[p]){marcas.jm[p]=marcas.jm[p]||{};if(!marcas.jm[p][i])marcas.jm[p][i]=mine.done[p][i]}
 let nt=null;
 $("nota").oninput=()=>{clearTimeout(nt);nt=setTimeout(()=>{mine.notas=mine.notas||{};const n=mine.notas[casa.plan]=mine.notas[casa.plan]||{};const v=$("nota").value.trim();if(v)n[cur]=v.slice(0,2000);else delete n[cur];saveMine()},900)};
@@ -587,7 +596,29 @@ function pasos(){const st=[...document.querySelectorAll(".steps .step")];$("step
   $("pdots").innerHTML=st.map((_,i)=>'<i class="'+(i===paso?"on":i<paso?"ok":"")+'"></i>').join("");
   $("pAnt").disabled=paso===0;const ult=paso===st.length-1,hecho=!!md(YOK())[cur];$("pSig").textContent=ult?(hecho?"✓ Lo terminé":"Terminé el estudio"):"Siguiente";$("pSig").disabled=false;$("pSig").classList.toggle("ok",ult&&hecho)}
 $("pAnt").onclick=()=>{if(paso>0){paso--;pasos();$("pnav").scrollIntoView({block:"nearest"})}};
-$("pSig").onclick=()=>{const n=document.querySelectorAll(".steps .step").length;if(paso===n-1){const k=YOK();marcas[k]=marcas[k]||{};const d=marcas[k][casa.plan]=marcas[k][casa.plan]||{};if(!d[cur]){d[cur]=today();saveMarcas()}render();return}if(paso<n-1){paso++;pasos();document.querySelector(".steps").scrollIntoView({behavior:"smooth",block:"start"})}};
+$("pSig").onclick=()=>{const n=document.querySelectorAll(".steps .step").length;if(paso===n-1){const k=YOK();marcas[k]=marcas[k]||{};const d=marcas[k][casa.plan]=marcas[k][casa.plan]||{};if(!d[cur]){d[cur]=today();saveMarcas();celebrar(k)}render();return}if(paso<n-1){paso++;pasos();document.querySelector(".steps").scrollIntoView({behavior:"smooth",block:"start"})}};
+
+function celebrar(k){const n=k==="lu"?"Lourdes":"José María",dJ=!!md("jm")[cur]||k==="jm",dL=!!md("lu")[cur]||k==="lu";
+  const L="M100 170 C 34 128, 4 92, 10 54 C 16 20, 56 6, 80 20 C 90 26, 97 34, 100 42 Z",R2="M100 42 C 103 34, 110 26, 120 20 C 144 6, 184 20, 190 54 C 196 92, 166 128, 100 170 Z";
+  const f=document.createElement("div");f.className="festejo";f.setAttribute("role","status");
+  f.innerHTML='<svg viewBox="0 0 200 180"><path d="'+L+'" fill="'+(dJ?"#0a84ff":"#e5e5ea")+'"/><path d="'+R2+'" fill="'+(dL?"#ff6b57":"#e5e5ea")+'"/><path d="M100 44 L100 128" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
+  const b=document.createElement("b");b.textContent=dJ&&dL?"¡Los dos lo lograron!":"¡Lo lograste, "+n.split(" ")[0]+"!";const s=document.createElement("span");s.textContent=dJ&&dL?"El corazón de hoy está completo.":"Día "+(cur+1)+" listo. Dios habló hoy.";f.append(b,s);
+  f.onclick=()=>f.remove();document.body.append(f);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}setTimeout(()=>f.remove(),window.__fest||2200)}
+$("empezar").onclick=()=>{paso=0;pasos();document.querySelector(".steps").scrollIntoView({behavior:"smooth",block:"start"})};
+$("unMin").onclick=()=>{const e=curStudy,d=P().day(cur),box=$("cin");box.textContent="";box.className="sin cin uno1";box.style.setProperty("--cc","#0a84ff");
+  const [b,c]=d.p[0],fx=LFP[b+"-"+c];
+  if(e&&e.clave&&fx&&fx[e.clave]){const v=document.createElement("div");v.className="vv";rich(v,"«"+fx[e.clave]+"»");const r=document.createElement("div");r.className="vr";r.textContent=(b===18?"Salmo":B[b][0])+" "+c+":"+e.clave;box.append(v,r)}
+  const p=document.createElement("p");p.className="pp";rich(p,e?String(e.entiende).split(/\n\s*\n/)[0]:"Tema de hoy: **"+d.t+"**.");box.append(p);
+  const o=document.createElement("div");o.className="oo";const ob=document.createElement("b");ob.textContent="Ora";const os=document.createElement("span");rich(os,e&&e.ora?e.ora.split(/(?<=\.)\s/)[0]:"Señor, háblanos hoy por tu Palabra. Amén.");o.append(ob,os);box.append(o);
+  const t=document.createElement("div");t.className="mkt";t.style.marginTop="22px";t.textContent="¿Quién lo hizo?";const row=document.createElement("div");row.className="mkr";
+  [["jm","José María"],["lu","Lourdes"]].forEach(([k,n])=>{const bt=document.createElement("button");bt.className="mk"+(k==="lu"?" lu":"");const on=!!md(k)[cur];bt.classList.toggle("on",on);bt.textContent=(on?"✓ ":"")+n;bt.onclick=()=>{if(md(k)[cur])return;marcas[k]=marcas[k]||{};const dd=marcas[k][casa.plan]=marcas[k][casa.plan]||{};dd[cur]=today();saveMarcas();render();$("cClose").click();celebrar(k)};row.append(bt)});
+  const nt=document.createElement("p");nt.className="hint";nt.style.textAlign="center";nt.textContent="Un minuto también cuenta. Mañana, si pueden, el estudio completo.";
+  box.append(t,row,nt);abrirSheet("1 minuto con Dios")};
+$("momento").onchange=()=>{const v=$("momento").value;$("horaF").hidden=v!=="otra";if(v!=="otra")$("hora").value=v};
+$("recBtn").onclick=()=>{const [h,m]=($("hora").value||"20:30").split(":"),d=new Date();d.setHours(+h,+m,0,0);if(d<new Date())d.setDate(d.getDate()+1);
+  const z=n=>String(n).padStart(2,"0"),dt=d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+"T"+z(h)+z(m)+"00",mo=$("momento"),lbl=mo.value==="otra"?"":" ("+mo.options[mo.selectedIndex].text+")";
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//lafedelabiblia days//ES","BEGIN:VEVENT","UID:lfdb-"+Date.now()+"@lafedelabiblia","DTSTAMP:"+dt,"DTSTART:"+dt,"DURATION:PT10M","RRULE:FREQ=DAILY","SUMMARY:lafedelabiblia days · 10 min juntos"+lbl,"DESCRIPTION:Abre la app: https://lemaempresauio-design.github.io/lafedelabiblia-days/ — aunque sea 1 minuto.","URL:https://lemaempresauio-design.github.io/lafedelabiblia-days/","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Hora de la Palabra","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);a.download="recordatorio-lafedelabiblia.ics";document.body.append(a);a.click();a.remove()};
 function drawReto(){
   const e=curStudy,r=e&&e.reto,ui=$("retoUI"),wy=$("retoWhy");ui.textContent="";wy.textContent="";
   if(!r){rich($("sReto"),e?"Relee los pasajes y busca **la palabra que más se repite**. ¿Qué te dice?":"El reto de hoy aparece cuando el estudio esté listo.");return}
@@ -613,7 +644,7 @@ function drawReto(){
 function renderStudy(d){
   const e=clean(estOf(keyOf()));curStudy=e;
   rich($("sLee"),"Lee los **4 pasajes cortos** con calma. Mientras lees, busca qué dicen juntos sobre **"+d.t.toLowerCase()+"**.");
-  parr($("sEnt"),e?e.entiende:"Tema del día: **"+d.t+"**.");
+  parr($("sEnt"),e?e.entiende:"Tema del día: **"+d.t+"**.");rich($("frase"),e?String(e.entiende).split(/\n\s*\n/)[0]:"");if($("masIdeas"))$("masIdeas").open=false;
   const ul=$("sIdeas");ul.innerHTML="";(e?e.ideas:[]).forEach(t=>{const li=document.createElement("li");rich(li,t);ul.append(li)});
   const ol=$("sPien");ol.innerHTML="";(e?e.preguntas:[PREG[cur%PREG.length],PREG[(cur+5)%PREG.length]]).forEach(t=>{const li=document.createElement("li");rich(li,t);ol.append(li)});
   rich($("sVive"),e&&e.vive?e.vive:"");$("hVive").hidden=!(e&&e.vive);const cf=$("sConf");cf.textContent="";cf.hidden=true;if(false){const h=document.createElement("b");h.textContent="Confesión de Fe Bautista de Londres de 1689 · Cap. "+e.conf.cap+(CONF[e.conf.cap]?": "+CONF[e.conf.cap]:"");const t=document.createElement("span");rich(t,e.conf.nota);cf.append(h,t)}
@@ -877,7 +908,7 @@ function drawCorazon(){
   $("corT").textContent="Reto de 3 días · hoy es el día "+(s+1);
   $("corN").textContent=quedan===1?"mañana empieza un reto nuevo":"cambia en "+quedan+" días";
 }
-$("cClose").onclick=()=>{$("csheet").hidden=true;document.body.style.overflow="";const c=$("corazon");if(c){c.classList.remove("eligiendo");c.querySelectorAll(".mitad").forEach(o=>o.classList.remove("luz","apaga"))}};
+$("cClose").onclick=()=>{$("csheet").hidden=true;$("cin").className="sin cin";document.body.style.overflow="";const c=$("corazon");if(c){c.classList.remove("eligiendo");c.querySelectorAll(".mitad").forEach(o=>o.classList.remove("luz","apaga"))}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("csheet").hidden)$("cClose").click()});
 drawCons();
 
