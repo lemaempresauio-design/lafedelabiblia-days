@@ -725,7 +725,7 @@ function mostrarInicio(primera){try{if(!primera&&sessionStorage.getItem("lfdb-in
   const I=$("inicio"),d=calDay(),f=FRASES[d%FRASES.length];
   try{$("inS").innerHTML=document.querySelector(".marca .logo").outerHTML}catch(e){}
   const falta=ILU.uno&&ILU.uno();$("inK").textContent=falta?"Tu casa está lista · falta tu "+(falta==="el"?"esposa":"esposo"):primera?"Empiezan este camino juntos":"Con Cristo en el centro";$("inF").textContent="«"+f[0]+"»";$("inR").textContent=f[1];
-  $("inI").innerHTML=ILU("abrazo","rgba(255,255,255,.16)");
+  $("inI").innerHTML=ILU("juntos","rgba(255,255,255,.16)");
   let t="";try{t=P().day(d).t}catch(e){}$("inC").textContent="Día "+(d+1)+(t?" · "+t:"");
   $("inG").textContent=falta?"Empezar":primera?"Empezar juntos":"Entrar";I.classList.remove("sale");I.hidden=false;
   $("inG").onclick=()=>{I.classList.add("sale");setTimeout(()=>{I.hidden=true;I.classList.remove("sale")},480)}}
@@ -1120,6 +1120,8 @@ const brazo=(d,hx,hy,c)=>`<path d="${d}" stroke="${c}" stroke-width="10" fill="n
 const abajo=(cx,c,lado)=>lado<0?brazo(`M${cx-19} 106 Q${cx-28} 128 ${cx-27} 148`,cx-27,151,c):brazo(`M${cx+19} 106 Q${cx+28} 128 ${cx+27} 148`,cx+27,151,c);
 const E=92,A=150;
 const S={
+juntos:()=>{const e=82,a=160;return persona(e,"el",{ojos:"brillo",tilt:7})+persona(a,"ella",{ojos:"brillo",tilt:-7})+abajo(e,CE,-1)+abajo(a,CA,1)
+  +brazo(`M${e+19} 106 Q${e+33} 132 116 143`,116,143,CE)+brazo(`M${a-19} 106 Q${a-33} 132 126 143`,126,143,CA)+hz(121,26,1.4,"#ff3b5c")+hz(98,20,.75,"#ff8fa3",.8)+hz(146,14,.85,"#ff8fa3",.8)},
 abrazo:()=>persona(E,"el",{ojos:"cerrados",tilt:9})+persona(A,"ella",{ojos:"cerrados",tilt:-9})+abajo(E,CE,-1)+abajo(A,CA,1)
   +brazo(`M${A-18} 108 Q${A-36} 132 ${E+6} 136`,E+4,136,CA)+brazo(`M${E+18} 108 Q${E+50} 108 ${A+20} 118`,A+21,120,CE)+hz(121,30,1.5,"#ff3b5c")+hz(98,22,.8,"#ff8fa3",.8)+hz(146,18,.9,"#ff8fa3",.8),
 mirada_ella:()=>persona(E,"el",{ojos:"normal",tilt:4})+persona(A,"ella",{ojos:"brillo",tilt:-8})+abajo(E,CE,-1)+abajo(E,CE,1)
@@ -1161,7 +1163,7 @@ nota:w=>persona(C,w,{ojos:"corazon"})+brazo(`M${C-19} 106 Q${C-20} 124 ${C-8} 12
 escuchar:w=>persona(C,w,{ojos:"normal",tilt:w==="el"?8:-8})+abajo(C,col(w),w==="el"?-1:1)+(w==="el"?brazo(`M${C+18} 106 Q${C+26} 98 ${C+10} 92`,C+9,92,col(w)):brazo(`M${C-18} 106 Q${C-26} 98 ${C-10} 92`,C-9,92,col(w)))
   +(w==="el"?`<path d="M168 30 h40 a10 10 0 0 1 10 10 v12 a10 10 0 0 1-10 10 h-26 l-10 8 v-8 h-4 a10 10 0 0 1-10-10 v-12 a10 10 0 0 1 10-10z" fill="#fff" stroke="#f0d6cf" stroke-width="2"/>`+hz(188,46,.7,CA):`<path d="M32 30 h40 a10 10 0 0 1 10 10 v12 a10 10 0 0 1-10 10 h-4 v8 l-10-8 h-26 a10 10 0 0 1-10-10 v-12 a10 10 0 0 1 10-10z" fill="#fff" stroke="#d6e6fb" stroke-width="2"/>`+hz(52,46,.7,CE))
 };
-let SOLOW=null;const AUNO={abrazo:"corazon",orar:"orar",biblia:"biblia",manos:"corazon",nota:"nota"};
+let SOLOW=null;const AUNO={juntos:"corazon",abrazo:"corazon",orar:"orar",biblia:"biblia",manos:"corazon",nota:"nota"};
 const f=(n,tint)=>SOLOW?f.solo(SOLOW,AUNO[n]||"corazon",tint):`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(S[n]||S.abrazo)()}</svg>`;
 f.solo=(w,n,tint)=>`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(SOLO[n]||SOLO.corazon)(w)}</svg>`;
 f.AV={h1:{w:"el",piel:"clara",barba:true},h2:{w:"el",piel:"clara",barba:false},h3:{w:"el",piel:"morena",barba:true},h4:{w:"el",piel:"morena",barba:false},h5:{w:"el",piel:"clara",barba:true,pelo:"rubio"},h6:{w:"el",piel:"clara",barba:false,pelo:"rubio"},h7:{w:"el",piel:"clara",barba:true,pelo:"calvo"},h8:{w:"el",piel:"clara",barba:false,pelo:"calvo"},
