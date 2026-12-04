@@ -343,6 +343,22 @@ body.enf .pnav .pb{min-height:50px;font-size:16px;font-weight:600;border-radius:
 .dconf{font-size:14px;color:#3a3a3c;margin:12px 0 0;padding:11px 13px;border-radius:14px;background:var(--grp)}.dconf b{display:block;font-size:12px;color:var(--mute);font-weight:700}
 .dlock{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px;border-radius:16px;background:#f2f2f5;color:var(--mute);font-size:13.5px}.dlock svg{width:26px;height:26px;flex:none}.dlock b{display:block;color:var(--ink);font-size:15px;font-weight:700}
 .dsum .who{margin:14px 0 0}.dsum .abrir{margin-top:14px;font-size:16px;font-weight:600}.dsum .cvers{font-size:15.5px;margin:14px 0 0}
+#casaP{position:fixed;inset:0;z-index:61;background:linear-gradient(#eef6ff,#fff 62%);overflow:auto;-webkit-overflow-scrolling:touch;transition:opacity .45s,transform .45s}#casaP[hidden]{display:none}#casaP.sale{opacity:0;transform:scale(1.04)}
+#casaP .bv{text-align:center;padding-top:calc(env(safe-area-inset-top,0px) + 18px)}#casaP p.cs{color:var(--mute);font-size:14.5px;line-height:1.45;margin:6px 8px 22px}
+#cpPin{text-align:center;font-size:30px!important;font-weight:700!important;letter-spacing:.32em;min-height:64px!important;margin-bottom:10px!important;background:#fff!important;box-shadow:0 0 0 1.5px var(--sep) inset}#cpPin::placeholder{letter-spacing:0;font-size:16px;font-weight:600;color:#b8b8be}#cpPin:focus{outline:0;box-shadow:0 0 0 2px var(--blue) inset}
+#casaP .cpst{font-size:15px;font-weight:700;margin:0 0 14px;min-height:20px;color:#1d8f4e}
+.hogar{width:230px;height:200px;display:block;margin:0 auto 4px;overflow:visible}
+.hogar .te{stroke-dasharray:260;stroke-dashoffset:260;animation:hgDr 1s .15s cubic-bezier(.3,.7,.2,1) forwards}
+.hogar .mu{transform-origin:120px 186px;transform:scaleY(0);animation:hgUp .7s .05s cubic-bezier(.2,.9,.3,1.15) forwards}
+.hogar .ch{opacity:0;animation:hgIn .4s .8s forwards}.hogar .pu{transform-origin:107px 186px;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.hogar .ve{fill:#e3e8f0;animation:hgLuz .5s 1.1s forwards}.hogar .ve2{animation-delay:1.35s}
+.hogar .co{opacity:0;transform-box:fill-box;transform-origin:center;animation:hgCo 2.8s 1.5s ease-out infinite}.hogar .co2{animation-delay:2.9s}
+.hogar .pi{opacity:0;animation:hgIn .5s .3s forwards}
+#casaP.abre .hogar .pu{transform:scaleX(.12)}#casaP.abre .hogar .ve{animation:hgBri 1s ease-in-out infinite alternate}
+@keyframes hgDr{to{stroke-dashoffset:0}}@keyframes hgUp{to{transform:scaleY(1)}}@keyframes hgIn{to{opacity:1}}
+@keyframes hgLuz{to{fill:#ffd66b}}@keyframes hgBri{from{fill:#ffd66b}to{fill:#fff1a8}}
+@keyframes hgCo{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-58px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.hogar *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}.hogar .ve{fill:#ffd66b}}
 #bienv{position:fixed;inset:0;z-index:60;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}#bienv[hidden]{display:none}
 .bv{max-width:430px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 26px) 22px 32px}
 .bv .ilu{width:158px;display:block;margin:0 auto 6px}.bv h2{font-size:25px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;text-align:center}
@@ -504,11 +520,12 @@ body.enf .instala{display:none}
   <button data-v="nos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.2a5 5 0 0 1 6.5 4.8"/></svg>Nosotros</button>
 </div></nav>
 
+<div id="casaP" hidden><div class="bv"><svg class="hogar" viewBox="0 0 240 210" aria-hidden="true"><defs><linearGradient id="hgH" x1="0" x2="1"><stop offset=".5" stop-color="#0a84ff"/><stop offset=".5" stop-color="#ff6b57"/></linearGradient></defs><ellipse class="pi" cx="120" cy="190" rx="98" ry="9" fill="#dfeaf7"/><g class="ch"><rect x="153" y="56" width="18" height="34" rx="3" fill="#c9d6e6"/></g><g class="mu"><rect x="58" y="98" width="124" height="88" rx="6" fill="#fff" stroke="#c9d6e6" stroke-width="3"/><rect class="ve" x="72" y="114" width="24" height="22" rx="4"/><rect class="ve ve2" x="144" y="114" width="24" height="22" rx="4"/><rect x="107" y="138" width="27" height="48" rx="4" fill="#e9eef5"/><rect class="pu" x="107" y="138" width="27" height="48" rx="4" fill="#0a84ff"/><circle cx="128" cy="163" r="2.2" fill="#fff"/></g><path class="te" d="M46 104 L120 44 L194 104" fill="none" stroke="#0a6cff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(150 30)"><path class="co" d="M12 21C5 16 1.5 12.2 1.5 8.2 1.5 5 4 2.6 7 2.6c2 0 3.6 1 5 2.8 1.4-1.8 3-2.8 5-2.8 3 0 5.5 2.4 5.5 5.6 0 4-3.5 7.8-10.5 12.8z" fill="url(#hgH)" transform="scale(.9)"/><path class="co co2" d="M12 21C5 16 1.5 12.2 1.5 8.2 1.5 5 4 2.6 7 2.6c2 0 3.6 1 5 2.8 1.4-1.8 3-2.8 5-2.8 3 0 5.5 2.4 5.5 5.6 0 4-3.5 7.8-10.5 12.8z" fill="url(#hgH)" transform="scale(.7)"/></g></svg><h2>Su casa</h2><p class="cs">El primero que entra <b>inventa un PIN</b>. Su esposa o esposo escribe <b>el mismo</b> en su celular y quedan en la misma casa.</p><label for="cpPin" style="position:absolute;left:-9999px">PIN de su casa</label><input id="cpPin" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="12" placeholder="PIN de su casa (4 a 12 números)"><p class="bvh" style="margin:0 2px 16px">Anótenlo: es la llave para que los dos vean lo mismo.</p><p class="cpst" id="cpSt"></p><p class="bverr" id="cpErr" hidden></p><button class="pb go" id="cpGo" disabled>Entrar a la casa</button></div></div>
 <div id="bienv" hidden><div class="bv"><div id="bvIlu"></div><h2 id="bvT">Bienvenidos</h2><p id="bvS">Diez minutos al día en la Biblia, para los dos.</p>
 <label for="bvN">¿Cómo te llamas?</label><input id="bvN" maxlength="24" autocomplete="given-name" autocapitalize="words" placeholder="Tu nombre">
 <div class="bvl">Elige tu personaje</div><div class="bvg" id="bvG" role="group" aria-label="Personajes"></div>
 <div class="bvl">Sus hijos <span style="font-weight:500">(si tienen)</span></div><div id="bvH"></div><button type="button" class="bvadd" id="bvHadd">+ Agregar un hijo</button>
-<div id="bvPinB" hidden><label for="bvPin">PIN de su casa</label><input id="bvPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="El mismo en los dos celulares"><p class="bvh">El primero que entra lo inventa. Su pareja escribe el mismo PIN en su celular y quedan enlazados.</p></div>
+<p class="bvh" id="bvCasa" hidden style="margin:-4px 2px 18px;text-align:center"></p><div id="bvPinB" hidden><label for="bvPin">PIN de su casa</label><input id="bvPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="El mismo en los dos celulares"><p class="bvh">El primero que entra lo inventa. Su pareja escribe el mismo PIN en su celular y quedan enlazados.</p></div>
 <p class="bverr" id="bvErr" hidden></p>
 <button class="pb go" id="bvGo" disabled>Entrar</button><button class="bvx" id="bvX" hidden>Cancelar</button></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -974,14 +991,26 @@ function abrirPerfil(primera){const B=$("bienv"),inp=$("bvN"),g=$("bvG"),go=$("b
     const sx=(c,lab)=>{const b=document.createElement("button");b.type="button";b.className="sx "+c;b.setAttribute("aria-pressed",x.s===c);b.innerHTML=HZSVG;b.append(lab);b.onclick=()=>{x.s=c;filas()};return b};
     const del=document.createElement("button");del.type="button";del.className="hx";del.textContent="×";del.setAttribute("aria-label","Quitar");del.onclick=()=>{hs.splice(i,1);filas()};r.append(t,sx("o","niño"),sx("a","niña"),del);H.append(r)});$("bvHadd").hidden=hs.length>=10};
   $("bvHadd").onclick=()=>{hs.push({n:"",s:"o"});filas();const ii=H.querySelectorAll("input");ii[ii.length-1].focus()};filas();
-  const L=window.LFDB,pideP=!!(L&&!L.activo()),pin=$("bvPin"),err=$("bvErr");$("bvPinB").hidden=!pideP;err.hidden=true;
-  const chk=()=>{go.disabled=!inp.value.trim()||!sel||(pideP&&pin.value.trim().length<4)};pin.oninput=chk;g.textContent="";
+  const L=window.LFDB,pideP=!!(L&&!L.activo()),pin=$("bvPin"),err=$("bvErr");$("bvPinB").hidden=true;err.hidden=true;let R=null;
+  const chk=()=>{go.disabled=!inp.value.trim()||!sel||(pideP&&!R)};
+  const abreCasa=()=>{const C=$("casaP"),cp=$("cpPin"),cg=$("cpGo"),ce=$("cpErr"),cs=$("cpSt");C.classList.remove("sale","abre");cs.textContent="";ce.hidden=true;cp.value="";cg.disabled=true;cg.textContent="Entrar a la casa";C.hidden=false;
+    cp.oninput=()=>{cp.value=cp.value.replace(/\D/g,"");cg.disabled=cp.value.length<4};cp.onkeydown=e=>{if(e.key==="Enter"&&!cg.disabled)cg.click()};
+    cg.onclick=async()=>{const v=cp.value.trim();if(v.length<4)return;ce.hidden=true;cg.disabled=true;cg.textContent="Buscando su casa…";
+      try{R=await L.probar(v)}catch(x){R=null;ce.textContent="No se pudo conectar. Revisa el internet e intenta otra vez.";ce.hidden=false;cg.disabled=false;cg.textContent="Entrar a la casa";return}
+      const P=R.p||{},ya=["jm","lu"].filter(k=>P[k]).map(k=>P[k].n);
+      cs.textContent=R.nueva?"¡Casa nueva creada!":ya.length?"Encontramos su casa: ya está "+ya.join(" y ")+".":"Encontramos su casa.";C.classList.add("abre");cg.textContent=R.nueva?"Abriendo su casa nueva…":"Abriendo la puerta…";
+      if(R.h_&&R.h_.length&&!hs.some(x=>x.n.trim())){hs=R.h_.map(x=>({...x}));filas()}
+      $("bvCasa").hidden=false;$("bvCasa").innerHTML="";$("bvCasa").append(R.nueva?"Casa nueva · su pareja pondrá el mismo PIN · ":"Entrando a la casa de "+(ya.join(" y ")||"su familia")+" · ");{const a=document.createElement("span");a.textContent="Cambiar PIN";a.style.cssText="color:var(--blue);font-weight:600;cursor:pointer";$("bvCasa").append(a)}
+      if(!R.nueva&&ya.length===1&&!sel){const o=P.jm?"lu":"jm";const pick=o==="lu"?"m1":"h1";const b=g.querySelector('button[aria-label="'+AVN[pick]+'"]');if(b)b.click()}
+      chk();setTimeout(()=>{C.classList.add("sale");setTimeout(()=>{C.hidden=true;C.classList.remove("sale")},450)},1300)};
+    setTimeout(()=>cp.focus(),400)};
+  if(pideP){$("bvCasa").hidden=true;abreCasa();$("bvCasa").onclick=()=>{R=null;chk();abreCasa()}}pin.oninput=chk;g.textContent="";
   Object.keys(ILU.AV).forEach(id=>{const b=document.createElement("button");b.type="button";b.className=ILU.AV[id].w==="ella"?"m":"";b.setAttribute("aria-label",AVN[id]);b.setAttribute("aria-pressed",id===sel);b.innerHTML=ILU.av(id);
     b.onclick=()=>{sel=id;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));chk()};g.append(b)});
   inp.oninput=chk;chk();$("bvX").onclick=()=>{B.hidden=true};
   const malo=t=>{err.textContent=t;err.hidden=false;go.disabled=false;go.textContent=primera?"Entrar":"Guardar";err.scrollIntoView({block:"center"})};
   go.onclick=async()=>{const n=inp.value.trim().slice(0,24);if(!n||!sel)return;err.hidden=true;const lado=ILU.AV[sel].w==="el"?"jm":"lu",otro=lado==="jm"?"lu":"jm",mismo=a=>a&&String(a.n).trim().toLowerCase()===n.toLowerCase();
-    if(pideP){go.disabled=true;go.textContent="Buscando su casa…";let r;try{r=await L.probar(pin.value.trim())}catch(x){return malo("No se pudo conectar. Revisa el internet e intenta otra vez.")}
+    if(pideP){go.disabled=true;go.textContent="Entrando…";const r=R;if(!r)return malo("Primero pongan el PIN de su casa.");
       const P=r.p||{};if(P[lado]&&!mismo(P[lado]))return malo("En esta casa ya está "+P[lado].n+" como "+(lado==="jm"?"esposo":"esposa")+". Si eres tú, escribe el mismo nombre; si no, elige un personaje de "+(lado==="jm"?"mujer":"hombre")+".");
       if(P[otro]&&mismo(P[otro]))return malo(P[otro].n+" ya está en esta casa como "+(otro==="jm"?"esposo":"esposa")+". Elige el personaje de ese lado.");
       marcas._p=Object.assign({},P,marcas._p||{});if(r.h_&&r.h_.length&&!hs.some(x=>x.n.trim()))hs=r.h_;L.entrar(r)}
