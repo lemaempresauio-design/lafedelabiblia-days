@@ -391,7 +391,7 @@ body.enf .pnav .pb{min-height:50px;font-size:16px;font-weight:600;border-radius:
 .hijo{white-space:nowrap;font-weight:700}.hijo svg{width:.95em;height:.95em;vertical-align:-.12em;margin-left:3px}.hijo.o svg{fill:#0a84ff}.hijo.a svg{fill:#ff5c93}
 .bverr{background:#fff1ee;color:#c2321f;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.4;margin:0 0 14px}.bverr[hidden]{display:none}#bvPin{letter-spacing:.2em}#bvPin::placeholder{letter-spacing:0;font-weight:500;font-size:15px}#bvS[hidden]+label{margin-top:18px}.bv .bvx{display:block;margin:12px auto 0;border:0;background:none;color:var(--mute);font:600 14px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
 .enl{display:flex;gap:12px;align-items:center;background:#eef6ff;border-radius:20px;padding:14px 16px;margin:12px 0 0}.enl[hidden]{display:none}.enl .enli{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;overflow:hidden}.enl .enli svg{width:100%;height:100%;display:block}
-.enl b{display:block;font-size:15px;font-weight:700}.enl span{display:block;font-size:13.5px;color:#3a3a3c;line-height:1.4;margin-top:2px}.enl span strong{letter-spacing:.12em;color:var(--blue)}
+.enl b{display:block;font-size:15px;font-weight:700}.enl span{display:block;font-size:13.5px;color:#3a3a3c;line-height:1.4;margin-top:2px}.enl span strong{letter-spacing:.12em;color:var(--blue)}.enl .llave{display:inline-flex;align-items:center;gap:7px;margin-top:8px;background:#fff;border-radius:12px;padding:7px 12px;font-size:13px;font-weight:600;color:#3a3a3c}.enl .llave b{display:inline;font-size:19px;letter-spacing:.16em;color:var(--blue)}
 h1.sal{display:flex;align-items:center;justify-content:space-between;gap:12px}h1.sal #saludo{min-width:0}#yoAv{flex:none;width:46px;height:46px;border-radius:50%;border:0;padding:0;overflow:hidden;background:#eaf5ff;cursor:pointer}#yoAv svg{width:100%;height:100%;display:block}
 .view:not([hidden]){animation:vIn .24s ease}
 .steps.one .step:not([hidden]){animation:pIn .26s cubic-bezier(.2,.8,.2,1) both}
@@ -491,7 +491,7 @@ body.enf .instala{display:none}
       <div class="field"><label for="ini">Empezamos el</label><input type="date" id="ini"></div>
     </div>
     <div class="list"><div class="field"><label>Hijos</label><span id="hijosE" style="text-align:right;color:var(--mute)"></span></div></div>
-    <div class="list" id="casaL" hidden><div class="field"><label>Casa</label><span id="casaE" style="color:var(--mute);font-weight:600;text-align:right"></span></div></div>
+    <div class="list" id="casaL" hidden><div class="field"><label>Casa</label><span id="casaE" style="color:var(--mute);font-weight:600;text-align:right"></span></div><div class="field"><label>Llave de la casa (PIN)</label><span style="display:flex;align-items:center;gap:10px;justify-content:flex-end"><b id="casaPin" style="letter-spacing:.18em;font-size:17px">••••</b><button type="button" id="casaVer" style="border:0;background:var(--grp);color:var(--blue);font:700 13px inherit;font-family:inherit;border-radius:10px;padding:6px 10px;cursor:pointer">Ver</button></span></div></div>
     <button class="pb" id="pinBtn" style="width:100%;margin-top:12px;font-weight:600" hidden>Usar otro PIN de casa</button>
     <button class="pb" id="perfBtn" style="width:100%;margin-top:12px;font-weight:600">Cambiar nombres, personaje o hijos</button>
     <button class="pb" id="borrarBtn" style="width:100%;margin-top:12px;font-weight:600;color:#e5383b">Borrar todo y empezar de cero</button>
@@ -712,7 +712,8 @@ function aplicaPerfil(){YO=NOM(YOKEY);OTRO=NOM(YOKEY==="jm"?"lu":"jm");const a=P
   const at=(q,t)=>{const e=document.querySelector(q);if(e)e.setAttribute("aria-label",t)};at("#corazon svg","Corazón de "+NOM("jm")+" y "+NOM("lu"));at('.mitad[data-q="jm"]',"Reto como esposo, "+NOM("jm"));at('.mitad[data-q="lu"]',"Reto como esposa, "+NOM("lu"));
   try{const L=window.LFDB,ot=YOKEY==="jm"?"lu":"jm",tiene=!!(marcas._p&&marcas._p[ot]),e=$("enlace");
     if(L&&L.activo()){const pin=L.pin();$("casaL").hidden=false;$("pinBtn").hidden=false;$("casaE").textContent=tiene?"Enlazada con "+NOM(ot)+" ✓":"Esperando a tu "+(ot==="lu"?"esposa":"esposo");
-      e.hidden=tiene||!YOP;if(!tiene&&YOP){e.querySelector(".enli").innerHTML=ILU.av(ot==="lu"?"m1":"h1");$("enlT").textContent="Falta enlazar a tu "+(ot==="lu"?"esposa":"esposo");rich($("enlS"),"Que abra la app en su celular y escriba el PIN de la casa"+(pin?": **"+pin+"**":"")+". Así ven el mismo corazón.")}}
+      e.hidden=tiene||!YOP;if(!tiene&&YOP){e.querySelector(".enli").innerHTML=ILU.av(ot==="lu"?"m1":"h1");$("enlT").textContent="Falta enlazar a tu "+(ot==="lu"?"esposa":"esposo");rich($("enlS"),"Que abra la app en su celular y escriba esta llave de la casa. Así ven el mismo corazón.");if(pin){const k=document.createElement("span");k.className="llave";k.textContent="🔑 Llave (PIN): ";const b=document.createElement("b");b.textContent=pin;k.append(b);$("enlS").append(k)}}
+      let ver=false;const cp=$("casaPin");const pinta=()=>{cp.textContent=pin?(ver?pin:"•".repeat(pin.length)):"No guardada en este celular";$("casaVer").hidden=!pin;$("casaVer").textContent=ver?"Ocultar":"Ver"};$("casaVer").onclick=()=>{ver=!ver;pinta()};pinta()}
     else{e.hidden=true}}catch(x){}
   try{const he=$("hijosE");he.textContent="";const h=HIJOS();if(!h.length)he.textContent="Ninguno";else conHijos(he,h.map((x,i)=>"[[h"+i+"]]").join("  "))}catch(x){}
   try{window.drawGuia&&drawGuia()}catch(x){}
