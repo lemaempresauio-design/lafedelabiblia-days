@@ -459,6 +459,7 @@ body.enf .instala{display:none}
     <div class="list" id="casaL" hidden><div class="field"><label>Casa</label><span id="casaE" style="color:var(--mute);font-weight:600;text-align:right"></span></div></div>
     <button class="pb" id="pinBtn" style="width:100%;margin-top:12px;font-weight:600" hidden>Usar otro PIN de casa</button>
     <button class="pb" id="perfBtn" style="width:100%;margin-top:12px;font-weight:600">Cambiar nombres, personaje o hijos</button>
+    <button class="pb" id="borrarBtn" style="width:100%;margin-top:12px;font-weight:600;color:#e5383b">Borrar todo y empezar de cero</button>
     <h2>Recordatorio</h2>
     <div class="list">
       <div class="field"><label for="momento">Leemos</label><select id="momento"><option value="06:45">con el café de la mañana</option><option value="13:30">en la siesta de los niños</option><option value="20:30" selected>cuando los niños se duermen</option><option value="otra">a otra hora</option></select></div>
@@ -1181,6 +1182,7 @@ $("cClose").onclick=()=>{$("csheet").hidden=true;$("cin").className="sin cin";do
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("csheet").hidden)$("cClose").click()});
 $("yoAv").onclick=()=>abrirPerfil(false);$("perfBtn").onclick=()=>abrirPerfil(false);
 aplicaPerfil();if(YOP&&!(window.LFDB&&!LFDB.activo()))perfilOk();else abrirPerfil(true);
+$("borrarBtn").onclick=()=>{if(confirm("¿Borrar todo en este celular? Se borran tu nombre, personaje, hijos, PIN y marcas, y la app empieza de cero.")){try{Object.keys(localStorage).filter(k=>k.startsWith("lfdb")).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}};
 $("pinBtn").onclick=()=>{if(confirm("¿Usar otro PIN? Este celular dejará la casa actual y te pedirá el PIN nuevo.")){try{localStorage.removeItem("lfdb-yo");localStorage.removeItem("lfdb-marcas")}catch(e){}window.cambiarUsuario&&cambiarUsuario()}};
 drawCons();try{drawHoyReto()}catch(e){}try{drawCab()}catch(e){}
 
