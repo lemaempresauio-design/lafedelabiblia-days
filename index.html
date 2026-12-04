@@ -267,7 +267,7 @@ select,input[type=date]{font:16px "Plus Jakarta Sans",-apple-system,system-ui,sa
 .steps,.pnav,.enftop{display:none}
 body.enf .steps{display:block;margin-top:18px}body.enf .enftop{display:flex}
 body.enf .bar,body.enf .tabs,body.enf #v-hoy>.date,body.enf #v-hoy>h1,body.enf .read,body.enf .mos{display:none}
-.enftop{position:sticky;top:0;z-index:4;align-items:center;gap:12px;margin:0 -18px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 10px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.enftop{position:sticky;top:0;z-index:20;align-items:center;gap:12px;margin:0 -18px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 10px;background:#fff;box-shadow:0 1px 0 var(--sep)}
 #enfX{width:38px;height:38px;border-radius:50%;border:0;background:var(--grp);color:var(--ink);font-size:16px;cursor:pointer;flex:none}
 .segs{flex:1;display:flex;gap:5px}.segs i{flex:1;height:6px;border-radius:3px;background:var(--sep)}.segs i.on{background:var(--sc,var(--blue))}
 #segN{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
@@ -350,14 +350,18 @@ body.enf .pnav .pb{min-height:50px;font-size:16px;font-weight:600;border-radius:
 .bv input{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--grp);padding:0 15px;font:600 17px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;color:var(--ink);margin:0 0 18px;-webkit-user-select:text;user-select:text}
 .bvg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 0 20px}.bvg button{border:0;padding:0;border-radius:18px;background:#eaf5ff;aspect-ratio:1/1.08;overflow:hidden;cursor:pointer;outline:3px solid transparent;outline-offset:-3px;transition:transform .15s,outline-color .15s}
 .bvg button.m{background:#fff0f5}.bvg button svg{width:100%;height:100%;display:block}.bvg button[aria-pressed=true]{outline-color:var(--blue);transform:scale(1.04)}.bvg button.m[aria-pressed=true]{outline-color:#ff5c93}
-.bv .pb.go{width:100%;min-height:50px;margin:0;font-weight:600}.bv .bvx[hidden]{display:none}.bv .bvh{color:var(--mute);font-size:12.5px;line-height:1.4;margin:-10px 2px 18px}.bverr{background:#fff1ee;color:#c2321f;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.4;margin:0 0 14px}.bverr[hidden]{display:none}#bvPin{letter-spacing:.2em}#bvPin::placeholder{letter-spacing:0;font-weight:500;font-size:15px}#bvS[hidden]+label{margin-top:18px}.bv .bvx{display:block;margin:12px auto 0;border:0;background:none;color:var(--mute);font:600 14px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
+.bv .pb.go{width:100%;min-height:50px;margin:0;font-weight:600}.bv .bvx[hidden]{display:none}.bv .bvh{color:var(--mute);font-size:12.5px;line-height:1.4;margin:-10px 2px 18px}.hrow{display:flex;gap:7px;align-items:center;margin:0 0 8px}.hrow input{flex:1;min-width:0;margin:0;min-height:46px}.hrow .sx{flex:none;display:flex;align-items:center;gap:5px;min-height:46px;padding:0 10px;border:0;border-radius:13px;background:var(--grp);color:var(--mute);font:600 13px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
+.hrow .sx svg{width:15px;height:15px;fill:#c7c7cc}.hrow .sx.o[aria-pressed=true]{background:#e3f0ff;color:#0a6cff}.hrow .sx.o[aria-pressed=true] svg{fill:#0a84ff}.hrow .sx.a[aria-pressed=true]{background:#ffe6ef;color:#e0306e}.hrow .sx.a[aria-pressed=true] svg{fill:#ff5c93}
+.hrow .hx{flex:none;width:34px;height:46px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}.bvadd{display:block;border:0;background:none;color:var(--blue);font:600 15px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;padding:4px 2px 20px;cursor:pointer}.bvadd[hidden]{display:none}
+.hijo{white-space:nowrap;font-weight:700}.hijo svg{width:.95em;height:.95em;vertical-align:-.12em;margin-left:3px}.hijo.o svg{fill:#0a84ff}.hijo.a svg{fill:#ff5c93}
+.bverr{background:#fff1ee;color:#c2321f;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.4;margin:0 0 14px}.bverr[hidden]{display:none}#bvPin{letter-spacing:.2em}#bvPin::placeholder{letter-spacing:0;font-weight:500;font-size:15px}#bvS[hidden]+label{margin-top:18px}.bv .bvx{display:block;margin:12px auto 0;border:0;background:none;color:var(--mute);font:600 14px "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;cursor:pointer}
 .enl{display:flex;gap:12px;align-items:center;background:#eef6ff;border-radius:20px;padding:14px 16px;margin:12px 0 0}.enl[hidden]{display:none}.enl .enli{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;overflow:hidden}.enl .enli svg{width:100%;height:100%;display:block}
 .enl b{display:block;font-size:15px;font-weight:700}.enl span{display:block;font-size:13.5px;color:#3a3a3c;line-height:1.4;margin-top:2px}.enl span strong{letter-spacing:.12em;color:var(--blue)}
 h1.sal{display:flex;align-items:center;justify-content:space-between;gap:12px}h1.sal #saludo{min-width:0}#yoAv{flex:none;width:46px;height:46px;border-radius:50%;border:0;padding:0;overflow:hidden;background:#eaf5ff;cursor:pointer}#yoAv svg{width:100%;height:100%;display:block}
 .view:not([hidden]){animation:vIn .24s ease}
 .steps.one .step:not([hidden]){animation:pIn .26s cubic-bezier(.2,.8,.2,1) both}
 .sheet:not([hidden]){animation:sUp .32s cubic-bezier(.2,.8,.2,1) both}
-body.enf .enftop{animation:vIn .2s ease both}
+body.enf .enftop{animation:vIn .2s ease}
 .segs i{transition:background .3s ease}
 }
 @keyframes vIn{from{opacity:0;transform:translateY(8px)}}
@@ -451,12 +455,13 @@ body.enf .instala{display:none}
       <div class="field"><label for="plan">Plan</label><select id="plan"><option value="temas">Un tema al día · 4 pasajes cortos</option></select></div>
       <div class="field"><label for="ini">Empezamos el</label><input type="date" id="ini"></div>
     </div>
+    <div class="list"><div class="field"><label>Hijos</label><span id="hijosE" style="text-align:right;color:var(--mute)"></span></div></div>
     <div class="list" id="casaL" hidden><div class="field"><label>Casa</label><span id="casaE" style="color:var(--mute);font-weight:600;text-align:right"></span></div></div>
     <button class="pb" id="pinBtn" style="width:100%;margin-top:12px;font-weight:600" hidden>Usar otro PIN de casa</button>
-    <button class="pb" id="perfBtn" style="width:100%;margin-top:12px;font-weight:600">Cambiar mi nombre o mi personaje</button>
+    <button class="pb" id="perfBtn" style="width:100%;margin-top:12px;font-weight:600">Cambiar nombres, personaje o hijos</button>
     <h2>Recordatorio</h2>
     <div class="list">
-      <div class="field"><label for="momento">Leemos</label><select id="momento"><option value="06:45">con el café de la mañana</option><option value="13:30">en la siesta de Salvador</option><option value="20:30" selected>cuando los niños se duermen</option><option value="otra">a otra hora</option></select></div>
+      <div class="field"><label for="momento">Leemos</label><select id="momento"><option value="06:45">con el café de la mañana</option><option value="13:30">en la siesta de los niños</option><option value="20:30" selected>cuando los niños se duermen</option><option value="otra">a otra hora</option></select></div>
       <div class="field" id="horaF" hidden><label for="hora">Hora</label><input type="time" id="hora" value="20:30"></div>
     </div>
     <button class="pb go recbtn" id="recBtn">Agregar recordatorio al iPhone</button>
@@ -501,6 +506,7 @@ body.enf .instala{display:none}
 <div id="bienv" hidden><div class="bv"><div id="bvIlu"></div><h2 id="bvT">Bienvenidos</h2><p id="bvS">Diez minutos al día en la Biblia, para los dos.</p>
 <label for="bvN">¿Cómo te llamas?</label><input id="bvN" maxlength="24" autocomplete="given-name" autocapitalize="words" placeholder="Tu nombre">
 <div class="bvl">Elige tu personaje</div><div class="bvg" id="bvG" role="group" aria-label="Personajes"></div>
+<div class="bvl">Sus hijos <span style="font-weight:500">(si tienen)</span></div><div id="bvH"></div><button type="button" class="bvadd" id="bvHadd">+ Agregar un hijo</button>
 <div id="bvPinB" hidden><label for="bvPin">PIN de su casa</label><input id="bvPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="El mismo en los dos celulares"><p class="bvh">El primero que entra lo inventa. Su pareja escribe el mismo PIN en su celular y quedan enlazados.</p></div>
 <p class="bverr" id="bvErr" hidden></p>
 <button class="pb go" id="bvGo" disabled>Entrar</button><button class="bvx" id="bvX" hidden>Cancelar</button></div></div>
@@ -533,7 +539,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 let fs=null;const ini=async()=>{if(!fs){firebase.initializeApp(cfg);fs=firebase.firestore();try{await Promise.race([fs.enablePersistence({synchronizeTabs:true}),new Promise(r=>setTimeout(r,3000))])}catch(e){}}return fs};
 window.LFDB=cfg?{activo:()=>!!st.casa,pin:()=>st.pin||"",
   probar:async pin=>{const h=await hex(pin),tope=new Promise((_,r)=>setTimeout(()=>r(new Error("tiempo")),15000));const f=await Promise.race([ini(),tope]);const s=await Promise.race([f.doc("casas/"+h+"/casa/marcas").get({source:"server"}),tope]);
-    const v=s.exists?s.data():{},p={};for(const k of ["jm","lu"]){const x=v._p&&v._p[k];if(x&&typeof x.n==="string")p[k]={n:x.n,av:x.av}}return{h,pin,p,nueva:!s.exists}},
+    const v=s.exists?s.data():{},p={};for(const k of ["jm","lu"]){const x=v._p&&v._p[k];if(x&&typeof x.n==="string")p[k]={n:x.n,av:x.av}}const h_=Array.isArray(v._h)?v._h.filter(x=>x&&typeof x.n==="string").map(x=>({n:x.n,s:x.s==="a"?"a":"o"})):[];return{h,pin,p,h_,nueva:!s.exists}},
   entrar:r=>{st={casa:r.h,pin:r.pin};try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}listo()}}:null;
 const db=async()=>{await lista;if(!cfg||!st.casa)return null;await ini();
   const R="casas/"+st.casa+"/";return{doc:p=>fs.doc(R+p),collection:p=>fs.collection(R+p)}};
@@ -656,8 +662,10 @@ const refs=d=>d.p.map(ref).join(" · ");
 let mListo=false,marcas={jm:{},lu:{}};try{const m=JSON.parse(localStorage.getItem("lfdb-marcas")||"null");if(m&&m.jm&&m.lu)marcas=m}catch(e){}
 const YOK=()=>YOKEY;
 const PF=k=>(marcas._p&&marcas._p[k])||(YOP&&YOP.k===k?YOP:null)||null;
+const HIJOS=()=>Array.isArray(marcas._h)?marcas._h:[];
+const hijosTxt=()=>{const h=HIJOS();if(!h.length)return "los niños de su familia";const t=h.map((x,i)=>"[[h"+i+"]]");return t.length===1?t[0]:t.slice(0,-1).join(", ")+" y "+t[t.length-1]};
 const NOM=k=>{const p=PF(k);return (p&&p.n)||(k==="jm"?"Esposo":"Esposa")};
-const pn=t=>String(t).replace(/José María/g,()=>{const p=PF("jm");return (p&&p.n)||"tu esposo"}).replace(/Lourdes/g,()=>{const p=PF("lu");return (p&&p.n)||"tu esposa"});
+const pn=t=>String(t).replace(/Por nombre: \*\*César, Eva y Salvador\*\*/g,()=>HIJOS().length?"Por nombre: **César, Eva y Salvador**":"Por **los niños** de su familia y de su iglesia").replace(/César, Eva y Salvador/g,hijosTxt).replace(/José María/g,()=>{const p=PF("jm");return (p&&p.n)||"tu esposo"}).replace(/Lourdes/g,()=>{const p=PF("lu");return (p&&p.n)||"tu esposa"});
 function aplicaPerfil(){YO=NOM(YOKEY);OTRO=NOM(YOKEY==="jm"?"lu":"jm");const a=PF("jm"),b=PF("lu");try{ILU.set(a&&a.av,b&&b.av)}catch(e){}
   const tx=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};tx("lgMe",NOM("jm"));tx("lgOt",NOM("lu"));tx("kJ",NOM("jm"));tx("kL",NOM("lu"));tx("nosD",NOM("jm")+" y "+NOM("lu"));
   const hzT=(id,n,x)=>{const e=document.getElementById(id);if(!e)return;e.textContent="";const c=n.lastIndexOf(" "),p=n.length>8&&c>0?[n.slice(0,c),n.slice(c+1)]:[n],lg=Math.max(...p.map(t=>t.length));e.style.fontSize=lg>10?"11px":"";
@@ -667,6 +675,8 @@ function aplicaPerfil(){YO=NOM(YOKEY);OTRO=NOM(YOKEY==="jm"?"lu":"jm");const a=P
     if(L&&L.activo()){const pin=L.pin();$("casaL").hidden=false;$("pinBtn").hidden=false;$("casaE").textContent=tiene?"Enlazada con "+NOM(ot)+" ✓":"Esperando a tu "+(ot==="lu"?"esposa":"esposo");
       e.hidden=tiene||!YOP;if(!tiene&&YOP){e.querySelector(".enli").innerHTML=ILU.av(ot==="lu"?"m1":"h1");$("enlT").textContent="Falta enlazar a tu "+(ot==="lu"?"esposa":"esposo");rich($("enlS"),"Que abra la app en su celular y escriba el PIN de la casa"+(pin?": **"+pin+"**":"")+". Así ven el mismo corazón.")}}
     else{e.hidden=true}}catch(x){}
+  try{const he=$("hijosE");he.textContent="";const h=HIJOS();if(!h.length)he.textContent="Ninguno";else conHijos(he,h.map((x,i)=>"[[h"+i+"]]").join("  "))}catch(x){}
+  try{window.drawGuia&&drawGuia()}catch(x){}
   try{const y=document.getElementById("yoAv");if(y)y.innerHTML=ILU.av((PF(YOKEY)||{}).av||(YOKEY==="jm"?"h1":"m1"))}catch(e){}}
 function repinta(){aplicaPerfil();try{drawCab()}catch(e){}try{drawCons()}catch(e){}try{drawCorazon()}catch(e){}try{render()}catch(e){}}
 const md=k=>(marcas[k]&&marcas[k][casa.plan])||{};
@@ -771,7 +781,9 @@ const keyOf=()=>casa.plan+"-"+cur;
 const clean=v=>{if(!v||typeof v!=="object")return null;const S=x=>typeof x==="string"?x.slice(0,600):"";const A=x=>Array.isArray(x)?x.map(S).filter(Boolean).slice(0,4):[];const cfv=v.conf&&typeof v.conf==="object"?{cap:Number.isInteger(v.conf.cap)&&v.conf.cap>=1&&v.conf.cap<=32?v.conf.cap:0,nota:S(v.conf.nota)}:null;const rt=v.reto&&typeof v.reto==="object"&&["contar","elegir","vf","palabra"].includes(v.reto.tipo)?{tipo:v.reto.tipo,pide:S(v.reto.pide),frase:S(v.reto.frase).slice(0,220),correctas:Array.isArray(v.reto.correctas)?v.reto.correctas.map(x=>String(x).toLowerCase().replace(/[^a-záéíóúüñ]/g,"")).filter(Boolean).slice(0,3):[],busca:S(v.reto.busca).slice(0,60),opciones:A(v.reto.opciones).slice(0,3),respuesta:v.reto.tipo==="vf"?!!v.reto.respuesta:(Number.isInteger(v.reto.respuesta)?v.reto.respuesta:-1),porque:S(v.reto.porque)}:null;
 const o={reto:rt&&rt.pide&&rt.porque&&(rt.tipo!=="elegir"||rt.opciones.length>=2)&&(rt.tipo!=="palabra"||(rt.frase&&rt.correctas.length))?rt:null,conf:cfv,clave:Number.isInteger(v.clave)&&v.clave>0&&v.clave<200?v.clave:0,entiende:S(v.entiende),ideas:A(v.ideas),preguntas:A(v.preguntas),vive:S(v.vive),ora:S(v.ora)};return o.entiende&&o.preguntas.length?o:null};
 let curStudy=null,genBusy=false,autoTried={};
-const parr=(el,t)=>{el.textContent="";String(t||"").split(/\n\s*\n/).forEach(x=>{if(!x.trim())return;const q=document.createElement("p");rich(q,x.trim());el.append(q)})};const rich=(el,t)=>{el.textContent="";pn(t||"").split("**").forEach((p,i)=>{if(!p)return;if(i%2){const b=document.createElement("strong");b.textContent=p;el.append(b)}else el.append(document.createTextNode(p))})};
+const parr=(el,t)=>{el.textContent="";String(t||"").split(/\n\s*\n/).forEach(x=>{if(!x.trim())return;const q=document.createElement("p");rich(q,x.trim());el.append(q)})};const HZSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 1.5 12.2 1.5 8.2 1.5 5 4 2.6 7 2.6c2 0 3.6 1 5 2.8 1.4-1.8 3-2.8 5-2.8 3 0 5.5 2.4 5.5 5.6 0 4-3.5 7.8-10.5 12.8z"/></svg>';
+const conHijos=(par,txt)=>{String(txt).split(/(\[\[h\d+\]\])/).forEach(z=>{const m=/^\[\[h(\d+)\]\]$/.exec(z);if(m){const x=HIJOS()[+m[1]];if(!x)return;const sp=document.createElement("span");sp.className="hijo "+(x.s==="a"?"a":"o");sp.textContent=x.n;sp.insertAdjacentHTML("beforeend",HZSVG);par.append(sp)}else if(z)par.append(document.createTextNode(z))})};
+const rich=(el,t)=>{el.textContent="";pn(t||"").split("**").forEach((p,i)=>{if(!p)return;if(i%2){const b=document.createElement("strong");conHijos(b,p);el.append(b)}else conHijos(el,p)})};
 const plain=t=>String(t||"").replace(/\*\*/g,"");
 const RT=(()=>{try{return JSON.parse(localStorage.getItem("lfdb-retos")||"{}")}catch(e){return{}}})();
 const saveRT=()=>{try{localStorage.setItem("lfdb-retos",JSON.stringify(RT))}catch(e){}};
@@ -955,6 +967,12 @@ const AVN={h1:"Hombre con barba",h2:"Hombre sin barba",h3:"Hombre moreno con bar
 function abrirPerfil(primera){const B=$("bienv"),inp=$("bvN"),g=$("bvG"),go=$("bvGo");let sel=YOP?YOP.av:null;
   if(primera&&!YOP){try{const w=JSON.parse(localStorage.getItem("lfdb-web")||"{}");if(w.q==="jm"){inp.value="José María";sel="h1"}else if(w.q==="lu"){inp.value="Lourdes";sel="m1"}}catch(e){}}else if(YOP)inp.value=YOP.n;
   $("bvIlu").innerHTML=ILU("abrazo","#eef6ff");$("bvT").textContent=primera?"Bienvenidos":"Tu nombre y tu personaje";$("bvS").hidden=!primera;go.textContent=primera?"Entrar":"Guardar";$("bvX").hidden=primera;
+  let hs=HIJOS().map(x=>({...x}));const H=$("bvH");
+  try{if(primera&&!Array.isArray(marcas._h)&&JSON.parse(localStorage.getItem("lfdb-web")||"{}").q&&/^(José María|Lourdes)$/.test(inp.value))hs=[{n:"César",s:"o"},{n:"Eva",s:"a"},{n:"Salvador",s:"o"}]}catch(e){}
+  const filas=()=>{H.textContent="";hs.forEach((x,i)=>{const r=document.createElement("div");r.className="hrow";const t=document.createElement("input");t.value=x.n;t.placeholder="Nombre";t.maxLength=20;t.setAttribute("autocapitalize","words");t.setAttribute("aria-label","Nombre del hijo "+(i+1));t.oninput=()=>{x.n=t.value};
+    const sx=(c,lab)=>{const b=document.createElement("button");b.type="button";b.className="sx "+c;b.setAttribute("aria-pressed",x.s===c);b.innerHTML=HZSVG;b.append(lab);b.onclick=()=>{x.s=c;filas()};return b};
+    const del=document.createElement("button");del.type="button";del.className="hx";del.textContent="×";del.setAttribute("aria-label","Quitar");del.onclick=()=>{hs.splice(i,1);filas()};r.append(t,sx("o","niño"),sx("a","niña"),del);H.append(r)});$("bvHadd").hidden=hs.length>=10};
+  $("bvHadd").onclick=()=>{hs.push({n:"",s:"o"});filas();const ii=H.querySelectorAll("input");ii[ii.length-1].focus()};filas();
   const L=window.LFDB,pideP=!!(L&&!L.activo()),pin=$("bvPin"),err=$("bvErr");$("bvPinB").hidden=!pideP;err.hidden=true;
   const chk=()=>{go.disabled=!inp.value.trim()||!sel||(pideP&&pin.value.trim().length<4)};pin.oninput=chk;g.textContent="";
   Object.keys(ILU.AV).forEach(id=>{const b=document.createElement("button");b.type="button";b.className=ILU.AV[id].w==="ella"?"m":"";b.setAttribute("aria-label",AVN[id]);b.setAttribute("aria-pressed",id===sel);b.innerHTML=ILU.av(id);
@@ -965,10 +983,10 @@ function abrirPerfil(primera){const B=$("bienv"),inp=$("bvN"),g=$("bvG"),go=$("b
     if(pideP){go.disabled=true;go.textContent="Buscando su casa…";let r;try{r=await L.probar(pin.value.trim())}catch(x){return malo("No se pudo conectar. Revisa el internet e intenta otra vez.")}
       const P=r.p||{};if(P[lado]&&!mismo(P[lado]))return malo("En esta casa ya está "+P[lado].n+" como "+(lado==="jm"?"esposo":"esposa")+". Si eres tú, escribe el mismo nombre; si no, elige un personaje de "+(lado==="jm"?"mujer":"hombre")+".");
       if(P[otro]&&mismo(P[otro]))return malo(P[otro].n+" ya está en esta casa como "+(otro==="jm"?"esposo":"esposa")+". Elige el personaje de ese lado.");
-      marcas._p=Object.assign({},P,marcas._p||{});L.entrar(r)}
+      marcas._p=Object.assign({},P,marcas._p||{});if(r.h_&&r.h_.length&&!hs.some(x=>x.n.trim()))hs=r.h_;L.entrar(r)}
     else if(!primera&&marcas._p&&marcas._p[otro]&&mismo(marcas._p[otro]))return malo(n+" ya es tu pareja en esta casa. Elige el personaje de tu lado.");
     YOKEY=ILU.AV[sel].w==="el"?"jm":"lu";YOP={k:YOKEY,n,av:sel};try{localStorage.setItem("lfdb-yo",JSON.stringify(YOP))}catch(e){}
-    marcas._p=marcas._p||{};marcas._p[YOKEY]={n,av:sel};try{localStorage.setItem("lfdb-marcas",JSON.stringify(marcas))}catch(e){}if(db&&mListo)saveMarcas();B.hidden=true;repinta();perfilOk()};
+    marcas._p=marcas._p||{};marcas._p[YOKEY]={n,av:sel};marcas._h=hs.filter(x=>x.n.trim()).map(x=>({n:x.n.trim().slice(0,20),s:x.s==="a"?"a":"o"}));try{localStorage.setItem("lfdb-marcas",JSON.stringify(marcas))}catch(e){}if(db&&mListo)saveMarcas();B.hidden=true;repinta();perfilOk()};
   B.hidden=false;B.scrollTop=0}
 (async()=>{
   try{sample=await window.claude?.use("sample")}catch(e){}
@@ -985,7 +1003,9 @@ function abrirPerfil(primera){const B=$("bienv"),inp=$("bvN"),g=$("bvG"),go=$("b
   const resolveNames=async()=>{try{const ids=[meId,...Object.keys(others)];const ps=await user.profiles(ids);ids.forEach(id=>{const n=ps[id]&&ps[id].name;if(n)names[id]=n.split(" ")[0]})}catch(e){}render()};
   const oS=(r,f,e)=>window.LFDB?r.onSnapshot({includeMetadataChanges:true},f,e):r.onSnapshot(f,e);
   oS(db.doc("casa/ajustes"),s=>{if(s.exists){const v=s.data();if(v.plan&&PLANS[v.plan])casa.plan=v.plan;if(typeof v.inicio==="string"&&/^\d{4}-\d\d-\d\d$/.test(v.inicio))casa.inicio=v.inicio;saveLocal();render()}else if(!s.metadata.fromCache){saveCasa()}},()=>{});
-  let mFirst=true;oS(db.doc("casa/marcas"),s=>{if(s.metadata.fromCache&&!s.exists)return;const v=s.exists?s.data():{};const nm={jm:{},lu:{}};let changed=false;{const vp=v._p&&typeof v._p==="object"?v._p:{},lp=marcas._p||{};nm._p={};for(const k of ["jm","lu"]){const r=vp[k];if(r&&typeof r.n==="string"&&r.n.trim()&&ILU.AV[r.av])nm._p[k]={n:r.n.trim().slice(0,24),av:r.av};
+  let mFirst=true;oS(db.doc("casa/marcas"),s=>{if(s.metadata.fromCache&&!s.exists)return;const v=s.exists?s.data():{};const nm={jm:{},lu:{}};let changed=false;{const vp=v._p&&typeof v._p==="object"?v._p:{},lp=marcas._p||{};{const vh=Array.isArray(v._h)?v._h.filter(x=>x&&typeof x.n==="string"&&x.n.trim()).slice(0,10).map(x=>({n:x.n.trim().slice(0,20),s:x.s==="a"?"a":"o"})):null;
+      if(vh&&vh.length)nm._h=vh;else if(mFirst&&HIJOS().length){nm._h=HIJOS();changed=true}else if(vh)nm._h=[]}
+      nm._p={};for(const k of ["jm","lu"]){const r=vp[k];if(r&&typeof r.n==="string"&&r.n.trim()&&ILU.AV[r.av])nm._p[k]={n:r.n.trim().slice(0,24),av:r.av};
       if(mFirst&&lp[k]&&(k===YOKEY||!nm._p[k])){const o=nm._p[k];if(!o||o.n!==lp[k].n||o.av!==lp[k].av){nm._p[k]=lp[k];changed=true}}}}
     for(const k of ["jm","lu"]){const r=v[k]&&typeof v[k]==="object"?v[k]:{};for(const p in r){if(!PLANS[p]||typeof r[p]!=="object")continue;nm[k][p]={};for(const i in r[p])if(/^\d+$/.test(i)&&typeof r[p][i]==="string")nm[k][p][i]=r[p][i]}
       if(mFirst)for(const p in marcas[k]||{})for(const i in marcas[k][p]){nm[k][p]=nm[k][p]||{};if(!nm[k][p][i]){nm[k][p][i]=marcas[k][p][i];changed=true}}}
