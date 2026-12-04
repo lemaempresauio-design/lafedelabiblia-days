@@ -268,8 +268,28 @@ body.enf .pnav .pdots{display:none}body.enf .pnav .pb{min-height:54px;font-size:
 .step .marks{margin-top:26px}.step .mkt{font-size:20px;margin-bottom:10px}.step .mk{min-height:60px;font-size:17px}
 .modo{display:grid;grid-template-columns:1fr 1fr;background:#ead9f7;border-radius:13px;padding:3px;margin-bottom:14px}.timer .modo button{margin:0;min-height:40px;padding:0;background:transparent;color:#7a3ca5;border-radius:10px;font-size:16px}.timer .modo button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}.timer .modo button:disabled{opacity:.5}
 .marks.pide .mkr{animation:pide .5s ease 2}@keyframes pide{50%{transform:scale(1.04)}}.marks .toca{display:none;color:var(--coral);font-weight:700;font-size:15px;margin-top:8px}.marks.pide .toca{display:block}
+
+html{-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior-y:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior-y:none}
+textarea,input{-webkit-user-select:text;user-select:text}
+button,.pill,summary{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+@media(prefers-reduced-motion:no-preference){
+button{transition:transform .12s ease,opacity .12s ease}
+button:active:not(:disabled){transform:scale(.97);opacity:.82}
+.tabs button:active{transform:scale(.92)}
+.view:not([hidden]){animation:vIn .24s ease both}
+.steps.one .step:not([hidden]){animation:pIn .26s cubic-bezier(.2,.8,.2,1) both}
+.sheet:not([hidden]){animation:sUp .32s cubic-bezier(.2,.8,.2,1) both}
+body.enf .enftop{animation:vIn .2s ease both}
+.segs i{transition:background .3s ease}
+}
+@keyframes vIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes pIn{from{opacity:0;transform:translateX(26px)}}
+@keyframes sUp{from{transform:translateY(100%)}}
+.instala{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:14px 16px;border-radius:20px;background:#eef6ff}.instala img{width:44px;height:44px;border-radius:11px;flex:none}.instala b{display:block;font-size:16px}.instala span{display:block;font-size:14px;color:#3a3a3c;line-height:1.4;margin-top:2px}.instala button{border:0;background:none;color:var(--mute);font-size:18px;min-width:36px;min-height:36px;margin:-6px -8px 0 0;cursor:pointer}
+body.enf .instala{display:none}
 </style>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icono-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="lafedelabiblia"><meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icono-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="lafedelabiblia"><meta name="theme-color" content="#ffffff">
 </head>
 <body>
 <div class="app">
@@ -428,6 +448,13 @@ const tts="speechSynthesis" in window?{onState:f=>cb=f,stop:()=>{speechSynthesis
     u.onstart=()=>cb({state:"speaking"});u.onend=u.onerror=()=>{cb({state:"idle"});res()};speechSynthesis.speak(u)})}:null;
 window.claude={use:async n=>{if(n==="user")return user;if(n==="db")return db();if(n==="tts")return tts;return null}};
 window.cambiarUsuario=()=>{localStorage.removeItem(K);location.reload()};
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+const enApp=window.navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+if(!enApp&&/iphone|ipad|ipod|android/i.test(navigator.userAgent))lista.then(()=>{try{if(localStorage.getItem("lfdb-instala"))return;const h=document.getElementById("v-hoy"),c=document.createElement("div");c.className="instala";
+  const im=document.createElement("img");im.src="icono-180.png";im.alt="";const t=document.createElement("div");t.style.flex="1";const b=document.createElement("b");b.textContent="Guárdala como app";const sp=document.createElement("span");
+  sp.textContent=/android/i.test(navigator.userAgent)?"Toca ⋮ arriba y luego «Agregar a pantalla principal». Se abre sin la barra del navegador.":"Toca ••• abajo, luego Compartir y «Agregar a pantalla de inicio». Se abre sin la barra de Safari.";
+  const x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","Cerrar");x.onclick=()=>{c.remove();try{localStorage.setItem("lfdb-instala","1")}catch(e){}};t.append(b,sp);c.append(im,t,x);
+  const est=document.getElementById("hoyEst");est?est.after(c):h.append(c)}catch(e){}});
 })();
 </script>
 <script>
