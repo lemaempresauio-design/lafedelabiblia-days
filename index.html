@@ -734,7 +734,7 @@ const CONS=[{"t": "Al despertar","s": "El primer abrazo del día","c": "#ff9f0a"
 const consHoy=()=>Math.floor(calDay()/7)%CONS.length;
 /* Muñequitos de José María y Lourdes, dibujados con código (sin IA) */
 const ILU=(()=>{
-const SK="#f3c9a4",SK2="#e8b48c",HE="#3a2a22",HA="#ecc56a",CE="#2a2a2e",CA="#ff6b57",BL="#ff8fa3";
+const SK="#f3c9a4",SK2="#e8b48c",HE="#3a2a22",HA="#cf9f58",CE="#2a2a2e",CA="#ff6b57",BL="#ff8fa3";
 const hz=(x,y,s,c,o)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 9 C-7 4,-10 0,-9-4 C-8-8,-3-9,0-5 C3-9,8-8,9-4 C10 0,7 4,0 9Z" fill="${c}" opacity="${o||1}"/>`;
 const star=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-6 L1.5-1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5-1.5Z" fill="#ffd23f"/>`;
 function ojos(cx,tipo){
@@ -746,9 +746,9 @@ function ojos(cx,tipo){
 }
 function cabeza(cx,who,o){
   const t=o.tilt||0,boca=o.boca==="o"?`<ellipse cx="${cx}" cy="84" rx="3" ry="3.6" fill="#b3473a"/>`:`<path d="M${cx-6} 82 Q${cx} ${o.ojos==="brillo"||o.ojos==="corazon"?90:88} ${cx+6} 82" stroke="#b3473a" stroke-width="2.4" fill="${o.ojos==="brillo"||o.ojos==="corazon"?"#fff":"none"}" stroke-linecap="round"/>`;
-  const pelo=who==="el"?`<path d="M${cx-29} 66 Q${cx-33} 82 ${cx-27} 90 L${cx-21} 70Z M${cx+29} 66 Q${cx+33} 82 ${cx+27} 90 L${cx+21} 70Z" fill="${HE}"/><path d="M${cx-28} 76 Q${cx-32} 40 ${cx-2} 38 Q${cx+32} 37 ${cx+28} 76 Q${cx+25} 57 ${cx+13} 51 Q${cx+3} 47 ${cx-1} 53 Q${cx-7} 47 ${cx-16} 51 Q${cx-26} 57 ${cx-28} 76Z" fill="${HE}"/><path d="M${cx-8} 44 Q${cx-18} 47 ${cx-22} 56 M${cx+6} 43 Q${cx+17} 46 ${cx+21} 55" stroke="#5a4334" stroke-width="2" fill="none" stroke-linecap="round"/>`
-    :`<path d="M${cx-27} 68 Q${cx-24} 42 ${cx+2} 42 Q${cx+26} 42 ${cx+28} 66 Q${cx+14} 50 ${cx-4} 56 Q${cx-16} 60 ${cx-27} 68Z" fill="${HA}"/><path d="M${cx-14} 50 Q${cx} 44 ${cx+14} 49" stroke="#fbe3a3" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`;
-  return `<g transform="rotate(${t} ${cx} 98)"><circle cx="${cx-25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx+25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx}" cy="72" r="26" fill="${SK}"/>${pelo}${ojos(cx,o.ojos||"normal")}<circle cx="${cx-15}" cy="81" r="4.5" fill="${BL}" opacity=".55"/><circle cx="${cx+15}" cy="81" r="4.5" fill="${BL}" opacity=".55"/>${who==="el"?`<path d="M${cx-4} 62 Q${cx-9} 58.5 ${cx-15} 62.5 M${cx+4} 62 Q${cx+9} 58.5 ${cx+15} 62.5" stroke="${HE}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M${cx-26} 74 Q${cx-27} 100 ${cx-13} 109 Q${cx} 118 ${cx+13} 109 Q${cx+27} 100 ${cx+26} 74 Q${cx+22} 92 ${cx+11} 95 Q${cx} 97 ${cx-11} 95 Q${cx-22} 92 ${cx-26} 74Z" fill="${HE}"/><path d="M${cx-14} 86 Q${cx-8} 78 ${cx} 81 Q${cx+8} 78 ${cx+14} 86 Q${cx+6} 85 ${cx} 85 Q${cx-6} 85 ${cx-14} 86Z" fill="${HE}"/><path d="M${cx-6} 88 Q${cx} 94 ${cx+6} 88Z" fill="#fff" stroke="#8a3f30" stroke-width="2" stroke-linejoin="round"/>`:""}${who==="el"&&o.boca!=="o"?"":boca}</g>`;
+  const pelo=who==="el"?`<path d="M${cx-28} 76 Q${cx-32} 40 ${cx-2} 38 Q${cx+32} 37 ${cx+28} 76 Q${cx+25} 57 ${cx+13} 51 Q${cx+3} 47 ${cx-1} 53 Q${cx-7} 47 ${cx-16} 51 Q${cx-26} 57 ${cx-28} 76Z" fill="${HE}"/><path d="M${cx-8} 44 Q${cx-18} 47 ${cx-22} 56 M${cx+6} 43 Q${cx+17} 46 ${cx+21} 55" stroke="#5a4334" stroke-width="2" fill="none" stroke-linecap="round"/>`
+    :`<path d="M${cx-27} 68 Q${cx-24} 42 ${cx+2} 42 Q${cx+26} 42 ${cx+28} 66 Q${cx+14} 50 ${cx-4} 56 Q${cx-16} 60 ${cx-27} 68Z" fill="${HA}"/><path d="M${cx-14} 50 Q${cx} 44 ${cx+14} 49" stroke="#e6c184" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`;
+  return `<g transform="rotate(${t} ${cx} 98)"><circle cx="${cx-25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx+25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx}" cy="72" r="26" fill="${SK}"/>${pelo}${ojos(cx,o.ojos||"normal")}<circle cx="${cx-15}" cy="80" r="4.5" fill="${BL}" opacity="${who==="el"?".16":".38"}"/><circle cx="${cx+15}" cy="80" r="4.5" fill="${BL}" opacity="${who==="el"?".16":".38"}"/>${who==="el"?`<path d="M${cx-4} 62 Q${cx-9} 58.5 ${cx-15} 62.5 M${cx+4} 62 Q${cx+9} 58.5 ${cx+15} 62.5" stroke="${HE}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M${cx-26} 74 Q${cx-27} 100 ${cx-13} 109 Q${cx} 118 ${cx+13} 109 Q${cx+27} 100 ${cx+26} 74 Q${cx+22} 92 ${cx+11} 95 Q${cx} 97 ${cx-11} 95 Q${cx-22} 92 ${cx-26} 74Z" fill="${HE}"/><path d="M${cx-17} 95 Q${cx-16} 82 ${cx-7} 79.5 Q${cx-2} 79 ${cx} 81 Q${cx+2} 79 ${cx+7} 79.5 Q${cx+16} 82 ${cx+17} 95 L${cx+11} 95 Q${cx+10} 87 ${cx+5} 86 Q${cx} 85.5 ${cx-5} 86 Q${cx-10} 87 ${cx-11} 95Z" fill="${HE}"/><path d="M${cx-6} 88 Q${cx} 94 ${cx+6} 88Z" fill="#fff" stroke="#8a3f30" stroke-width="2" stroke-linejoin="round"/>`:""}${who==="el"&&o.boca!=="o"?"":boca}</g>`;
 }
 function persona(cx,who,o){
   const pb=who==="ella"?`<g transform="rotate(${o.tilt||0} ${cx} 98)"><path d="M${cx-30} 74 Q${cx-34} 40 ${cx} 38 Q${cx+34} 40 ${cx+30} 74 L${cx+33} 116 Q${cx+20} 122 ${cx+14} 106 L${cx-14} 106 Q${cx-20} 122 ${cx-33} 116Z" fill="${HA}"/></g>`:"";
@@ -790,7 +790,20 @@ nota:()=>persona(E,"el",{ojos:"normal",tilt:8})+persona(A,"ella",{ojos:"corazon"
   +brazo(`M${A-19} 106 Q${A-20} 124 ${A-8} 122`,A-8,121,CA)+brazo(`M${A+19} 106 Q${A+20} 124 ${A+8} 122`,A+8,121,CA)
   +`<rect x="${A-14}" y="106" width="28" height="22" rx="3" fill="#fff" stroke="#f1d7cc" stroke-width="2" transform="rotate(-6 ${A} 117)"/>`+hz(A,116,.75,"#ff3b5c")+hz(120,34,.9,"#ff8fa3",.9)+star(186,46,.8)
 };
-return (n,tint)=>`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(S[n]||S.abrazo)()}</svg>`;
+const C=121,col=w=>w==="el"?CE:CA,ojo=(w,o)=>o;
+const SOLO={
+corazon:w=>persona(C,w,{ojos:"brillo"})+brazo(`M${C-19} 106 Q${C-22} 126 ${C-6} 124`,C-6,123,col(w))+brazo(`M${C+19} 106 Q${C+22} 126 ${C+6} 124`,C+6,123,col(w))+hz(C,120,1.5,"#ff3b5c")+hz(86,40,.8,"#ff8fa3")+hz(160,30,1,"#ff8fa3",.9)+star(168,60,.8),
+mirada:w=>persona(C,w,{ojos:"brillo",tilt:-6})+brazo(`M${C-19} 106 Q${C-22} 124 ${C-4} 122`,C-3,121,col(w))+brazo(`M${C+19} 106 Q${C+22} 124 ${C+5} 122`,C+5,121,col(w))+hz(84,46,.9,"#ff6b8a")+hz(96,26,.6,"#ff8fa3")+star(160,40,.9)+star(170,60,.6),
+cafe:w=>persona(C,w,{ojos:"normal"})+abajo(C,col(w),-1)+brazo(`M${C+18} 106 Q${C+30} 124 ${C+24} 122`,C+24,121,col(w))+`<rect x="${C+16}" y="106" width="16" height="18" rx="4" fill="#fff" stroke="#d9c6b4" stroke-width="2"/><path d="M${C+32} 110 q7 0 7 6 t-7 6" stroke="#d9c6b4" stroke-width="2.4" fill="none"/><path d="M${C+20} 100 q-3-6 0-10 M${C+27} 100 q-3-6 0-10" stroke="#c9b8a8" stroke-width="2" fill="none" stroke-linecap="round"/>`+hz(86,40,.8,"#ff8fa3"),
+biblia:w=>persona(C,w,{ojos:"brillo"})+brazo(`M${C-19} 106 Q${C-26} 128 ${C-20} 134`,C-20,134,col(w))+brazo(`M${C+19} 106 Q${C+26} 128 ${C+20} 134`,C+20,134,col(w))+`<path d="M98 122 Q110 116 121 124 L121 146 Q110 138 98 144Z" fill="#fffaf0" stroke="#e7d3bc" stroke-width="1.5"/><path d="M144 122 Q132 116 121 124 L121 146 Q132 138 144 144Z" fill="#fffaf0" stroke="#e7d3bc" stroke-width="1.5"/><path d="M96 144 Q110 140 121 148 Q132 140 146 144 L146 148 Q132 144 121 152 Q110 144 96 148Z" fill="#d94a3d"/>`+star(100,104,.8)+star(146,100,.9),
+orar:w=>`<g opacity=".55"><path d="M121 8 L121 26 M96 16 L104 30 M146 16 L138 30" stroke="#ffcf4a" stroke-width="4" stroke-linecap="round"/></g>`+persona(C,w,{ojos:"cerrados"})+brazo(`M${C-19} 106 Q${C-14} 126 ${C} 116`,C,114,col(w))+brazo(`M${C+19} 106 Q${C+14} 126 ${C} 116`,C+1,114,col(w)),
+nota:w=>persona(C,w,{ojos:"corazon"})+brazo(`M${C-19} 106 Q${C-20} 124 ${C-8} 122`,C-8,121,col(w))+brazo(`M${C+19} 106 Q${C+20} 124 ${C+8} 122`,C+8,121,col(w))+`<rect x="${C-14}" y="106" width="28" height="22" rx="3" fill="#fff" stroke="#f1d7cc" stroke-width="2" transform="rotate(-6 ${C} 117)"/>`+hz(C,116,.75,"#ff3b5c")+hz(160,34,.9,"#ff8fa3")+star(80,50,.8),
+escuchar:w=>persona(C,w,{ojos:"normal",tilt:w==="el"?8:-8})+abajo(C,col(w),w==="el"?-1:1)+(w==="el"?brazo(`M${C+18} 106 Q${C+26} 98 ${C+10} 92`,C+9,92,col(w)):brazo(`M${C-18} 106 Q${C-26} 98 ${C-10} 92`,C-9,92,col(w)))
+  +(w==="el"?`<path d="M168 30 h40 a10 10 0 0 1 10 10 v12 a10 10 0 0 1-10 10 h-26 l-10 8 v-8 h-4 a10 10 0 0 1-10-10 v-12 a10 10 0 0 1 10-10z" fill="#fff" stroke="#f0d6cf" stroke-width="2"/>`+hz(188,46,.7,CA):`<path d="M32 30 h40 a10 10 0 0 1 10 10 v12 a10 10 0 0 1-10 10 h-4 v8 l-10-8 h-26 a10 10 0 0 1-10-10 v-12 a10 10 0 0 1 10-10z" fill="#fff" stroke="#d6e6fb" stroke-width="2"/>`+hz(52,46,.7,CE))
+};
+const f=(n,tint)=>`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(S[n]||S.abrazo)()}</svg>`;
+f.solo=(w,n,tint)=>`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(SOLO[n]||SOLO.corazon)(w)}</svg>`;
+return f;
 })();
 
 const CONS_ILU=["cafe_el","abrazo","escuchar_ella","abrazo","escuchar_el","cafe_ella","manos","abrazo","nota","abrazo","manos","orar"];
@@ -842,7 +855,7 @@ function openCons(i){
 }
 function openPara(q){
   const P=PARA[q],{b,s,quedan}=ciclo(),k=P.l[b%P.l.length],d0=calDay()-s,box=$("cin");box.textContent="";box.className="sin cin rnos";box.style.setProperty("--cc",P.c);
-  const il=document.createElement("div");il.className="iluw grande";il.innerHTML=ILU(k.i,P.tint);
+  const il=document.createElement("div");il.className="iluw grande";const SOLOMAP={abrazo:"corazon",manos:"corazon",cafe_el:"cafe",cafe_ella:"cafe",biblia:"biblia",nota:"nota",escuchar_el:"escuchar",escuchar_ella:"escuchar",mirada_el:"mirada",mirada_ella:"mirada",orar:"orar"};il.innerHTML=ILU.solo(q==="jm"?"el":"ella",SOLOMAP[k.i]||"corazon",P.tint);
   const who=document.createElement("div");who.className="pwho";who.textContent=P.rol;
   const t=document.createElement("h3");t.textContent=k.t;
   const dots=document.createElement("div");dots.className="tres";
