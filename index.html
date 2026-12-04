@@ -279,6 +279,8 @@ body.enf .pnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;mar
 body.enf .pnav .pdots{display:none}body.enf .pnav .pb{min-height:54px;font-size:17px;border-radius:16px}body.enf .pnav .pb.go{flex:1;margin:0}
 .steps.one .step h3{font-size:24px}
 .steps.one .step>p{font-size:18px;line-height:1.5}
+.shCont{display:block;width:calc(100% - 36px);margin:18px auto calc(24px + env(safe-area-inset-bottom,0px));min-height:54px;font-size:17px;border-radius:16px}
+.lcorta{margin:16px 0 4px;padding:16px;border-radius:18px;background:var(--grp)}.lcorta .lref{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}.lcorta .ltx{margin:0;font-size:18px;line-height:1.55}.lcorta sup{color:var(--blue);font-weight:700;font-size:11px;margin-right:3px}.lcorta .vk>span{background:#fff1a8;border-radius:4px;padding:0 2px}#leer.lmas{display:block;width:100%;min-height:44px;margin:6px 0 8px;background:none;color:var(--blue);font-size:15px;font-weight:700;text-align:center;border-radius:12px}.oraR{margin-top:12px}
 .step .sorbo{margin-top:10px;font-size:15px}
 #leer{display:flex;width:100%;justify-content:center;min-height:54px;margin-top:16px;border-radius:16px;background:var(--blue);color:#fff;font-size:17px}
 #sPien{list-style:none;padding:0!important}#sPien li{font-size:20px;line-height:1.4;font-weight:600;color:#1c1c1e;margin:6px 0 0}
@@ -469,19 +471,18 @@ body.enf .instala{display:none}
 
 
     <div class="steps" id="steps0">
-      <div class="step"><div class="cab" style="--c1:#46a2ff;--c2:#0a6cff"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="biblia" aria-hidden="true"></div><span class="chip">Paso 1 de 6 · 5 min</span><h3>Lee</h3><p class="cabs" id="sLee"></p></div><div class="sorbo" id="sorbo" hidden></div><div class="pasg" id="pasG"></div><div id="keyv"></div><button class="pill" id="leer">Leer los pasajes</button> </div>
-      <div class="step"><div class="cab" style="--c1:#35d6c6;--c2:#00a596"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="mirada_ella" aria-hidden="true"></div><span class="chip">Paso 2 de 6 · 1 min</span><h3>Busca</h3><p class="cabs">Un reto rápido para fijarse en el texto.</p></div><p id="sReto"></p><div id="retoUI"></div><div id="retoWhy"></div></div>
-      <div class="step"><div class="cab" style="--c1:#52d98a;--c2:#1fae5a"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="escuchar_el" aria-hidden="true"></div><span class="chip">Paso 3 de 6 · 2 min</span><h3>Entiende</h3><p class="cabs">Lo más importante, en pocas frases.</p></div><div class="gen gen-in"><button class="pill" id="gen" hidden>Preparar el estudio completo</button><button class="pill alt" id="listen" hidden>▶ Escuchar el estudio</button><small id="genNote"></small></div><div id="sEnt" class="parr"></div><details class="mas" id="masIdeas"><summary>Ver 2 ideas más</summary><ul id="sIdeas"></ul></details><div class="conf" id="sConf"></div></div>
-      <div class="step"><div class="cab" style="--c1:#ffb648;--c2:#ff8a00"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="manos" aria-hidden="true"></div><span class="chip">Paso 4 de 6 · 1 min</span><h3>Piensa y vive</h3><p class="cabs">Una pregunta para conversar y un paso para hoy.</p></div><ol id="sPien"></ol><h4 class="sub" id="hVive">Vive</h4><p id="sVive"></p></div>
-      <div class="step"><div class="cab" style="--c1:#c57bf0;--c2:#9a3fd0"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="orar" aria-hidden="true"></div><span class="chip">Paso 5 de 6 · 2 min</span><h3>Ora</h3><p class="cabs">Hagan suya esta oración y luego oren con el reloj.</p></div><p id="sOra"></p>
-        <div class="timer" id="timer"><div class="ttop"><div class="modo" id="oraModo" role="group" aria-label="Cómo van a orar"><button data-o="juntos" aria-pressed="true">Juntos</button><button data-o="solo" aria-pressed="false">Solo</button></div><div class="ttit" id="tTit">Qué orar en 2 minutos</div><div class="mins" id="mins" role="group" aria-label="Minutos de oración"><button data-m="1" aria-pressed="false">1 min</button><button data-m="2" aria-pressed="true">2 min</button><button data-m="5" aria-pressed="false">5 min</button><button data-m="10" aria-pressed="false">10 min</button></div></div>
+      <div class="step"><div class="cab" style="--c1:#46a2ff;--c2:#0a6cff"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="biblia" aria-hidden="true"></div><span class="chip">Paso 1 de 2 · 4 min</span><h3>Lee y entiende</h3><p class="cabs" id="sLee"></p></div><div class="sorbo" id="sorbo" hidden></div>
+        <div class="lcorta" id="lecCorta"></div><button class="linkb lmas" id="leer">Leer los pasajes completos ›</button>
+        <h4 class="sub">Qué nos enseña</h4><div class="gen gen-in"><button class="pill" id="gen" hidden>Preparar el estudio completo</button><button class="pill alt" id="listen" hidden>▶ Escuchar el estudio</button><small id="genNote"></small></div><div id="sEnt" class="parr"></div><details class="mas" id="masIdeas"><summary>Ver 2 ideas más</summary><ul id="sIdeas"></ul></details><div class="conf" id="sConf"></div><div class="pasg" id="pasG" hidden></div><div id="keyv" hidden></div></div>
+      <div class="step"><div class="cab" style="--c1:#ffb648;--c2:#ff8a00"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="manos" aria-hidden="true"></div><span class="chip">Paso 2 de 2 · 4 min</span><h3>Vívanlo</h3><p class="cabs">Conversen, oren y marquen el corazón de hoy.</p></div><ol id="sPien"></ol><h4 class="sub" id="hVive">Vive</h4><p id="sVive"></p>
+        <h4 class="sub">Oren</h4><p id="sOra"></p><details class="mas oraR"><summary>Orar con reloj y guía</summary><div class="timer" id="timer"><div class="ttop"><div class="modo" id="oraModo" role="group" aria-label="Cómo van a orar"><button data-o="juntos" aria-pressed="true">Juntos</button><button data-o="solo" aria-pressed="false">Solo</button></div><div class="ttit" id="tTit">Qué orar en 2 minutos</div><div class="mins" id="mins" role="group" aria-label="Minutos de oración"><button data-m="1" aria-pressed="false">1 min</button><button data-m="2" aria-pressed="true">2 min</button><button data-m="5" aria-pressed="false">5 min</button><button data-m="10" aria-pressed="false">10 min</button></div></div>
           <ol class="guia" id="oraGuia"></ol>
           <div class="trow"><div class="tring" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" stroke="#e9d8f7"/><circle id="tArc" cx="40" cy="40" r="34" stroke="#af52de"/></svg><b id="tNum">2:00</b></div>
-          <div class="tx"><small id="tSub">Con piano suave de fondo. En silencio o en voz alta.</small><button id="tGo">Empezar</button><button class="sec" id="tReset" hidden>Reiniciar</button></div></div></div></div>
-      <div class="step"><div class="cab" style="--c1:#ff9479;--c2:#ff5a4e"><i class="o1"></i><i class="o2"></i><div class="cil" data-ilu="abrazo" aria-hidden="true"></div><span class="chip">Paso 6 de 6</span><h3>Para terminar</h3><p class="cabs">Guarden una frase y llenen el corazón de hoy.</p></div>
+          <div class="tx"><small id="tSub">Con piano suave de fondo. En silencio o en voz alta.</small><button id="tGo">Empezar</button><button class="sec" id="tReset" hidden>Reiniciar</button></div></div></div></details>
         <label for="nota" class="lbl">Una frase que te llevas hoy <small>(si quieres)</small></label><textarea id="nota"></textarea><div id="otraNota"></div>
         <div class="marks"><div class="mkt">¿Quién terminó hoy?</div><div class="mkhz" id="mkHz" aria-hidden="true"></div><div class="mkr"><button class="mk" data-k="jm">Esposo</button><button class="mk lu" data-k="lu">Esposa</button></div><div class="toca">Toca tu nombre para llenar el corazón de hoy.</div></div></div>
     </div>
+    <div hidden><p id="sReto"></p><div id="retoUI"></div><div id="retoWhy"></div></div>
     <div class="pnav" id="pnav"><button class="pb" id="pAnt">Atrás</button><div class="pdots" id="pdots"></div><button class="pb go" id="pSig">Siguiente</button></div>
 
   </section>
@@ -542,7 +543,7 @@ body.enf .instala{display:none}
 </div>
 
 <div class="sheet" id="csheet" hidden role="dialog" aria-label="Consejo"><div class="shead"><div class="shtit">Para nosotros</div><button class="done" id="cClose">Listo</button></div><div class="sbody" id="cbody"><div class="sin cin" id="cin"></div></div></div>
-<div class="sheet" id="sheet" hidden role="dialog" aria-label="Lectura"><div class="shead"><div class="shtit">lafedelabiblia</div><button class="done" id="shClose">Listo</button></div><div class="sbody" id="sbody"><div class="sin" id="sin"></div></div></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="Lectura"><div class="shead"><div class="shtit">lafedelabiblia</div><button class="done" id="shClose">Listo</button></div><div class="sbody" id="sbody"><div class="sin" id="sin"></div><button class="pb go shCont" id="shCont">Continuar ›</button></div></div>
 
 <nav class="tabs" aria-label="Secciones"><div class="in">
   <button data-v="hoy" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H2zM22 6h-7a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h8z"/></svg>Hoy</button>
@@ -773,7 +774,7 @@ function render(){
   $("pas").textContent=d.t;
   $("sorbo").textContent=refs(d);
   {const g=$("pasG");g.textContent="";(d.p||[]).forEach((x,i)=>{const b=document.createElement("button"),n=document.createElement("i"),t=document.createElement("b"),m=document.createElement("small");n.textContent=i+1;t.textContent=ref(x);m.textContent="Leer ›";b.append(n,t,m);b.onclick=()=>{irPas=i;$("leer").click()};g.append(b)})}
-  renderStudy(d);keyVerse();
+  renderStudy(d);keyVerse();lecturaCorta();
   $("mkHz").innerHTML=hzc(!!dJ[cur],!!dL[cur]);
   document.querySelectorAll(".mk[data-k]").forEach(b=>{const on=!!md(b.dataset.k)[cur];b.classList.toggle("on",on);b.textContent=(on?"✓ ":"")+NOM(b.dataset.k)});
   if(document.activeElement!==$("nota"))$("nota").value=((mine.notas||{})[casa.plan]||{})[cur]||"";
@@ -869,7 +870,7 @@ function celebrar(k){const n=NOM(k),dJ=!!md("jm")[cur]||k==="jm",dL=!!md("lu")[c
 $("empezar").onclick=()=>{pasos();setEnf(true)};
 const irPaso=n=>{pasoDia=keyOf();paso=n;pasos();setEnf(true)};
 $("hoyEst").onclick=()=>irPaso(document.querySelectorAll(".steps .step").length-1);
-$("hoyOra").onclick=()=>irPaso(4);
+$("hoyOra").onclick=()=>{irPaso(1);setTimeout(()=>{const d=document.querySelector(".oraR");if(d){d.open=true;d.scrollIntoView({block:"start"})}},80)};
 $("hoyKey").onclick=()=>$("leer").click();
 $("semT").onclick=()=>show("plan");
 $("hoyReto").onclick=()=>openPara(YOK());
@@ -914,7 +915,7 @@ function drawReto(){
 
 function renderStudy(d){
   const e=clean(estOf(keyOf()));curStudy=e;
-  rich($("sLee"),"Mientras lees, busca qué dicen juntos sobre **"+d.t.toLowerCase()+"**.");
+  rich($("sLee"),"Un pasaje corto y lo que nos enseña sobre **"+d.t.toLowerCase()+"**.");
   parr($("sEnt"),e?e.entiende:"Tema del día: **"+d.t+"**.");rich($("frase"),e?String(e.entiende).split(/\n\s*\n/)[0]:"");if($("masIdeas"))$("masIdeas").open=false;
   const ul=$("sIdeas");ul.innerHTML="";(e?e.ideas:[]).forEach(t=>{const li=document.createElement("li");rich(li,t);ul.append(li)});
   const ol=$("sPien");ol.innerHTML="";(e?e.preguntas:[PREG[cur%PREG.length],PREG[(cur+5)%PREG.length]]).forEach(t=>{const li=document.createElement("li");rich(li,t);ol.append(li)});
@@ -1012,8 +1013,15 @@ async function drawSheet(){
 }
 $("leer").onclick=()=>{$("sheet").hidden=false;document.body.style.overflow="hidden";$("sbody").scrollTop=0;drawSheet()};
 function mbar(){const m=$("mbar"),st=clean(estOf(keyOf()));if(!m||!st||!st.reto)return;const n=Object.keys(MV[keyOf()]||{}).length;m.textContent="Toca cada versículo donde aparece «"+st.reto.busca+"» · marcados: "+n}
+$("shCont").onclick=()=>$("shClose").click();
 $("shClose").onclick=()=>{if(typeof drawReto==="function")drawReto();$("sheet").hidden=true;document.body.style.overflow="";sheetGen++};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)$("shClose").click()});
+let lcTok=0;async function lecturaCorta(){const tok=++lcTok,el=$("lecCorta");if(!el)return;el.textContent="";const e=clean(estOf(keyOf())),dd=P().day(cur),x=dd.p?dd.p[0]:dd.main[0],[b,c]=x;const v1=x[2]||1,v2=x[3]&&x[3]!==999?x[3]:v1+2,k=e&&e.clave?e.clave:v1;
+  const a=Math.max(v1,k-1),z=Math.min(v2,a+2);
+  try{let fx=LFP[b+"-"+c];let tx=n=>fx&&fx[n];if(!(tx(a)&&tx(z))){const lf=LF[b+"-"+c]||await lfGet(b,c);if(lf)tx=n=>lf[n-1]}
+    if(tok!==lcTok)return;const h=document.createElement("b");h.className="lref";h.textContent=(b===18?"Salmo":B[b][0])+" "+c+":"+a+(z>a?"–"+z:"");const p=document.createElement("p");p.className="ltx";
+    for(let n=a;n<=z;n++){const t=tx(n);if(!t)continue;const sp=document.createElement("span");if(n===k)sp.className="vk";const sup=document.createElement("sup");sup.textContent=n;const q=document.createElement("span");rich(q,t);sp.append(sup,q,document.createTextNode(" "));p.append(sp)}
+    if(p.childNodes.length)el.append(h,p)}catch(x){}}
 let kvTok=0;async function keyVerse(){const tok=++kvTok,e=clean(estOf(keyOf())),el=$("keyv");el.textContent="";$("hoyKey").hidden=true;if(!e||!e.clave)return;const dd=P().day(cur),[b,c]=dd.p?dd.p[0]:dd.main[0];
   try{const base=(await libro(b))[c-1]||[];const fx=LFP[b+"-"+c];const lf=fx&&fx[e.clave]?null:(LF[b+"-"+c]||await lfGet(b,c));const t=fx&&fx[e.clave]?fx[e.clave]:(lf&&lf.length===base.length&&lf[e.clave-1]);if(!t||tok!==kvTok)return;el.textContent="";
     const w=document.createElement("div");w.className="keyv";const h=document.createElement("b");h.textContent="Versículo clave · "+(b===18?"Salmo":B[b][0])+" "+c+":"+e.clave;const s2=document.createElement("span");rich(s2,t);w.append(h,s2);el.append(w);
