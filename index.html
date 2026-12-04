@@ -1011,7 +1011,7 @@ render();
 setSync("En este equipo",false);
 
 let perfilOk;const perfilListo=new Promise(r=>perfilOk=r);
-const AVN={h1:"Hombre con barba",h2:"Hombre sin barba",h3:"Hombre moreno con barba",h4:"Hombre moreno sin barba",m1:"Mujer de cabello teñido",m2:"Mujer de cabello negro",m3:"Mujer morena de cabello teñido",m4:"Mujer morena de cabello negro"};
+const AVN={h1:"Hombre con barba",h2:"Hombre sin barba",h3:"Hombre moreno con barba",h4:"Hombre moreno sin barba",h5:"Hombre rubio con barba",h6:"Hombre rubio sin barba",h7:"Hombre calvo con barba",h8:"Hombre calvo sin barba",m1:"Mujer de cabello teñido",m2:"Mujer de cabello negro",m3:"Mujer morena de cabello teñido",m4:"Mujer morena de cabello negro"};
 function abrirPerfil(primera){const B=$("bienv"),inp=$("bvN"),g=$("bvG"),go=$("bvGo");let sel=YOP?YOP.av:null;
   if(primera&&!YOP){try{const w=JSON.parse(localStorage.getItem("lfdb-web")||"{}");if(w.q==="jm"){inp.value="José María";sel="h1"}else if(w.q==="lu"){inp.value="Lourdes";sel="m1"}}catch(e){}}else if(YOP)inp.value=YOP.n;
   $("bvIlu").innerHTML=ILU("abrazo","#eef6ff");$("bvT").textContent=primera?"Bienvenidos":"Tu nombre y tu personaje";$("bvS").hidden=!primera;go.textContent=primera?"Entrar":"Guardar";$("bvX").hidden=primera;
@@ -1088,8 +1088,8 @@ const CE="#62bcf6",CE2="#3d9fe6",CA="#ff8fb5",BL="#ff8fa3";
 const PIEL={clara:["#f3c9a4","#e8b48c"],morena:["#b47b55","#9f6945"]};
 const ST={el:{w:"el",piel:"clara",barba:true},ella:{w:"ella",piel:"clara",pelo:"tenido"}};
 const sk=w=>PIEL[ST[w].piel]||PIEL.clara;
-const cpelo=w=>w==="el"?(ST.el.piel==="morena"?"#1f1512":"#3a2a22"):(ST.ella.pelo==="negro"?"#241916":"#cf9f58");
-const luz=w=>w==="el"?(ST.el.piel==="morena"?"#3d2c24":"#5a4334"):(ST.ella.pelo==="negro"?"#4d3b33":"#e6c184");
+const cpelo=w=>w==="el"?(ST.el.pelo==="rubio"?"#d6a54e":ST.el.pelo==="calvo"?(ST.el.piel==="morena"?"#2a1d18":"#6b4a36"):ST.el.piel==="morena"?"#1f1512":"#3a2a22"):(ST.ella.pelo==="negro"?"#241916":"#cf9f58");
+const luz=w=>w==="el"?(ST.el.pelo==="rubio"?"#f0cf88":ST.el.piel==="morena"?"#3d2c24":"#5a4334"):(ST.ella.pelo==="negro"?"#4d3b33":"#e6c184");
 const hz=(x,y,s,c,o)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 9 C-7 4,-10 0,-9-4 C-8-8,-3-9,0-5 C3-9,8-8,9-4 C10 0,7 4,0 9Z" fill="${c}" opacity="${o||1}"/>`;
 const star=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-6 L1.5-1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5-1.5Z" fill="#ffd23f"/>`;
 function ojos(cx,tipo){
@@ -1102,7 +1102,7 @@ function ojos(cx,tipo){
 function cabeza(cx,who,o){
   const [SK,SK2]=sk(who),HE=cpelo("el"),HA=cpelo("ella"),LZ=luz(who);
   const t=o.tilt||0,boca=o.boca==="o"?`<ellipse cx="${cx}" cy="84" rx="3" ry="3.6" fill="#b3473a"/>`:`<path d="M${cx-6} 82 Q${cx} ${o.ojos==="brillo"||o.ojos==="corazon"?90:88} ${cx+6} 82" stroke="#b3473a" stroke-width="2.4" fill="${o.ojos==="brillo"||o.ojos==="corazon"?"#fff":"none"}" stroke-linecap="round"/>`;
-  const pelo=who==="el"?`<path d="M${cx-28} 76 Q${cx-32} 40 ${cx-2} 38 Q${cx+32} 37 ${cx+28} 76 Q${cx+25} 57 ${cx+13} 51 Q${cx+3} 47 ${cx-1} 53 Q${cx-7} 47 ${cx-16} 51 Q${cx-26} 57 ${cx-28} 76Z" fill="${HE}"/><path d="M${cx-8} 44 Q${cx-18} 47 ${cx-22} 56 M${cx+6} 43 Q${cx+17} 46 ${cx+21} 55" stroke="${LZ}" stroke-width="2" fill="none" stroke-linecap="round"/>`
+  const pelo=who==="el"&&ST.el.pelo==="calvo"?`<path d="M${cx-27} 80 Q${cx-28} 66 ${cx-22} 60 L${cx-20} 72 Q${cx-22} 76 ${cx-24} 84Z M${cx+27} 80 Q${cx+28} 66 ${cx+22} 60 L${cx+20} 72 Q${cx+22} 76 ${cx+24} 84Z" fill="${HE}"/><path d="M${cx-11} 54 Q${cx-3} 48 ${cx+8} 51" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>`:who==="el"?`<path d="M${cx-28} 76 Q${cx-32} 40 ${cx-2} 38 Q${cx+32} 37 ${cx+28} 76 Q${cx+25} 57 ${cx+13} 51 Q${cx+3} 47 ${cx-1} 53 Q${cx-7} 47 ${cx-16} 51 Q${cx-26} 57 ${cx-28} 76Z" fill="${HE}"/><path d="M${cx-8} 44 Q${cx-18} 47 ${cx-22} 56 M${cx+6} 43 Q${cx+17} 46 ${cx+21} 55" stroke="${LZ}" stroke-width="2" fill="none" stroke-linecap="round"/>`
     :`<path d="M${cx-27} 68 Q${cx-24} 42 ${cx+2} 42 Q${cx+26} 42 ${cx+28} 66 Q${cx+14} 50 ${cx-4} 56 Q${cx-16} 60 ${cx-27} 68Z" fill="${HA}"/><path d="M${cx-14} 50 Q${cx} 44 ${cx+14} 49" stroke="${LZ}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`;
   return `<g transform="rotate(${t} ${cx} 98)"><circle cx="${cx-25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx+25}" cy="76" r="5" fill="${SK2}"/><circle cx="${cx}" cy="72" r="26" fill="${SK}"/>${pelo}${ojos(cx,o.ojos||"normal")}<circle cx="${cx-15}" cy="80" r="4.5" fill="${BL}" opacity="${who==="el"?".16":".38"}"/><circle cx="${cx+15}" cy="80" r="4.5" fill="${BL}" opacity="${who==="el"?".16":".38"}"/>${who==="el"?`<path d="M${cx-4} 62 Q${cx-9} 58.5 ${cx-15} 62.5 M${cx+4} 62 Q${cx+9} 58.5 ${cx+15} 62.5" stroke="${HE}" stroke-width="3.4" fill="none" stroke-linecap="round"/>${ST.el.barba?`<path d="M${cx-26} 74 Q${cx-27} 100 ${cx-13} 109 Q${cx} 118 ${cx+13} 109 Q${cx+27} 100 ${cx+26} 74 Q${cx+22} 92 ${cx+11} 95 Q${cx} 97 ${cx-11} 95 Q${cx-22} 92 ${cx-26} 74Z" fill="${HE}"/><path d="M${cx-17} 95 Q${cx-16} 82 ${cx-7} 79.5 Q${cx-2} 79 ${cx} 81 Q${cx+2} 79 ${cx+7} 79.5 Q${cx+16} 82 ${cx+17} 95 L${cx+11} 95 Q${cx+10} 87 ${cx+5} 86 Q${cx} 85.5 ${cx-5} 86 Q${cx-10} 87 ${cx-11} 95Z" fill="${HE}"/><path d="M${cx-6} 88 Q${cx} 94 ${cx+6} 88Z" fill="#fff" stroke="#8a3f30" stroke-width="2" stroke-linejoin="round"/>`:""}`:""}${who==="el"&&ST.el.barba&&o.boca!=="o"?"":boca}</g>`;
 }
@@ -1160,7 +1160,7 @@ escuchar:w=>persona(C,w,{ojos:"normal",tilt:w==="el"?8:-8})+abajo(C,col(w),w==="
 };
 const f=(n,tint)=>`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(S[n]||S.abrazo)()}</svg>`;
 f.solo=(w,n,tint)=>`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(SOLO[n]||SOLO.corazon)(w)}</svg>`;
-f.AV={h1:{w:"el",piel:"clara",barba:true},h2:{w:"el",piel:"clara",barba:false},h3:{w:"el",piel:"morena",barba:true},h4:{w:"el",piel:"morena",barba:false},
+f.AV={h1:{w:"el",piel:"clara",barba:true},h2:{w:"el",piel:"clara",barba:false},h3:{w:"el",piel:"morena",barba:true},h4:{w:"el",piel:"morena",barba:false},h5:{w:"el",piel:"clara",barba:true,pelo:"rubio"},h6:{w:"el",piel:"clara",barba:false,pelo:"rubio"},h7:{w:"el",piel:"clara",barba:true,pelo:"calvo"},h8:{w:"el",piel:"clara",barba:false,pelo:"calvo"},
   m1:{w:"ella",piel:"clara",pelo:"tenido"},m2:{w:"ella",piel:"clara",pelo:"negro"},m3:{w:"ella",piel:"morena",pelo:"tenido"},m4:{w:"ella",piel:"morena",pelo:"negro"}};
 f.set=(a,b)=>{ST.el=(f.AV[a]&&f.AV[a].w==="el")?f.AV[a]:f.AV.h1;ST.ella=(f.AV[b]&&f.AV[b].w==="ella")?f.AV[b]:f.AV.m1};
 f.av=id=>{const a=f.AV[id]||f.AV.h1,w=a.w,old=ST[w];ST[w]=a;const g=persona(C,w,{ojos:"normal"});ST[w]=old;return `<svg class="avs" viewBox="${C-42} 28 84 96" aria-hidden="true">${g}</svg>`};
