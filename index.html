@@ -724,10 +724,10 @@ const FRASES=[["Si Jehová no edifica la casa, en vano trabajan los que la edifi
 function mostrarInicio(primera){try{if(!primera&&sessionStorage.getItem("lfdb-inicio"))return;sessionStorage.setItem("lfdb-inicio","1")}catch(e){}
   const I=$("inicio"),d=calDay(),f=FRASES[d%FRASES.length];
   try{$("inS").innerHTML=document.querySelector(".marca .logo").outerHTML}catch(e){}
-  $("inK").textContent=primera?"Empiezan este camino juntos":"Con Cristo en el centro";$("inF").textContent="«"+f[0]+"»";$("inR").textContent=f[1];
+  const falta=ILU.uno&&ILU.uno();$("inK").textContent=falta?"Tu casa está lista · falta tu "+(falta==="el"?"esposa":"esposo"):primera?"Empiezan este camino juntos":"Con Cristo en el centro";$("inF").textContent="«"+f[0]+"»";$("inR").textContent=f[1];
   $("inI").innerHTML=ILU("abrazo","rgba(255,255,255,.16)");
   let t="";try{t=P().day(d).t}catch(e){}$("inC").textContent="Día "+(d+1)+(t?" · "+t:"");
-  $("inG").textContent=primera?"Empezar juntos":"Entrar";I.classList.remove("sale");I.hidden=false;
+  $("inG").textContent=falta?"Empezar":primera?"Empezar juntos":"Entrar";I.classList.remove("sale");I.hidden=false;
   $("inG").onclick=()=>{I.classList.add("sale");setTimeout(()=>{I.hidden=true;I.classList.remove("sale")},480)}}
 function repinta(){aplicaPerfil();try{drawCab()}catch(e){}try{drawCons()}catch(e){}try{drawCorazon()}catch(e){}try{render()}catch(e){}}
 const md=k=>(marcas[k]&&marcas[k][casa.plan])||{};
@@ -1026,7 +1026,7 @@ function abrirPerfil(primera){const B=$("bienv"),inp=$("bvN"),g=$("bvG"),go=$("b
   $("bvHadd").onclick=()=>{hs.push({n:"",s:"o"});filas();const ii=H.querySelectorAll("input");ii[ii.length-1].focus()};filas();
   const L=window.LFDB,pideP=!!(L&&!L.activo()),pin=$("bvPin"),err=$("bvErr");$("bvPinB").hidden=true;err.hidden=true;let R=null;
   const chk=()=>{go.disabled=!inp.value.trim()||!sel||(pideP&&!R)};
-  const pareja=()=>{const yo=sel&&ILU.AV[sel],lado=yo?(yo.w==="el"?"jm":"lu"):YOKEY,ot=lado==="jm"?"lu":"jm",P2=(R&&R.p)||marcas._p||{},oav=(P2[ot]&&P2[ot].av)||(ot==="jm"?"h1":"m1");try{ILU.set(lado==="jm"?sel:oav,lado==="jm"?oav:sel);$("bvIlu").innerHTML=ILU("abrazo","#eef6ff")}catch(e){}};
+  const pareja=()=>{const yo=sel&&ILU.AV[sel],lado=yo?(yo.w==="el"?"jm":"lu"):YOKEY,ot=lado==="jm"?"lu":"jm",P2=(R&&R.p)||marcas._p||{},oav=(P2[ot]&&P2[ot].av)||null;try{if(!sel&&!oav)ILU.set();else ILU.set(lado==="jm"?sel:oav,lado==="jm"?oav:sel);$("bvIlu").innerHTML=ILU("abrazo","#eef6ff")}catch(e){}};
   const abreCasa=()=>{const C=$("casaP"),cp=$("cpPin"),cg=$("cpGo"),ce=$("cpErr"),cs=$("cpSt");C.classList.remove("sale","abre");cs.textContent="";ce.hidden=true;cp.value="";cg.disabled=true;cg.textContent="Entrar a la casa";C.hidden=false;
     cp.oninput=()=>{cp.value=cp.value.replace(/\D/g,"");cg.disabled=cp.value.length<4};cp.onkeydown=e=>{if(e.key==="Enter"&&!cg.disabled)cg.click()};
     cg.onclick=async()=>{const v=cp.value.trim();if(v.length<4)return;ce.hidden=true;cg.disabled=true;cg.textContent="Buscando su casa…";
@@ -1161,11 +1161,13 @@ nota:w=>persona(C,w,{ojos:"corazon"})+brazo(`M${C-19} 106 Q${C-20} 124 ${C-8} 12
 escuchar:w=>persona(C,w,{ojos:"normal",tilt:w==="el"?8:-8})+abajo(C,col(w),w==="el"?-1:1)+(w==="el"?brazo(`M${C+18} 106 Q${C+26} 98 ${C+10} 92`,C+9,92,col(w)):brazo(`M${C-18} 106 Q${C-26} 98 ${C-10} 92`,C-9,92,col(w)))
   +(w==="el"?`<path d="M168 30 h40 a10 10 0 0 1 10 10 v12 a10 10 0 0 1-10 10 h-26 l-10 8 v-8 h-4 a10 10 0 0 1-10-10 v-12 a10 10 0 0 1 10-10z" fill="#fff" stroke="#f0d6cf" stroke-width="2"/>`+hz(188,46,.7,CA):`<path d="M32 30 h40 a10 10 0 0 1 10 10 v12 a10 10 0 0 1-10 10 h-4 v8 l-10-8 h-26 a10 10 0 0 1-10-10 v-12 a10 10 0 0 1 10-10z" fill="#fff" stroke="#d6e6fb" stroke-width="2"/>`+hz(52,46,.7,CE))
 };
-const f=(n,tint)=>`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(S[n]||S.abrazo)()}</svg>`;
+let SOLOW=null;const AUNO={abrazo:"corazon",orar:"orar",biblia:"biblia",manos:"corazon",nota:"nota"};
+const f=(n,tint)=>SOLOW?f.solo(SOLOW,AUNO[n]||"corazon",tint):`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(S[n]||S.abrazo)()}</svg>`;
 f.solo=(w,n,tint)=>`<svg class="ilu" viewBox="0 0 240 172" aria-hidden="true"><circle cx="121" cy="104" r="86" fill="${tint||"#fff1ee"}"/>${(SOLO[n]||SOLO.corazon)(w)}</svg>`;
 f.AV={h1:{w:"el",piel:"clara",barba:true},h2:{w:"el",piel:"clara",barba:false},h3:{w:"el",piel:"morena",barba:true},h4:{w:"el",piel:"morena",barba:false},h5:{w:"el",piel:"clara",barba:true,pelo:"rubio"},h6:{w:"el",piel:"clara",barba:false,pelo:"rubio"},h7:{w:"el",piel:"clara",barba:true,pelo:"calvo"},h8:{w:"el",piel:"clara",barba:false,pelo:"calvo"},
   m1:{w:"ella",piel:"clara",pelo:"tenido"},m2:{w:"ella",piel:"clara",pelo:"negro"},m3:{w:"ella",piel:"morena",pelo:"tenido"},m4:{w:"ella",piel:"morena",pelo:"negro"}};
-f.set=(a,b)=>{ST.el=(f.AV[a]&&f.AV[a].w==="el")?f.AV[a]:f.AV.h1;ST.ella=(f.AV[b]&&f.AV[b].w==="ella")?f.AV[b]:f.AV.m1};
+f.set=(a,b)=>{const ha=!!(f.AV[a]&&f.AV[a].w==="el"),hb=!!(f.AV[b]&&f.AV[b].w==="ella");ST.el=ha?f.AV[a]:f.AV.h1;ST.ella=hb?f.AV[b]:f.AV.m1;SOLOW=ha&&!hb?"el":hb&&!ha?"ella":null};
+f.uno=()=>SOLOW;
 f.av=id=>{const a=f.AV[id]||f.AV.h1,w=a.w,old=ST[w];ST[w]=a;const g=persona(C,w,{ojos:"normal"});ST[w]=old;return `<svg class="avs" viewBox="${C-42} 28 84 96" aria-hidden="true">${g}</svg>`};
 return f;
 })();
